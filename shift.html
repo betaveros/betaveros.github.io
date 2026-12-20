@@ -1,0 +1,77 @@
+<style>
+body { font-family: sans-serif; }
+textarea, table { font-family: monospace; }
+textarea { width: 100%; }
+td { white-space: pre-wrap; text-align: right; }
+</style>
+<textarea id="in"></textarea>
+<input type="checkbox" name="sort" id="sort"><label for="sort">sort by probability</label>
+<table id="out"></table>
+
+<script>
+	// Unspaced-English letter bigram model, quantized to 94 printable ASCII levels
+	// Each char encodes (code - 93) / 5 bits of log-likelihood ratio vs. uniformly random letters
+	const START = "XbfeW\\aZcQ]kdnSaKkil^_[Q`ThZQOlJIPdREgPMgL<d]UfLK;`@iO]PiMMjdDdaPNlQIbYf`GL<WEd\\Z\\hYX[fOOZZXbYF^aa]RZ=XD`U]b[WUUYIN^[bWYJed^PVXSTEeSXSebQWfHH_VPhU>cZe_JS<S>aTVSdSW`_IKZUX_TA`\\[[JS9Q@jRTQoPMUhFITUUfQA[X`[HS9X?`Xd_a[^NNGUb_mdYJ_gfP]MMGV^CFE^A@DVBCBDE_E3IIC_=@0>4[NNLbMIR^BISNVWM8QZRQCN4Q9dST]fUNOdDPdTOaT>Q\\ZYPP9`Ak_WQkRNRgGJS_Sgc?V_Y_IR=Y@^R\\b`ScR]IRRRV]QBP_cROQ<REZ[]]VcZVYJWbcj_^Bhabe[`NSIhPROjPLadDJeTNgb>h^__FN;S=E;<9<858C.0<:8;:3;@=a59&-)eVZ\\iTXTdHVW[ZdVBZa`YSS;[Ch_d]j]ZfhR[_a\\gdQ\\hmcT_CYJj\\_YnZVrnOR`]Xl[GgggcQ_AaQVTWTVKUFU?I\\X^HV7__]CDCCEC\\?CBg=>?`6;CAAWA/FICF==0G2kSSTiQMhiFNWS`gR>[]YOGS:S?F8F6E83<H+.782>K)7<I;179;$XSTQWPMQTEHRTPYT<RZWKGR7E?R??<V:<AP2;C@<L=/=B?E7<'DK";
+	const BI = "R[_^QUZS]KWd^hM[DecfWXTJZMfXOMjHGNbPCeNJeJ:bZSdJI9^>fKYMfJIga@`]MKhMF^Vc]DH8TBc\\Z[hYX[fONZZXbYF^a`\\RZ=WDaW^c]YWVZJO_]dY[Lge`RXYUVGdRWRdaPWfHH^UPgU>bZe_JS<S>dXYVgVZdbLN]X\\bXDc_^^MV<UChPROnNKSfDGSSSdO?YV^YFQ8V=]Ub]_X\\KLER`]jbVH\\ddMZJJDSiMPPhKJOaLMMOOjP=TSNjHK;H>dWWTkVRZgKR\\W_`VAYcZZLW<ZAeUV_hVPQfFReVPcU@R]\\[RR;bBi]UOiQMPeEHQ]Rea=U]X]GP<W>bU_edWfVaMUUUY`TFSbfURT@UHXX[[TaWSWGU_`h]\\@f_`cY]KQGfNPMhNJ_bBHcRLe`<f\\]]DM9Q;XMOLNKGKU@COMKMMFNSOtHK9?<eVZ\\iTXTeHVX[ZdWBZbaZSS;[CbY_WdXTacMVY[Wa^KWbg]OZ=SEbTWQfRNjfGJXUPdS?___[IW9YI][_[^S]N\\GQc_eP]>ffdJLJJLKeILKpFGHi?DMJKaJ9PRLOFF:P;jRRRgOKfgELVR^eP<Y[WMEQ8Q=dVcTcUPYfILUVP\\iGTZfYOUWYBc^_\\b[X[_PS]^[d^G]ebVR]BPJhUURlPRWfHQYVRbSESXU[MR=Za";
+	const END = "KBFWSTUMCERNMRLIFPVQDBLQZN";
+
+	function sumCodes(c) { // takes array of integers in [0, 25]
+		const n = c.length;
+		let t = 0;
+		if (n > 0) t += END.charCodeAt(c[n - 1]);
+		if (n > 1) t += START.charCodeAt(26 * c[0] + c[1]);
+		for (let i = 2; i < n; i++) t += BI.charCodeAt(26 * c[i - 1] + c[i]);
+		return t;
+	}
+
+	function score(s) {
+		const c = [...s.toUpperCase()].filter(ch => ch >= "A" && ch <= "Z").map(ch => ch.charCodeAt(0) - 65);
+		return c.length < 2 ? 0 : (sumCodes(c) / c.length - 93) / 5;
+	}
+
+	function shiftCharAgainst(c, n, base) {
+		const baseCode = base.charCodeAt(0);
+		return String.fromCharCode((c.charCodeAt(0) - baseCode + n) % 26 + baseCode);
+	}
+	function shiftChar(c, n) {
+		if ('A' <= c && c <= 'Z') return shiftCharAgainst(c, n, 'A');
+		if ('a' <= c && c <= 'z') return shiftCharAgainst(c, n, 'a');
+		return c;
+	}
+	function shift(s, n) {
+		return s.split('').map((c) => shiftChar(c, n)).join('');
+	}
+
+	function makeTd(text) {
+		let td = document.createElement("td");
+		td.textContent = text;
+		return td;
+	}
+	function makeTr(texts) {
+		let tr = document.createElement("tr");
+		for (let text of texts) {
+			tr.append(makeTd(text));
+		}
+		return tr;
+	}
+	function update() {
+		let rows = [...Array(26).keys()].map((i) => {
+			let shifted = shift(document.getElementById("in").value, i);
+			return [i, shifted, score(shifted)];
+		});
+		if (document.getElementById("sort").checked) {
+			rows.sort((a, b) => b[2] - a[2]);
+		}
+		document.getElementById("out").replaceChildren(
+			...rows.map(([i, shifted, curScore]) => {
+				let tr = makeTr([i, shifted, curScore.toFixed(2)]);
+				let shade = Math.min(Math.max(curScore, 0), 1);
+				tr.style.backgroundColor = `rgba(128, 255, 128, ${shade})`;
+				return tr;
+			})
+		);
+	}
+	document.getElementById("in").addEventListener("input", update);
+	document.getElementById("sort").addEventListener("change", update);
+	update();
+</script>
