@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>4096 colors by contrast</title>
+  <meta name="description" content="Every three-digit hex color, placed so that vertical distance is WCAG contrast ratio.">
+  <meta name="viewport" content="width=device-width">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ui-background: light-dark(#fff, #111);
+      --ui-text: light-dark(#000, #fff);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #757575;
+      color: #fff;
+      font: 14px/1.4 ui-monospace, Menlo, Consolas, monospace;
+      overflow-x: clip;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 24px;
+      padding: 10px 16px;
+      background: var(--ui-background);
+      color: var(--ui-text);
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+
+    input[type="range"] {
+      accent-color: var(--ui-text);
+    }
+
+    #anchor-input {
+      width: 5ch;
+      padding: 4px;
+      border: 0;
+      border-bottom: 1px solid;
+      border-radius: 0;
+      background: none;
+    }
+
+    #size-input {
+      width: 110px;
+    }
+
+    #colors-input {
+      width: 60px;
+    }
+
+    #readout {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+      white-space: pre;
+    }
+
+    .sample {
+      padding: 4px 8px;
+    }
+
+    #ratio {
+      min-width: 7ch;
+      text-align: right;
+      font-size: 18px;
+    }
+
+    #chart {
+      position: relative;
+      z-index: 0;
+      margin: 36px 44px 60px 108px;
+    }
+
+    .cell {
+      position: absolute;
+      overflow: hidden;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .cell.selected {
+      z-index: 2;
+      box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff;
+    }
+
+    .axis-title {
+      position: absolute;
+      top: -26px;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    #contrast-title {
+      right: calc(100% + 8px);
+    }
+
+    #luminance-title {
+      right: -36px;
+    }
+
+    .line {
+      position: absolute;
+      left: -6px;
+      right: -6px;
+      z-index: -1;
+      height: 1px;
+      background: #fff;
+      pointer-events: none;
+    }
+
+    .line.whole {
+      opacity: 0.45;
+    }
+
+    .line.half {
+      opacity: 0.2;
+    }
+
+    .tick {
+      position: absolute;
+      transform: translateY(-50%);
+      font-size: 12px;
+      line-height: 1;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .tick.contrast {
+      right: calc(100% + 8px);
+    }
+
+    .tick.luminance {
+      left: calc(100% + 8px);
+    }
+
+    .tick.whole {
+      opacity: 0.8;
+    }
+
+    .tick.half {
+      opacity: 0.55;
+    }
+
+    .tick:has(.level:hover, .level:focus) {
+      z-index: 3;
+    }
+
+    .level {
+      margin-right: 1ch;
+      text-decoration: underline dotted;
+      text-underline-offset: 4px;
+      cursor: help;
+      pointer-events: auto;
+    }
+
+    .level sub {
+      font-size: 0.75em;
+      line-height: 0;
+    }
+
+    .tooltip {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: calc(100% + 16px);
+      transform: translateY(-50%);
+      width: max-content;
+      max-width: min(330px, 100vw - 100px);
+      padding: 8px 10px;
+      background: var(--ui-background);
+      color: var(--ui-text);
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: normal;
+    }
+
+    .level:hover + .tooltip,
+    .level:focus + .tooltip {
+      display: block;
+    }
+
+    @media (max-width: 899px) {
+      #chart {
+        margin-left: 64px;
+      }
+
+      #contrast-title {
+        right: calc(100% + 2px);
+      }
+
+      .level {
+        position: absolute;
+        top: 14px;
+        right: 0;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <label>against <input id="anchor-input" value="fff" maxlength="4" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+    <label>x
+      <select id="order-input">
+        <option value="hue">hue</option>
+        <option value="chroma">chroma</option>
+        <option value="saturation">saturation</option>
+        <option value="red">red</option>
+        <option value="green">green</option>
+        <option value="blue">blue</option>
+        <option value="packed">packed</option>
+      </select>
+    </label>
+    <label>size <input id="size-input" type="range" min="3" max="20" value="14"></label>
+    <label>colors <input id="colors-input" type="range" min="0" max="2" value="2"></label>
+    <div id="readout">
+      <span id="info"></span>
+      <span id="sample-on-anchor" class="sample"></span>
+      <span id="anchor-on-sample" class="sample"></span>
+      <span id="ratio"></span>
+    </div>
+  </header>
+
+  <main id="chart">
+    <span id="contrast-title" class="axis-title">contrast</span>
+    <span id="luminance-title" class="axis-title">luminance</span>
+    <div id="cells"></div>
+    <div id="axes"></div>
+  </main>
+
+  <script type="module">
+    const byId = id => document.getElementById(id);
+
+    const header = document.querySelector('header');
+    const chart = byId('chart');
+    const cells = byId('cells');
+    const axes = byId('axes');
+    const anchorInput = byId('anchor-input');
+    const orderInput = byId('order-input');
+    const sizeInput = byId('size-input');
+    const colorsInput = byId('colors-input');
+
+    // Colors
+
+    // Contrast ratio is (L1 + 0.05) / (L2 + 0.05), so its log is a difference in height.
+    const heightOf = luminance => Math.log(luminance + 0.05);
+    const WHITE_HEIGHT = heightOf(1);
+    const BLACK_HEIGHT = heightOf(0);
+    const HEIGHT_RANGE = WHITE_HEIGHT - BLACK_HEIGHT;
+    const MIDDLE_HEIGHT = (WHITE_HEIGHT + BLACK_HEIGHT) / 2;
+
+    function toLinear(channel) {
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    }
+
+    function getHue(red, green, blue, max, chroma) {
+      if (chroma === 0) return -1;
+      if (max === red) return ((green - blue) / chroma + 6) % 6;
+      if (max === green) return (blue - red) / chroma + 2;
+      return (red - green) / chroma + 4;
+    }
+
+    function createColor(number) {
+      const red = number >> 8;
+      const green = (number >> 4) & 15;
+      const blue = number & 15;
+      const max = Math.max(red, green, blue);
+      const min = Math.min(red, green, blue);
+      const chroma = max - min;
+      const luminance =
+        0.2126 * toLinear(red / 15) +
+        0.7152 * toLinear(green / 15) +
+        0.0722 * toLinear(blue / 15);
+
+      return {
+        hex: number.toString(16).padStart(3, '0'),
+        red,
+        green,
+        blue,
+        chroma,
+        hue: getHue(red, green, blue, max, chroma),
+        saturation: chroma && chroma / (15 - Math.abs(max + min - 15)), // HSL
+        luminance,
+        height: heightOf(luminance),
+      };
+    }
+
+    function createCell(color) {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.textContent = color.hex;
+      cell.style.background = `#${color.hex}`;
+      cell.style.color = color.height < MIDDLE_HEIGHT ? '#fff' : '#000';
+      return cell;
+    }
+
+    const colors = Array.from({ length: 4096 }, (_, number) => createColor(number));
+    const colorsByHeight = colors.toSorted((a, b) => b.height - a.height);
+    const colorByCell = new Map();
+
+    for (const color of colorsByHeight) {
+      color.cell = createCell(color);
+      colorByCell.set(color.cell, color);
+      cells.append(color.cell);
+    }
+
+    // State
+
+    let anchor = colors[0xfff];
+    let compared = colors[0x000];
+    let pixelsPerUnit = 1;
+    let chartPadding = 0;
+    let chartWidth = 0;
+
+    const toY = height => chartPadding + (WHITE_HEIGHT - height) * pixelsPerUnit;
+
+    // Cells
+
+    const HEXIT_MULTIPLES = [5, 3, 1];
+    const MIN_LABELED_SIZE = 10;
+    const CHART_MARGIN = 96;
+
+    const sortKeys = {
+      hue: color => color.hue * 100 + color.chroma,
+      chroma: color => color.chroma * 100 + color.hue,
+      saturation: color => color.saturation * 10000 + color.hue,
+      red: color => color.red * 100 + color.hue,
+      green: color => color.green * 100 + color.hue,
+      blue: color => color.blue * 100 + color.hue,
+    };
+
+    // The smallest scale at which no more than `columnCount` cells overlap vertically.
+    function getPackedScale(visibleColors, columnCount, cellHeight) {
+      let smallestSpan = Infinity;
+      for (let i = 0; i + columnCount < visibleColors.length; i++) {
+        const span = visibleColors[i].height - visibleColors[i + columnCount].height;
+        smallestSpan = Math.min(smallestSpan, span);
+      }
+      return cellHeight / smallestSpan;
+    }
+
+    // Ranks a color among its neighbors in luminance, and spreads the ranks across the columns.
+    function getPreferredColumn(keys, index, columnCount) {
+      const neighborCount = Math.min(columnCount, keys.length);
+      const start = Math.max(0, Math.min(keys.length - neighborCount, index - (neighborCount >> 1)));
+      let rank = 0;
+      for (let i = start; i < start + neighborCount; i++) {
+        if (keys[i] < keys[index] || (keys[i] === keys[index] && i < index)) rank++;
+      }
+      return Math.floor((rank + 0.5) / neighborCount * columnCount);
+    }
+
+    function findNearestFreeColumn(columnBottoms, preferred, top) {
+      const isFree = column => columnBottoms[column] <= top + 1e-6;
+      for (let distance = 0; distance < columnBottoms.length; distance++) {
+        if (isFree(preferred - distance)) return preferred - distance;
+        if (isFree(preferred + distance)) return preferred + distance;
+      }
+    }
+
+    function layOutCells() {
+      chartWidth = chart.clientWidth;
+      const cellHeight = Number(sizeInput.value);
+      const columnCount = Math.floor(chartWidth / Math.round(cellHeight * 1.6));
+      const columnWidth = chartWidth / columnCount;
+
+      const multiple = HEXIT_MULTIPLES[colorsInput.value];
+      const isVisible = ({ red, green, blue }) => [red, green, blue].every(hexit => hexit % multiple === 0);
+      const visibleColors = colorsByHeight.filter(isVisible);
+      for (const color of colors) color.cell.hidden = !isVisible(color);
+
+      pixelsPerUnit = getPackedScale(visibleColors, columnCount, cellHeight);
+      if (multiple > 1) {
+        const availableHeight = innerHeight - header.offsetHeight - CHART_MARGIN - cellHeight;
+        pixelsPerUnit = Math.max(pixelsPerUnit, availableHeight / HEIGHT_RANGE);
+      }
+      chartPadding = cellHeight / 2;
+
+      chart.style.height = `${HEIGHT_RANGE * pixelsPerUnit + cellHeight}px`;
+      cells.style.fontSize = `${cellHeight < MIN_LABELED_SIZE ? 0 : cellHeight * 0.7}px`;
+      cells.style.lineHeight = `${cellHeight}px`;
+
+      const sortKey = sortKeys[orderInput.value];
+      const keys = sortKey && visibleColors.map(sortKey);
+      const columnBottoms = Array(columnCount).fill(-Infinity);
+
+      visibleColors.forEach((color, index) => {
+        const top = (WHITE_HEIGHT - color.height) * pixelsPerUnit;
+        const preferred = keys ? getPreferredColumn(keys, index, columnCount) : 0;
+        const column = findNearestFreeColumn(columnBottoms, preferred, top);
+        columnBottoms[column] = top + cellHeight;
+
+        Object.assign(color.cell.style, {
+          left: `${Math.round(column * columnWidth)}px`,
+          top: `${Math.round(top)}px`,
+          width: `${Math.floor(columnWidth)}px`,
+          height: `${cellHeight}px`,
+        });
+      });
+    }
+
+    // Axes
+
+    const LARGE_TEXT = 'large text (24px, or 18.7px bold)';
+    const WCAG_LEVELS = {
+      3: { name: 'AA', description: `WCAG AA for ${LARGE_TEXT}, UI components and graphics` },
+      4.5: { name: 'AA/AAA<sub>L</sub>', description: `WCAG AA for normal text<br>WCAG AAA for ${LARGE_TEXT}` },
+      7: { name: 'AAA', description: 'WCAG AAA for normal text' },
+    };
+    const LUMINANCE_TICKS = [1, 0.8, 0.6, 0.4, 0.3, 0.2, 0.1, 0.05, 0.02, 0];
+    const MIN_LINE_GAP = 4;
+    const TICK_HEIGHT = 14;
+
+    function getPriority(ratio) {
+      if (ratio === 1 || WCAG_LEVELS[ratio]) return 0;
+      if (ratio === 2 || ratio % 5 === 0) return 1;
+      return Number.isInteger(ratio) ? 2 : 3;
+    }
+
+    const PRIORITY_CLASSES = ['', 'whole', 'whole', 'half'];
+
+    // 1, 1.5, 2, ... 21, most important first, so that the others only fill the gaps.
+    const RATIOS = Array.from({ length: 41 }, (_, i) => 1 + i / 2)
+      .sort((a, b) => getPriority(a) - getPriority(b) || a - b);
+
+    const isOnChart = height => height < WHITE_HEIGHT + 1e-9 && height > BLACK_HEIGHT - 1e-9;
+
+    // Half steps are only shown between whole steps that are also shown.
+    function hasNeighbors(ratio, direction, shownSteps) {
+      return [ratio - 0.5, ratio + 0.5].every(neighbor =>
+        neighbor === 1 ||
+        shownSteps.has(direction * neighbor) ||
+        !isOnChart(anchor.height + direction * Math.log(neighbor)));
+    }
+
+    function renderContrastAxis() {
+      const isNarrow = matchMedia('(max-width: 899px)').matches;
+      const lineSteps = new Set();
+      const lineYs = [];
+      const labelSteps = new Set();
+      const labelSpans = [];
+      let html = '';
+
+      for (const ratio of RATIOS) {
+        const priority = getPriority(ratio);
+        const className = PRIORITY_CLASSES[priority];
+        const level = WCAG_LEVELS[ratio];
+
+        for (const direction of ratio === 1 ? [1] : [1, -1]) {
+          const height = anchor.height + direction * Math.log(ratio);
+          if (!isOnChart(height)) continue;
+
+          const y = toY(height);
+          const step = direction * ratio;
+          const canShow = (shownSteps, fits) =>
+            priority === 0 || ((priority < 3 || hasNeighbors(ratio, direction, shownSteps)) && fits);
+
+          if (canShow(lineSteps, lineYs.every(other => Math.abs(other - y) >= MIN_LINE_GAP))) {
+            lineSteps.add(step);
+            lineYs.push(y);
+            html += `<div class="line ${className}" style="top: ${y}px"></div>`;
+          }
+
+          const top = y - TICK_HEIGHT / 2;
+          const bottom = y + TICK_HEIGHT / 2 + (isNarrow && level ? TICK_HEIGHT : 0);
+          if (canShow(labelSteps, labelSpans.every(span => bottom <= span.top || top >= span.bottom))) {
+            labelSteps.add(step);
+            labelSpans.push({ top, bottom });
+            const levelHtml = level
+              ? `<span class="level" tabindex="0">${level.name}</span><span class="tooltip">${level.description}</span>`
+              : '';
+            html += `<span class="tick contrast ${className}" style="top: ${y}px">${levelHtml}${ratio}</span>`;
+          }
+        }
+      }
+      return html;
+    }
+
+    function renderLuminanceAxis() {
+      return LUMINANCE_TICKS.map(luminance => {
+        const label = String(luminance).replace('0.', '.');
+        return `<span class="tick luminance" style="top: ${toY(heightOf(luminance))}px">${label}</span>`;
+      }).join('');
+    }
+
+    function updateAxes() {
+      axes.innerHTML = renderContrastAxis() + renderLuminanceAxis();
+    }
+
+    // Readout
+
+    function updateSample(element, text, background) {
+      element.textContent = `#${text.hex}`;
+      element.style.color = `#${text.hex}`;
+      element.style.background = `#${background.hex}`;
+    }
+
+    function updateReadout() {
+      const ratio = Math.exp(Math.abs(anchor.height - compared.height));
+      const roundedDown = Math.floor(ratio * 100 + 1e-9) / 100;
+
+      byId('info').textContent = `#${compared.hex} L=${compared.luminance.toFixed(3)}`;
+      byId('ratio').textContent = `${roundedDown.toFixed(2)}:1`;
+      updateSample(byId('sample-on-anchor'), compared, anchor);
+      updateSample(byId('anchor-on-sample'), anchor, compared);
+    }
+
+    // Interaction
+
+    function setAnchor(color) {
+      if (color !== anchor && color === compared) compared = anchor;
+      anchor.cell.classList.remove('selected');
+      anchor = color;
+      anchor.cell.classList.add('selected');
+      updateAxes();
+      updateReadout();
+    }
+
+    function updateLayout() {
+      layOutCells();
+      updateAxes();
+    }
+
+    cells.addEventListener('pointerover', event => {
+      const color = colorByCell.get(event.target);
+      if (!color || event.pointerType !== 'mouse') return;
+      compared = color;
+      updateReadout();
+    });
+
+    cells.addEventListener('click', event => {
+      const color = colorByCell.get(event.target);
+      if (!color) return;
+      compared = anchor;
+      anchorInput.value = color.hex;
+      setAnchor(color);
+    });
+
+    anchorInput.addEventListener('input', () => {
+      const match = anchorInput.value.match(/^#?([0-9a-f]{3})$/i);
+      if (match) setAnchor(colors[parseInt(match[1], 16)]);
+    });
+
+    anchorInput.addEventListener('blur', () => {
+      anchorInput.value = anchor.hex;
+    });
+
+    orderInput.addEventListener('input', updateLayout);
+    sizeInput.addEventListener('input', updateLayout);
+    colorsInput.addEventListener('input', updateLayout);
+
+    updateLayout();
+    setAnchor(anchor);
+
+    new ResizeObserver(() => {
+      if (chart.clientWidth !== chartWidth) updateLayout();
+    }).observe(chart);
+  </script>
+</body>
+</html>
