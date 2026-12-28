@@ -1,109 +1,2686 @@
-<style>* { font-family: monospace; } td { text-align: center; padding: 0.2em; } table { display: inline-block; border-collapse: collapse; } .below td { border-bottom: 1px solid black; }</style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzzle Codes</title>
+<meta name="description" content="A one-page puzzlehunt code reference: Morse, Braille, semaphore, signal flags, pigpen, Baudot, NATO, periodic table and more. Prints on one side of letter paper; every code can be copied as JSON or TSV.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+/* CodesSym and CodesSrc: symbols the Google subsets of the Source fonts lack, embedded so every machine and the
+   PDF draw the same glyphs. Both are subsets, licensed under the SIL Open Font License 1.1
+   (https://openfontlicense.org).
+   CodesSym: sharp and flat from Bravura Text. Copyright © Steinberg Media Technologies GmbH, with Reserved Font
+   Name "Bravura".
+   CodesSrc: double dagger and dot above from Source Code Pro. Copyright © Adobe, with Reserved Font Name
+   "Source". */
+@font-face {
+  font-family: "CodesSym";
+  font-weight: 100 900;
+  src: url(data:font/woff;base64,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)
+    format("woff");
+  unicode-range: U+266D, U+266F;
+}
+@font-face {
+  font-family: "CodesSrc";
+  font-weight: 200 900;
+  src: url(data:font/woff;base64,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)
+    format("woff");
+  unicode-range: U+02D9, U+2021;
+  ascent-override: 96.5%;
+  descent-override: 30.5%;
+  line-gap-override: 0%;
+}
+/* the Google Fonts rules, copied here to override the metrics so caps sit at the centre of the line box
+   (ascent-descent = cap height) */
+@font-face {
+  font-family: "Source Code Pro";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcecodepro/v32/HI_SiYsKILxRpg3hIP6sJ7fM7PqlPuvWjMY.woff2)
+    format("woff2");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+  ascent-override: 96.5%;
+  descent-override: 30.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Source Code Pro";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcecodepro/v32/HI_SiYsKILxRpg3hIP6sJ7fM7PqlM-vWjMY.woff2)
+    format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  ascent-override: 96.5%;
+  descent-override: 30.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Source Code Pro";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcecodepro/v32/HI_SiYsKILxRpg3hIP6sJ7fM7PqlPevW.woff2)
+    format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  ascent-override: 96.5%;
+  descent-override: 30.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesans3/v20/nwpStKy2OAdR1K-IwhWudF-R3wwaZfrc.woff2) format("woff2");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+  ascent-override: 104.2%;
+  descent-override: 38.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesans3/v20/nwpStKy2OAdR1K-IwhWudF-R3wEaZfrc.woff2) format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  ascent-override: 104.2%;
+  descent-override: 38.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesans3/v20/nwpStKy2OAdR1K-IwhWudF-R3w8aZQ.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  ascent-override: 104.2%;
+  descent-override: 38.2%;
+  line-gap-override: 0%;
+}
 
-<table>
-<tr><td>A</td><td> 1</td><td>.-  </td><td>⠁</td><td>s,c,sw </td><td>ne,se,sw       </td><td>N</td><td>14</td><td>-.  </td><td>⠝</td><td>sw,c,se</td><td>Onw,ne,se,sw,nw</td></tr>
-<tr><td>B</td><td> 2</td><td>-...</td><td>⠃</td><td>s,c,w  </td><td>ne,se,sw,nw    </td><td>O</td><td>15</td><td>--- </td><td>⠕</td><td>w,c,nw </td><td>One,nw,sw,se   </td></tr>
-<tr><td>C</td><td> 3</td><td>-.-.</td><td>⠉</td><td>s,c,nw </td><td>se,sw,nw       </td><td>P</td><td>16</td><td>.--.</td><td>⠏</td><td>w,c,n  </td><td>Onw,ne,se      </td></tr>
-<tr><td>D</td><td> 4</td><td>-.. </td><td>⠙</td><td>s,c,n  </td><td>nw,ne,se,sw    </td><td>Q</td><td>17</td><td>--.-</td><td>⠟</td><td>w,c,ne </td><td>Osw,nw,ne,se   </td></tr>
-<tr><td>E</td><td> 5</td><td>.   </td><td>⠑</td><td>s,c,ne </td><td>nw,ne,se,sw,nw </td><td>R</td><td>18</td><td>.-. </td><td>⠗</td><td>w,c,e  </td><td>One,nw,sw      </td></tr>
-<tr><td>F</td><td> 6</td><td>..-.</td><td>⠋</td><td>s,c,e  </td><td>ne,nw,sw,se    </td><td>S</td><td>19</td><td>... </td><td>⠎</td><td>w,c,se </td><td>e,s,w          </td></tr>
-<tr><td>G</td><td> 7</td><td>--. </td><td>⠛</td><td>s,c,se </td><td>nw,ne,se       </td><td>T</td><td>20</td><td>-   </td><td>⠞</td><td>nw,c,n </td><td>n,e,s          </td></tr>
-<tr><td>H</td><td> 8</td><td>....</td><td>⠓</td><td>sw,c,w </td><td>sw,nw,ne,se    </td><td>U</td><td>21</td><td>..- </td><td>⠥</td><td>nw,c,ne</td><td>n,w,s          </td></tr>
-<tr><td>I</td><td> 9</td><td>..  </td><td>⠊</td><td>sw,c,nw</td><td>ne,nw,sw       </td><td>V</td><td>22</td><td>...-</td><td>⠧</td><td>n,c,se </td><td>e,n,w          </td></tr>
-<tr><td>J</td><td>10</td><td>.---</td><td>⠚</td><td>n,c,e  </td><td>One,se,sw      </td><td>W</td><td>23</td><td>.-- </td><td>⠺</td><td>ne,c,e </td><td>Oe,s,w         </td></tr>
-<tr><td>K</td><td>11</td><td>-.- </td><td>⠅</td><td>sw,c,n </td><td>One,se,sw,nw   </td><td>X</td><td>24</td><td>-..-</td><td>⠭</td><td>ne,c,se</td><td>On,e,s         </td></tr>
-<tr><td>L</td><td>12</td><td>.-..</td><td>⠇</td><td>sw,c,ne</td><td>Ose,sw,nw      </td><td>Y</td><td>25</td><td>-.--</td><td>⠽</td><td>nw,c,e </td><td>On,w,s         </td></tr>
-<tr><td>M</td><td>13</td><td>--  </td><td>⠍</td><td>sw,c,e </td><td>Onw,ne,se,sw   </td><td>Z</td><td>26</td><td>--..</td><td>⠵</td><td>e,c,se </td><td>Oe,n,w         </td></tr>
-</table>
+/* Everything on the sheet is sized in em of --fs, so the whole thing scales as one: 11px on narrow screens, up
+   to 13px on wide ones, 6.994pt in print (a 10.2in sheet). */
+:root {
+  --ink: #111;
+  --bg: #fff;
+  --dimop: 0.57;
+  --faint: #bbb;
+  --zebra: #f0f0f0;
+  --ptmix: 50%;
+  --fs: 11px;
+  --mono:
+    "CodesSym", "CodesSrc", "Source Code Pro", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono",
+    monospace;
+  --words:
+    "CodesSym", "CodesSrc", "Source Sans 3", "Source Sans Pro", -apple-system, "Helvetica Neue", Arial,
+    sans-serif;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8e8e8;
+    --bg: #141414;
+    --dimop: 0.47;
+    --faint: #555;
+    --zebra: #202020;
+    --ptmix: 20%;
+    color-scheme: dark;
+  }
+}
+@media (min-width: 1100px) {
+  :root {
+    --fs: min(0.92vw, 13px);
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+@page {
+  size: letter landscape;
+  margin: 0.4in;
+}
 
-<table>
-<tr><td>E</td><td>.</td></tr>
-<tr><td>T</td><td>-</td></tr>
-<tr><td>I</td><td>..</td></tr>
-<tr><td>A</td><td>.-</td></tr>
-<tr><td>N</td><td>-.</td></tr>
-<tr><td>M</td><td>--</td></tr>
-<tr><td>S</td><td>...</td></tr>
-<tr><td>U</td><td>..-</td></tr>
-<tr><td>R</td><td>.-.</td></tr>
-<tr><td>W</td><td>.--</td></tr>
-<tr><td>D</td><td>-..</td></tr>
-<tr><td>K</td><td>-.-</td></tr>
-<tr><td>G</td><td>--.</td></tr>
-<tr><td>O</td><td>---</td></tr>
-</table>
-<table>
-<tr><td>H</td><td>....</td></tr>
-<tr><td>V</td><td>...-</td></tr>
-<tr><td>F</td><td>..-.</td></tr>
-<tr><td>(Ü)</td><td>..--</td></tr>
-<tr><td>L</td><td>.-..</td></tr>
-<tr><td>(Ä)</td><td>.-.-</td></tr>
-<tr><td>P</td><td>.--.</td></tr>
-<tr><td>J</td><td>.---</td></tr>
-<tr><td>B</td><td>-...</td></tr>
-<tr><td>X</td><td>-..-</td></tr>
-<tr><td>C</td><td>-.-.</td></tr>
-<tr><td>Y</td><td>-.--</td></tr>
-<tr><td>Z</td><td>--..</td></tr>
-<tr><td>Q</td><td>--.-</td></tr>
-<tr><td>(Ö)</td><td>---.</td></tr>
-<tr><td>(CH)</td><td>----</td></tr>
-</table>
+/* page title: screen only */
+.title {
+  font-family: var(--words);
+  font-weight: 500;
+  font-size: calc(var(--fs) * 1.5);
+  line-height: 1.2;
+  margin: 0 auto 0.8em;
+  text-align: center;
+}
 
-<table>
-<tr><td>O</td><td>T</td><td>(num)</td><td>W</td></tr>
-<tr><td>w,c,nw</td><td>nw,c,n</td><td>n,c,ne</td><td>ne,c,e</td></tr>
-<tr><td>w,c,sw</td><td>sw,c,s</td><td>s,c,se</td><td>se,c,e</td></tr>
-<tr class="below"><td>H</td><td>A</td><td>G</td><td>Z</td></tr>
-<tr><td>P</td><td>J</td><td>U</td><td>X</td></tr>
-<tr><td>w,c,n</td><td>n,c,e</td><td>nw,c,ne</td><td>ne,c,se</td></tr>
-<tr><td>s,c,w</td><td>s,c,e</td><td>sw,c,nw</td><td>sw,c,se</td></tr>
-<tr class="below"><td>B</td><td>F</td><td>I</td><td>N</td></tr>
-<tr><td>K</td><td>Q</td><td>Y</td><td>V</td></tr>
-<tr><td>sw,c,n</td><td>w,c,ne</td><td>nw,c,e</td><td>n,c,se</td></tr>
-<tr><td>s,c,nw</td><td>w,c,se</td><td>sw,c,e</td><td>s,c,ne</td></tr>
-<tr class="below"><td>C</td><td>S</td><td>M</td><td>E</td></tr>
-<tr><td>R</td><td>L</td><td>D</td><td style="font-size: 60%">(cancel)</td></tr>
-<tr><td>w,c,e</td><td>sw,c,ne</td><td>s,c,n</td><td>nw,c,se</td></tr>
-</table>
+/* ---------- sheet layout ---------- */
+main {
+  font-size: var(--fs);
+  line-height: 1.15;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2em;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4em;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5em 2em;
+  align-items: flex-start;
+}
+.scroll {
+  overflow-x: auto;
+}
+/* the ASCII corner marker hangs .4em left of its grid, and the A–Z table's rotated header labels overhang its
+   right edge by a couple of px: give each scroll box that much room, so nothing is clipped and nothing scrolls
+   when it fits */
+#ascii-column .scroll {
+  padding-left: 0.5em;
+  margin-left: -0.5em;
+}
+#alphabet-block .scroll {
+  padding-right: 0.5em;
+  margin-right: -0.5em;
+}
+#baudot-column {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  gap: 0.2em;
+}
+#ascii-column {
+  gap: 0;
+}
+#squares-column {
+  gap: 0.25em;
+}
+#keyboard-column {
+  flex-direction: row;
+  gap: 1.5em;
+  align-items: stretch;
+}
+#side-column {
+  gap: 0.3em;
+  flex: 1;
+  min-width: 0;
+}
+#kana-row,
+#greek-row {
+  align-items: flex-end;
+}
+/* ---------- shared pieces ---------- */
+main svg {
+  display: block;
+}
+main b {
+  font-weight: 500;
+}
+main i {
+  font-style: normal;
+}
+h2 {
+  font-family: var(--words);
+  font-size: 0.75em;
+  font-weight: 500;
+  margin: 0 0 0.3em;
+}
+tt {
+  font-family: var(--mono);
+  font-size: 1em;
+}
+sup {
+  font-size: 0.6667em;
+  vertical-align: 0.5em;
+  line-height: 0;
+}
+.words {
+  font-family: var(--words);
+}
+.muted {
+  opacity: var(--dimop);
+}
+.glyph {
+  height: 1.33em;
+  width: auto;
+}
+.stroke-ink {
+  stroke: var(--ink);
+  fill: none;
+}
+.fill-ink {
+  fill: var(--ink);
+}
+.fill-faint {
+  fill: var(--faint);
+}
+/* credits */
+.note {
+  font-family: var(--words);
+  font-size: 0.5em;
+  line-height: 1.15;
+  margin: 0.6em 0 -1.75em;
+  text-align: right;
+  white-space: nowrap;
+}
+.note a {
+  color: inherit;
+  text-decoration: none;
+}
+.note a:hover {
+  text-decoration: underline;
+}
+/* lines of facts in the words font, digits grouped in <tt> */
+.facts {
+  font-family: var(--words);
+  font-size: 0.75em;
+  line-height: 1.5;
+  white-space: nowrap;
+  word-spacing: 0.12em;
+}
+.facts tt {
+  word-spacing: 0;
+}
+/* corner marker of a lookup grid (built by cornerMarker() below) */
+.corner-cell {
+  position: relative;
+  align-self: stretch;
+  justify-self: stretch;
+}
+.corner {
+  position: absolute;
+  overflow: visible;
+}
+.corner text {
+  font-family: var(--words);
+  font-size: 5px;
+  font-weight: 400;
+  fill: var(--ink);
+}
+/* two letters in one cell, set like a fraction with a thin drawn slash: the first hangs from the cap line, the
+   second sits on the baseline */
+.slashed {
+  white-space: nowrap;
+}
+.slashed i {
+  font-size: 0.6em;
+  display: inline-block;
+}
+.slashed i:first-child {
+  vertical-align: 0.453em;
+  margin-right: -0.12em;
+}
+.slashed i:last-child {
+  margin-left: -0.12em;
+}
+.slashed svg {
+  display: inline-block;
+  width: 0.36em;
+  height: 0.69em;
+  vertical-align: baseline;
+  overflow: visible;
+}
+/* overlays drawn by script over the keyboard and periodic table: cell borders, cell fills, the Li connector */
+#keyboard,
+#ptable {
+  position: relative;
+}
+.edges,
+.fills,
+.link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.edges,
+.link {
+  stroke: var(--ink);
+  stroke-width: 0.06;
+  fill: none;
+}
+.edges {
+  stroke-linecap: square;
+}
+.link {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fills {
+  z-index: -1;
+}
+.fills rect {
+  fill: color-mix(in srgb, var(--fill, transparent) var(--ptmix), var(--bg));
+}
 
-<div style="display: none">
-<svg width="40" height="40" viewBox="-25 -25 50 50"><path d="M -15 -15 L 0 0 L 0 20" stroke-width="3" stroke="black" fill="none"/><circle cx="0" cy="0" r="5" fill="black" /></svg>
+/* ---------- A–Z table, digits table ---------- */
+#alphabet,
+#digits {
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+#alphabet th,
+#digits th {
+  font-family: var(--words);
+  font-weight: 500;
+  font-size: 0.75em;
+  padding: 0;
+  position: relative;
+}
+#alphabet th {
+  height: 3.27em;
+}
+#digits th {
+  height: 2.2em;
+}
+th span {
+  position: absolute;
+  left: 50%;
+  bottom: 0.5em;
+  white-space: nowrap;
+  transform-origin: left bottom;
+  transform: rotate(-36deg);
+}
+#alphabet th span {
+  bottom: -0.15em;
+  line-height: 1;
+  text-align: left;
+}
+#alphabet td {
+  padding: 0.1em 0.25em;
+}
+#digits td {
+  padding: 0.1em 0.18em;
+}
+tbody tr {
+  height: 1.5em;
+}
+tbody tr:nth-child(even) {
+  background: var(--zebra);
+}
+.letter {
+  font-weight: 500;
+  text-align: center;
+}
+#alphabet .letter {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.center {
+  text-align: center;
+}
+.light {
+  font-weight: 300;
+}
+.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.score {
+  display: inline-block;
+  width: 1.25em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.swatch {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.4em;
+}
+#resistor-extras {
+  display: flex;
+  justify-content: space-between;
+  word-spacing: 0;
+}
+#resistor-extras span {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+#resistor-extras svg {
+  height: 1em;
+  width: 1.2em;
+}
+
+/* ---------- semaphore, Morse ---------- */
+#semaphore {
+  width: 19em;
+  height: auto;
+  aspect-ratio: 1;
+  align-self: center;
+}
+#semaphore text {
+  font-weight: 500;
+  font-size: 16.1px;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+#semaphore .aux {
+  font-family: var(--words);
+  font-size: 8.05px;
+  font-weight: 400;
+  opacity: var(--dimop);
+}
+#morse-tree {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  grid-auto-rows: 1.12em;
+  column-gap: 0.5em;
+  justify-content: space-between;
+  font-size: 1.25em;
+}
+#morse-tree div {
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  font-weight: 500;
+}
+#morse-tree span {
+  width: 1.05em;
+  text-align: center;
+  flex: none;
+}
+#morse-tree svg {
+  height: 0.5em;
+  width: auto;
+}
+
+/* ---------- pigpen, Braille, circle of fifths ---------- */
+.pigpen {
+  width: 100%;
+  height: auto;
+}
+.pigpen text {
+  font-size: 4.857px;
+  font-weight: 500;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+.pigpen .inverted {
+  fill: var(--bg);
+}
+#braille {
+  font-size: 1.5em;
+}
+#braille-grid {
+  display: grid;
+  grid-template-columns: repeat(11, auto);
+  grid-auto-rows: 1.5em;
+  gap: 0 0.48em;
+  justify-content: space-between;
+  justify-items: center;
+  align-items: center;
+  font-weight: 500;
+}
+.braille-extras {
+  grid-column: 7/-1;
+  justify-self: end;
+  align-self: end;
+  display: flex;
+  gap: 0.5em;
+  margin-right: 0.1em;
+}
+.boxed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.15em 0.4em;
+  box-shadow: inset 0 0 0 0.04em var(--ink);
+}
+.boxed small {
+  font-family: var(--words);
+  font-size: 0.5em;
+}
+#fifths-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+#fifths-block .note {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin: 0.6em 0 0;
+}
+.fifths {
+  width: 13.4em;
+  height: 13.4em;
+  flex: none;
+  overflow: visible;
+}
+.fifths text {
+  text-anchor: middle;
+  fill: var(--ink);
+}
+.fifths circle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.6;
+}
+.solfege {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  column-gap: 0.8em;
+  grid-auto-rows: 1.5em;
+  align-items: center;
+  justify-items: center;
+  font-family: var(--words);
+  margin-right: 0.6em;
+}
+.solfege i {
+  font-weight: 300;
+}
+
+/* ---------- Baudot, powers of two, codons ---------- */
+#baudot {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(8, auto);
+  column-gap: 1.3em;
+  justify-content: space-between;
+  align-items: center;
+  line-height: 1;
+  white-space: nowrap;
+}
+#baudot > div {
+  display: grid;
+  grid-template-columns: auto 0.62em 0.62em;
+  justify-items: center;
+  align-items: center;
+  gap: 0.45em;
+  height: 1.125em;
+}
+#baudot .token {
+  grid-column: 2/4;
+  font-size: 0.75em;
+}
+#powers-of-two {
+  word-spacing: 0;
+  font-family: var(--mono);
+}
+#powers-of-two span {
+  word-spacing: -0.25em;
+}
+#powers-of-two > div {
+  display: flex;
+  justify-content: space-between;
+}
+#powers-of-two tt + tt {
+  margin-left: 0.2em;
+}
+#codon {
+  display: grid;
+  grid-template-columns: auto repeat(4, minmax(0, 1fr)) 0.35em repeat(4, minmax(0, 1fr)) 0.35em repeat(
+      4,
+      minmax(0, 1fr)
+    ) 0.35em repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1.125em;
+  place-items: center;
+}
+#codon span {
+  display: grid;
+  grid-template-columns: 0.6em 0.85em;
+  column-gap: 0.12em;
+  align-items: baseline;
+  justify-items: start;
+}
+#codon small {
+  font-size: 0.5em;
+  font-family: var(--words);
+}
+#codon .stop {
+  letter-spacing: -0.05em;
+}
+#codon i {
+  font-weight: 300;
+}
+#codon .corner-cell,
+#codon .row-label {
+  grid-column: 1;
+  margin-right: 0.35em;
+}
+#codon .corner-cell {
+  grid-row: 1;
+}
+
+/* ---------- ASCII, zodiac, planets ---------- */
+#ascii {
+  display: grid;
+  grid-template-columns: auto repeat(16, minmax(0, 1fr));
+  grid-auto-rows: 1.2em;
+  place-items: center;
+  font-weight: 500;
+  font-size: 1.25em;
+}
+#ascii i {
+  font-weight: 300;
+}
+#ascii .row-label {
+  padding-right: 0.5em;
+}
+#ascii small {
+  font-size: 0.4em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+/* symbol tables: equal-width columns, a row of 1.6em drawn symbols, then tiny label rows */
+.symbols {
+  display: grid;
+  justify-content: space-between;
+  justify-items: center;
+  align-items: center;
+  white-space: nowrap;
+}
+#zodiac {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+#planets .symbols {
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+}
+.symbols b {
+  font-weight: 400;
+  line-height: 0;
+}
+.symbols i {
+  font-family: var(--words);
+  font-size: 0.5em;
+  line-height: 1.3;
+}
+.symbols i:empty::after {
+  content: "\a0";
+}
+.astro {
+  overflow: visible;
+  width: 1.6em;
+  height: 1.6em;
+  margin: 0 auto;
+  color: var(--ink);
+}
+#planets .note {
+  margin: 0.5em 0 -1.65em;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---------- Tap, Polybius, Roman, constants ---------- */
+.square {
+  display: grid;
+  grid-template-columns: repeat(6, 1.3em);
+  grid-auto-rows: 1.2em;
+  place-items: center;
+  font-weight: 500;
+  font-size: 1.25em;
+}
+.square > i {
+  font-weight: 300;
+}
+#roman {
+  font-size: 0.75em;
+  display: flex;
+  justify-content: center;
+  gap: 1.4em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+#constants {
+  word-spacing: 0;
+  text-align: center;
+}
+#constants tt + tt {
+  margin-left: 0.25em;
+}
+
+/* ---------- periodic table ---------- */
+#ptable {
+  display: grid;
+  grid-template-rows: repeat(7, 1.5em) 0.75em 1.5em 1.5em;
+  padding: 0.045em;
+  isolation: isolate;
+}
+#ptable > div {
+  position: relative;
+  justify-content: center;
+  line-height: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.25em;
+  padding: 0.3em 0 0.15em 0.7em;
+}
+#ptable > div > i {
+  position: absolute;
+  left: 0.1em;
+  top: 0.15em;
+  min-width: 1.8em;
+  font-size: 0.5em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+#ptable > .series {
+  padding-left: 0;
+  font-size: 0.75em;
+  letter-spacing: -0.02em;
+  align-items: center;
+  white-space: nowrap;
+}
+.category,
+.mole {
+  font-family: var(--words);
+  font-size: 0.75em;
+  white-space: nowrap;
+  align-self: start;
+}
+.category {
+  height: 1.5em;
+  line-height: 1.5;
+  text-align: center;
+}
+.category-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375em;
+}
+.at-left {
+  justify-self: start;
+}
+.at-right {
+  justify-self: end;
+}
+.at-bottom {
+  align-self: end;
+}
+.mole {
+  line-height: 1.333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.3em;
+  justify-self: center;
+}
+.orbitals {
+  display: flex;
+  gap: 0.3em;
+  margin-right: 1.9em;
+}
+.orbitals sup {
+  vertical-align: 0.45em;
+}
+
+/* ---------- keyboard ---------- */
+#keyboard {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+  --key-w: 1.95em;
+  --key-h: 3.5625em;
+  --legend-x: 2em;
+  padding: 0.045em 0.045em 0.045em calc(0.045em + var(--legend-x));
+}
+#keyboard > div {
+  display: flex;
+}
+/* a key is three rows: Dvorak + (Cangjie, or the shifted character on keys with no Cangjie letter), the QWERTY
+   key, Zhuyin + Dayi */
+#keyboard span {
+  flex: none;
+  width: var(--key-w);
+  height: var(--key-h);
+  padding: 0.16em 0.17em 0.14em;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 0.75em 1fr 0.75em;
+  align-items: start;
+}
+#keyboard b {
+  font-size: 1.25em;
+  grid-column: 1/3;
+  grid-row: 2;
+  text-align: center;
+  align-self: center;
+  line-height: 1;
+}
+#keyboard i {
+  font-size: 0.75em;
+  line-height: 1;
+  height: 1em;
+  display: block;
+}
+.dvorak {
+  grid-column: 1;
+  grid-row: 1;
+}
+.cangjie {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: right;
+}
+.zhuyin {
+  grid-column: 1;
+  grid-row: 3;
+}
+.dayi {
+  grid-column: 2;
+  grid-row: 3;
+  text-align: right;
+}
+/* legend: a box two key-rows tall beside the bottom two rows, reaching --legend-x past the keyboard's left edge */
+#keyboard .legend {
+  position: absolute;
+  left: 0;
+  bottom: 0.045em;
+  width: calc(var(--legend-x) + 1.8 * var(--key-w));
+  height: calc(2 * var(--key-h));
+  padding: 0.5em 0.45em 0.5em 0;
+  font-family: var(--words);
+}
+.shift {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  text-align: right;
+  margin-top: 0.25em;
+}
+
+/* ---------- Chinese zodiac, kana, Greek, keypad, footer ---------- */
+#chinese-zodiac {
+  display: flex;
+  justify-content: space-between;
+}
+.kana {
+  display: grid;
+  grid-template-columns: repeat(11, 1.14em);
+  grid-auto-rows: 1.5em;
+  place-items: center;
+  font-size: 0.75em;
+  line-height: 1;
+}
+.kana i {
+  font-weight: 300;
+}
+.n-box {
+  grid-column: 11;
+  grid-row: 3/6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1em;
+  padding: 0.15em 0.12em;
+  box-shadow: inset 0 0 0 0.06em var(--ink);
+  margin-left: 1em;
+}
+#katakana {
+  margin-right: 0.9em;
+}
+#greek {
+  display: grid;
+  grid-template-columns: repeat(8, 1.2em);
+  grid-auto-rows: 1.125em;
+  justify-items: center;
+  align-items: center;
+}
+#keypad {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  grid-auto-rows: 1.125em;
+  column-gap: 0.45em;
+  justify-content: space-between;
+  align-items: center;
+  white-space: nowrap;
+}
+#keypad b {
+  display: inline-block;
+  min-width: 0.8em;
+  text-align: center;
+  margin-right: 0.25em;
+}
+#footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.5em;
+  white-space: nowrap;
+  line-height: 1;
+}
+.fonts {
+  font-family: var(--words);
+  font-size: 0.5em;
+  line-height: 1.15;
+  white-space: normal;
+  min-width: 0;
+}
+/* version tag + URL badge, square corners. One red rectangle is the whole badge; the v0 box is a page-coloured
+   rectangle inset .15em inside it, so its red border and the URL's background are the same shape and cannot
+   misalign */
+.badge {
+  display: flex;
+  align-items: stretch;
+  background: #8b1a1a;
+}
+.version {
+  display: flex;
+  align-items: center;
+  margin: 0.15em;
+  padding: 0.15em 0.25em;
+  font-weight: 300;
+  background: var(--bg);
+  color: var(--ink);
+}
+.url {
+  display: flex;
+  align-items: center;
+  padding: 0.3em 0.4em;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ---------- data ---------- */
+.data {
+  max-width: 760px;
+  margin: 48px auto 64px;
+  font-size: 15px;
+  line-height: 1.4;
+  font-family: var(--words);
+}
+.data h1 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+}
+.controls label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.export {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 12px;
+  align-items: start;
+  padding: 6px 0;
+}
+.export details {
+  min-width: 0;
+}
+summary {
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+summary span {
+  font-weight: 500;
+  white-space: nowrap;
+}
+summary code,
+.export pre {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+summary code {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+details[open] code {
+  display: none;
+}
+.export pre {
+  margin: 6px 0 4px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  user-select: all;
+}
+
+/* ---------- the three layouts ---------- */
+@media print, (min-width: 1100px) {
+  /* three rows, each its own grid, 2em gutters. Top: table | stars+Morse | pigpen+Braille+circle of fifths. Band
+     and bottom share the 49.5em left column; band's last column lines up with the top's. */
+  main {
+    gap: 2em;
+    width: 105em;
+    margin: 0 auto;
+  }
+  .title {
+    width: calc(var(--fs) * 105);
+    text-align: left;
+  }
+  .top,
+  .band,
+  .low {
+    display: grid;
+    gap: 2em;
+  }
+  .top {
+    grid-template-columns: 59em 21em 21em;
+  }
+  .band {
+    grid-template-columns: 49.5em 30.5em 21em;
+  }
+  .low {
+    grid-template-columns: 49.5em 53.5em;
+  }
+  .stack,
+  .row {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 1em;
+  }
+  #alphabet {
+    width: 59em;
+  }
+  #ptable {
+    grid-template-columns: repeat(18, 1fr);
+  }
+  .scroll {
+    overflow: visible;
+  }
+}
+/* narrower screens: the same blocks, wrapped into as many columns as fit and centred */
+@media screen and (max-width: 1099.98px) {
+  main {
+    align-items: center;
+  }
+  .top,
+  .band,
+  .low {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2em;
+    width: 100%;
+  }
+  section,
+  .stack,
+  .row {
+    max-width: 100%;
+  }
+  .top > .stack,
+  #squares-column {
+    width: 21em;
+  }
+  #digits-column {
+    width: 49.5em;
+    justify-content: center;
+    gap: 1.5em 1em;
+  }
+  #baudot-column {
+    flex: 1 1 27.6em;
+    max-width: 29.2em;
+  }
+  #ascii-column {
+    width: 30.5em;
+  }
+  #ptable-block {
+    width: 49.5em;
+  }
+  #ptable {
+    grid-template-columns: repeat(18, 2.75em);
+    width: 49.5em;
+  }
+  #keyboard-column {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2em 1.5em;
+    align-items: flex-start;
+  }
+  #side-column {
+    flex: 0 1 21.6em;
+    gap: 1em;
+  }
+  #tap-block,
+  #polybius-block {
+    flex: none;
+  }
+  #squares-column > .row {
+    width: 100%;
+  }
+  #squares-column > .row,
+  #kana-row,
+  #greek-row {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+  .note {
+    white-space: normal;
+    text-align: left;
+    margin-bottom: 0;
+  }
+}
+@media print {
+  /* laid out at 4x and scaled down: Chrome snaps print text to whole px, which at 7pt is a tenth of an em */
+  :root {
+    --ink: #000;
+    --dimop: 0.54;
+    --zebra: #eee;
+    --fs: 27.976pt;
+  }
+  body {
+    padding: 0;
+  }
+  .title,
+  .data {
+    display: none;
+  }
+  .sheet-wrap {
+    width: 10.2in;
+    height: 7.7in;
+    overflow: hidden;
+  }
+  main {
+    transform: scale(0.25);
+    transform-origin: 0 0;
+  }
+}
+</style>
+</head>
+<body>
+<h1 class="title">betaveros’s overly comprehensive code sheet</h1>
+
+<div class="sheet-wrap">
+  <main>
+    <div class="top">
+      <section id="alphabet-block">
+        <div class="scroll"><table id="alphabet"></table></div>
+        <p class="note">
+          ASL drawings from wpclipart.com (public domain).
+          Gold-Bug <span class="muted">J</span>, <span class="muted">K</span>, <span class="muted">Q</span>, <span class="muted">W</span>, <span class="muted">X</span>, <span class="muted">Z</span>
+          were added by Tyler Akins (rumkin.com), not in the original Poe.
+          Dancing men <span class="muted">F</span>, <span class="muted">J</span>, <span class="muted">K</span>, <span class="muted">Q</span>, <span class="muted">U</span>, <span class="muted">W</span>, <span class="muted">X</span>, <span class="muted">Z</span>
+          were added in Gutenberg Labo’s GL-DancingMen font used here, not in the original Doyle.
+        </p>
+      </section>
+      <div class="stack">
+        <section><svg id="semaphore" viewBox="-102 -102 204 204"></svg></section>
+        <section><div id="morse-tree"></div></section>
+      </div>
+      <div class="stack">
+        <section id="pigpen-block"></section>
+        <section id="braille"><div id="braille-grid"></div></section>
+        <section id="fifths-block"></section>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="row" id="digits-column">
+        <section>
+          <table id="digits"></table>
+          <div class="facts" id="resistor-extras">
+            <span>
+              <svg viewBox="0 0 24 20">
+                <rect width="24" height="20" fill="#d4af37"/>
+                <rect x=".6" y=".6" width="22.8" height="18.8" fill="none" stroke="#111" stroke-width="1.2"/>
+              </svg>
+              gold ×0.1, ±5%
+            </span>
+            <span>
+              <svg viewBox="0 0 24 20">
+                <rect width="24" height="20" fill="#c0c0c0"/>
+                <rect x=".6" y=".6" width="22.8" height="18.8" fill="none" stroke="#111" stroke-width="1.2"/>
+              </svg>
+              silver ×0.01, ±10%
+            </span>
+            <span>
+              <svg viewBox="0 0 24 20">
+                <rect width="24" height="20" fill="#ffb3c6"/>
+                <rect x=".6" y=".6" width="22.8" height="18.8" fill="none" stroke="#111" stroke-width="1.2"/>
+              </svg>
+              pink ×0.001
+            </span>
+          </div>
+        </section>
+        <div class="stack" id="baudot-column">
+          <section>
+            <h2>Baudot (LSB left)</h2>
+            <div id="baudot"></div>
+          </section>
+          <div class="facts" id="powers-of-two">
+            <div>
+              <span>2<sup>15</sup> = <tt>32</tt><tt>768</tt></span>
+              <span>2<sup>31</sup> = <tt>2</tt><tt>147</tt><tt>483</tt><tt>648</tt></span>
+              <span>2<sup>63</sup> = <tt><span style="visibility:hidden">1</span>9</tt><tt>223</tt><tt>372</tt><tt>036</tt><tt>854</tt><tt>775</tt><tt>808</tt></span>
+            </div>
+            <div>
+              <span>2<sup>16</sup> = <tt>65</tt><tt>536</tt></span>
+              <span>2<sup>32</sup> = <tt>4</tt><tt>294</tt><tt>967</tt><tt>296</tt></span>
+              <span>2<sup>64</sup> = <tt>18</tt><tt>446</tt><tt>744</tt><tt>073</tt><tt>709</tt><tt>551</tt><tt>616</tt></span>
+            </div>
+          </div>
+          <section><div id="codon"></div></section>
+        </div>
+      </div>
+      <div class="stack" id="ascii-column">
+        <section class="scroll">
+          <h2>ASCII</h2>
+          <div id="ascii"></div>
+        </section>
+        <div class="symbols" id="zodiac">
+          <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M1.732 5.418A2.5 2.5 0 1 1 6 3.65a2.5 2.5 0 1 1 4.268 1.768M6 3.65v7.5"/></svg></b>
+          <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M9.333 7.517a3.333 3.333 0 1 0-6.666-.001 3.333 3.333 0 0 0 6.666 0zM2.667.85a3.333 3.333 0 1 0 6.666 0"/></svg></b>
+          <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M3.5 2.022v7.956m5-7.956v7.956M11 1A9.995 9.995 0 0 1 1 1m10 10a10.001 10.001 0 0 0-10 0"/></svg></b>
+          <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M11 6a1.667 1.667 0 1 0-3.334 0A1.667 1.667 0 0 0 11 6zM1 6a1.667 1.667 0 1 0 3.334 0A1.667 1.667 0 0 0 1 6zm10 0a5 5 0 0 0-8.535-3.535M1 6a5 5 0 0 0 8.535 3.535"/></svg></b>
+          <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M4.75 7.25C4.75 6 3.5 4.75 3.5 3.5a2.5 2.5 0 0 1 5 0c0 2.5-1.25 3.75-1.25 6.25a1.25 1.25 0 0 0 2.5 0m-5-2.5a1.25 1.25 0 1 0-2.5 0 1.25 1.25 0 0 0 2.5 0zm0 0"/></svg></b>
+          <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M1.366 4.384A1.25 1.25 0 1 1 3.5 3.5v5m5-3.75a1.25 1.25 0 0 1 2.5 0A3.75 3.75 0 0 1 7.25 8.5M6 3.5a1.25 1.25 0 0 1 2.5 0v5c0 .69.56 1.25 1.25 1.25M3.5 3.5a1.25 1.25 0 0 1 2.5 0v5"/></svg></b>
+          <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M1 6h2.5a2.5 2.5 0 0 1 5 0H11M1 8.5h10"/></svg></b>
+          <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M10.009 8.241v-1.25h1.25M1.366 4.384A1.25 1.25 0 1 1 3.5 3.5v5m0-5a1.25 1.25 0 0 1 2.5 0v5m0-5a1.25 1.25 0 0 1 2.5 0v5a1.25 1.25 0 1 0 2.134-.884l-.5-.5"/></svg></b>
+          <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="m3.456 3.544 5 5m-7.5 2.5 10-10m-2.5 0h2.5v2.5"/></svg></b>
+          <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M.85 4.333h1.667L4.183 11 5.85 4.333h3.333A1.666 1.666 0 1 0 7.74 3.5l2.887 5a1.667 1.667 0 1 1-3.11.833"/></svg></b>
+          <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M1 7.75a1.77 1.77 0 0 1 2.5 0 1.767 1.767 0 0 0 2.5 0 1.77 1.77 0 0 1 2.5 0 1.767 1.767 0 0 0 2.5 0M1 4.25a1.77 1.77 0 0 1 2.5 0 1.767 1.767 0 0 0 2.5 0 1.77 1.77 0 0 1 2.5 0 1.767 1.767 0 0 0 2.5 0"/></svg></b>
+          <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M9.125 1.67a5 5 0 0 0 0 8.66m-6.25 0a5 5 0 0 0 0-8.66M1 5.998h10.003"/></svg></b>
+
+          <i>Aries</i>
+          <i>Taurus</i>
+          <i>Gemini</i>
+          <i>Cancer</i>
+          <i>Leo</i>
+          <i>Virgo</i>
+          <i>Libra</i>
+          <i>Scorpio</i>
+          <i>Sagittarius</i>
+          <i>Capricorn</i>
+          <i>Aquarius</i>
+          <i>Pisces</i>
+
+          <i>3/21–</i>
+          <i>4/20–</i>
+          <i>5/21–</i>
+          <i>6/21–</i>
+          <i>7/23–</i>
+          <i>8/23–</i>
+          <i>9/23–</i>
+          <i>10/23–</i>
+          <i>11/22–</i>
+          <i>12/22–</i>
+          <i>1/20–</i>
+          <i>2/19–</i>
+        </div>
+      </div>
+      <div class="stack" id="squares-column">
+        <div class="row">
+          <section id="tap-block">
+            <h2>Tap</h2>
+            <div class="square" id="tap"></div>
+          </section>
+          <section id="polybius-block">
+            <h2>Polybius</h2>
+            <div class="square" id="polybius"></div>
+          </section>
+        </div>
+        <div id="roman"></div>
+        <div class="facts" id="constants">
+          <div>π = <tt>3.14159</tt><tt>26535</tt><tt>89793</tt><tt>23846</tt><tt>26433</tt><tt>83279</tt><tt>50288</tt>…</div>
+          <div>e = <tt>2.71828</tt><tt>18284</tt><tt>59045</tt><tt>23536</tt><tt>02874</tt><tt>71352</tt><tt>66249</tt>…</div>
+        </div>
+        <section id="planets">
+          <div class="symbols">
+            <b><svg class="astro" viewBox="0 0 12 12"><path fill="currentColor" d="M6 5.102a.899.899 0 1 0 0 1.797.899.899 0 0 0 0-1.797Z"/><path fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="miter" transform="matrix(.1 0 0 -.1 0 12)" d="M110 60c0 27.617-22.383 50-50 50S10 87.617 10 60s22.383-50 50-50 50 22.383 50 50z"/></svg></b>
+            <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M8 5a1.999 1.999 0 1 0-4 0 1.999 1.999 0 1 0 4 0ZM4 1a1.999 1.999 0 1 0 4 0M6 11V7M4 9h4"/></svg></b>
+            <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M6 11V7M4 9h4m1-5a3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3Z"/></svg></b>
+            <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter" d="M11 6A5 5 0 1 0 1 6a5 5 0 0 0 10 0zm-5 5V1M1 6h10"/></svg></b>
+            <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M3.5 1a5 5 0 1 1 0 10c1.785-1.031 2.887-2.938 2.887-5S5.285 2.031 3.5 1zm0 0"/></svg></b>
+            <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M9 7c0-2.207-1.793-4-4-4S1 4.793 1 7s1.793 4 4 4 4-1.793 4-4ZM7.828 4.172 11 1M9.23 1H11v1.77"/></svg></b>
+            <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M2.25 1a4.33 4.33 0 0 1 0 7.5h7.5M7.25 6v5"/></svg></b>
+            <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M3 3h4M5 1v5a1.999 1.999 0 1 1 3.414 1.414C7.508 8.32 7 9.72 7 11"/></svg></b>
+            <b><svg class="astro" viewBox="0 0 12 12"><path fill="currentColor" d="M6 7.602a.899.899 0 1 0 0 1.797.899.899 0 0 0 0-1.797Z"/><path fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" transform="matrix(.1 0 0 -.1 0 12)" d="M60 60v50M35 85l25 25 25-25m0-50c0 13.79-11.21 25-25 25S35 48.79 35 35s11.21-25 25-25 25 11.21 25 25Zm0 0"/></svg></b>
+            <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M6 11V1M3.5 7.25h5M2.25 1a3.751 3.751 0 0 0 7.5 0"/></svg></b>
+            <b><svg class="astro" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" d="M7.25 2.25a1.25 1.25 0 1 0-2.498-.002 1.25 1.25 0 0 0 2.498.002ZM6 11V4.75m-2.5 2.5h5M2.25 1a3.751 3.751 0 0 0 7.5 0"/></svg></b>
+
+            <i>Sun</i>
+            <i>Mercury</i>
+            <i>Venus</i>
+            <i>Earth</i>
+            <i>Moon</i>
+            <i>Mars</i>
+            <i>Jupiter</i>
+            <i>Saturn</i>
+            <i>Uranus</i>
+            <i>Neptune</i>
+            <i>Pluto</i>
+
+            <i>gold</i>
+            <i>mercury</i>
+            <i>copper</i>
+            <i></i>
+            <i>silver</i>
+            <i>iron</i>
+            <i>tin</i>
+            <i>lead</i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+          <p class="note"><span>Planet, zodiac symbols adapted from Denis Moskowitz, Kwamikagami (Wikimedia Commons), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></p>
+        </section>
+      </div>
+    </div>
+
+    <div class="low">
+      <section id="ptable-block">
+        <div class="scroll"><div id="ptable"></div></div>
+      </section>
+      <div class="stack" id="keyboard-column">
+        <section class="scroll"><div id="keyboard"></div></section>
+        <div class="stack" id="side-column">
+          <div class="facts" id="chinese-zodiac">
+            <span>Rat</span>
+            <span>Ox</span>
+            <span>Tiger</span>
+            <span>Rabbit</span>
+            <span>Dragon</span>
+            <span>Snake</span>
+            <span>Horse</span>
+            <span>Goat</span>
+            <span>Monkey</span>
+            <span>Rooster</span>
+            <span>Dog</span>
+            <span>Pig</span>
+          </div>
+          <div class="row" id="kana-row">
+            <section><div class="kana" id="hiragana"></div></section>
+            <section><div class="kana" id="katakana"></div></section>
+          </div>
+          <div class="row" id="greek-row">
+            <section><div id="greek"></div></section>
+            <section><div id="keypad"></div></section>
+          </div>
+          <div id="footer">
+            <span class="fonts">Fonts: Source Code Pro, Source Sans 3 (Adobe, SIL OFL)</span>
+            <span class="badge">
+              <span class="version">v0</span>
+              <a class="url" href="https://vero.site/codes">vero.site/codes</a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="data">
+  <h1>Data</h1>
+  <div class="controls">
+    <label>
+      Format
+      <select id="format">
+        <option value="pairs">JSON pairs</option>
+        <option value="object">JSON object</option>
+        <option value="inverse">Inverse object</option>
+        <option value="tsv">TSV</option>
+      </select>
+    </label>
+    <label>
+      Letters
+      <select id="case">
+        <option value="upper">A</option>
+        <option value="lower">a</option>
+      </select>
+    </label>
+  </div>
+  <div id="codes"></div>
 </div>
 
 <script>
-	let baseSvg = document.querySelector("svg");
-	let positions = {
-		"c": "0 0",
-		"n": "0 -20",
-		"e": "20 0",
-		"s": "0 20",
-		"w": "-20 0",
-		"ne": "14 -14",
-		"nw": "-14 -14",
-		"se": "14 14",
-		"sw": "-14 14",
-	};
-	let cond = true;
-	if (true) {
-		Array.from(document.querySelectorAll('td')).forEach((td) => {
-			if (td.textContent.includes(",")) {
-				let content = td.textContent.trim();
-				td.textContent = "";
+const $ = (id) => document.getElementById(id);
+const range = (n) => [...Array(n).keys()];
 
-				let svg = baseSvg.cloneNode(true);
-				let path = svg.childNodes[0];
-				if (content.startsWith("O")) {
-					content = content.slice(1);
-				} else {
-					svg.removeChild(svg.childNodes[1]);
-				}
-				path.setAttributeNS(null, 'd', "M" + content.split(",").map((c) => positions[c]).join("L"));
+/* ================= data ================= */
+const AZ = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
 
-				td.appendChild(svg);
-			}
-		});
-	}
+const MORSE = {
+  A: ".-", B: "-...", C: "-.-.", D: "-..", E: ".", F: "..-.", G: "--.",
+  H: "....", I: "..", J: ".---", K: "-.-", L: ".-..", M: "--", N: "-.",
+  O: "---", P: ".--.", Q: "--.-", R: ".-.", S: "...", T: "-", U: "..-",
+  V: "...-", W: ".--", X: "-..-", Y: "-.--", Z: "--..",
+  0: "-----", 1: ".----", 2: "..---", 3: "...--", 4: "....-",
+  5: ".....", 6: "-....", 7: "--...", 8: "---..", 9: "----.",
+};
+const MORSE_EXTRA = { Ü: "..--", Ä: ".-.-", Ö: "---.", CH: "----" };
+
+/* Braille: A–J use the top four dots, K–T add dot 3, U–Z add dots 3 and 6. W came later and sits outside the
+   pattern. */
+const BRAILLE_DECADE = ["1", "12", "14", "145", "15", "124", "1245", "125", "24", "245"];
+const BRAILLE = { W: "2456" };
+AZ.filter((letter) => letter !== "W").forEach((letter, i) => {
+  const lowerDots = ["", "3", "36"][Math.floor(i / 10)];
+  BRAILLE[letter] = [...(BRAILLE_DECADE[i % 10] + lowerDots)].sort().join("");
+});
+
+/* Semaphore: arm positions are numbered 0–7 clockwise from straight down. Row i holds the pairs (i, i+1), (i,
+   i+2), …; ~ is cancel, # is numerals. */
+const SEMAPHORE_ROWS = ["ABCDEFG", "HIKLMN", "OPQRS", "TUY~", "#JV", "WX", "Z"];
+const SEMAPHORE = {};
+const SEMAPHORE_BY_ARMS = {};
+SEMAPHORE_ROWS.forEach((row, first) => {
+  [...row].forEach((letter, i) => {
+    const second = first + i + 1;
+    SEMAPHORE[letter] = [first, second];
+    SEMAPHORE_BY_ARMS[first + "," + second] = letter;
+  });
+});
+function semaphoreAt(arm1, arm2) {
+  const a = (arm1 + 8) % 8;
+  const b = (arm2 + 8) % 8;
+  return SEMAPHORE_BY_ARMS[Math.min(a, b) + "," + Math.max(a, b)];
+}
+
+const NATO = (
+  "Alfa Bravo Charlie Delta Echo Foxtrot Golf Hotel India Juliett Kilo Lima Mike " +
+  "November Oscar Papa Quebec Romeo Sierra Tango Uniform Victor Whiskey Xray Yankee Zulu"
+).split(" ");
+
+const SCRABBLE_VALUES = [1, 3, 3, 2, 1, 4, 2, 4, 1, 8, 5, 1, 3, 1, 1, 3, 10, 1, 1, 1, 1, 4, 4, 8, 4, 10];
+const SCRABBLE_TILES = [9, 2, 2, 4, 12, 2, 3, 2, 9, 1, 1, 4, 2, 6, 8, 2, 1, 6, 4, 6, 4, 2, 2, 1, 2, 1];
+
+/* keyboard layouts, by QWERTY key */
+function zip(keys, values) {
+  const valueList = [...values];
+  return Object.fromEntries([...keys].map((key, i) => [key, valueList[i]]));
+}
+const CANGJIE = zip(
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  "日月金木水火土竹戈十大中一弓人心手口尸廿山女田難卜重",
+);
+const ZHUYIN = zip(
+  "1QAZ2WSX3EDC4RFV5TGB6YHN7UJM8IK,9OL.0P;/-",
+  "ㄅㄆㄇㄈㄉㄊㄋㄌˇㄍㄎㄏˋㄐㄑㄒㄓㄔㄕㄖˊㄗㄘㄙ˙ㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ",
+);
+const DAYI = zip(
+  "1234567890QWERTYUIOPASDFGHJKL;ZXCVBNM,./",
+  "言牛目四王車田八足金石山一工糸火艸木口耳人革日土手鳥月立女虫心水鹿禾馬魚雨力舟竹",
+);
+/* Dayi's six extra keys for typing Taiwanese addresses (not components); shown grey */
+const DAYI_ADDRESS = zip("`-\\'[]", "巷鄉鎮號路街");
+const DVORAK = zip(
+  "`1234567890-=QWERTYUIOP[]\\ASDFGHJKL;'ZXCVBNM,./",
+  "`1234567890[]',.PYFGCRL/=\\AOEUIDHTNS-;QJKXBMWVZ",
+);
+const SHIFTED = zip("`1234567890-=[]\\;',./", "~!@#$%^&*()_+{}|:\"<>?");
+
+const GOLD_BUG = {
+  A: "5", B: "2", C: "-", D: "†", E: "8", F: "1", G: "3", H: "4", I: "6", L: "0",
+  M: "9", N: "*", O: "‡", P: ".", R: "(", S: ")", T: ";", U: "?", V: "¶", Y: ":",
+};
+const GOLD_BUG_EXTRA = { J: ",", K: "7", Q: "$", W: "]", X: "¢", Z: "[" };
+
+const AMINO = {
+  A: "Ala", R: "Arg", N: "Asn", D: "Asp", C: "Cys", E: "Glu", Q: "Gln",
+  G: "Gly", H: "His", I: "Ile", L: "Leu", K: "Lys", M: "Met", F: "Phe",
+  P: "Pro", S: "Ser", T: "Thr", W: "Trp", Y: "Tyr", V: "Val",
+};
+/* DNA codons in TCAG order, * = stop */
+const BASES = "TCAG";
+const CODONS = "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG";
+const codonAt = (first, second, third) => CODONS[first * 16 + second * 4 + third];
+
+/* ITA2 (Baudot): index = value with element 1 as the least significant bit */
+const ITA2_LETTERS = (
+  "NUL E LF A SP S I U CR D R J N F C K " +
+  "T Z L W H Y P Q O B G FIGS M X V LTRS"
+).split(" ");
+const ITA2_FIGURES = [
+  "", "3", "", "-", "", "'", "8", "7", "", "ENQ", "4", "BEL", ",", "!", ":", "(",
+  "5", "+", ")", "2", "£", "6", "0", "1", "9", "?", "&", "", ".", "/", "=", "",
+];
+const tape = (value) => range(5).map((bit) => (value >> bit) & 1).join(""); // elements 1→5
+const BAUDOT = Object.fromEntries(ITA2_LETTERS.map((letter, value) => [letter, tape(value)]));
+
+const binary = (n, width) => n.toString(2).padStart(width, "0");
+const ternary = (n) => n.toString(3).padStart(3, "0");
+
+/* 24-letter Bacon cipher: I = J, U = V */
+function bacon24(letterIndex) {
+  let n = letterIndex;
+  if (letterIndex > 20) n -= 2;
+  else if (letterIndex > 8) n -= 1;
+  return binary(n, 5).replace(/0/g, "A").replace(/1/g, "B");
+}
+
+const KEYPAD = { 2: "ABC", 3: "DEF", 4: "GHI", 5: "JKL", 6: "MNO", 7: "PQRS", 8: "TUV", 9: "WXYZ" };
+const GREEK = [..."αβγδεζηθικλμνξοπρστυφχψω"];
+const ROMAN = [["I", 1], ["V", 5], ["X", 10], ["L", 50], ["C", 100], ["D", 500], ["M", 1000]];
+const TAP = "ABCDEFGHIJLMNOPQRSTUVWXYZ"; // no K
+const POLYBIUS = "ABCDEFGHIKLMNOPQRSTUVWXYZ"; // no J
+
+const RESISTOR = [
+  ["black", "#000"], ["brown", "#7b4a12"], ["red", "#e3231b"], ["orange", "#f28c00"], ["yellow", "#f9d616"],
+  ["green", "#1f9d3a"], ["blue", "#1a47b8"], ["violet", "#7d3fb0"], ["grey", "#888"], ["white", "#fff"],
+];
+/* major mnemonic system: digit → consonant sounds */
+const MAJOR = ["s z", "t d", "n", "m", "r", "l", "j sh ch", "k g", "f v", "p b"];
+
+const HIRAGANA = ["あかさたなはまやらわん", "いきしちにひみ り  ", "うくすつぬふむゆる  ", "えけせてねへめ れ  ", "おこそとのほもよろを "];
+const KATAKANA = ["アカサタナハマヤラワン", "イキシチニヒミ リ  ", "ウクスツヌフムユル  ", "エケセテネヘメ レ  ", "オコソトノホモヨロヲ "];
+const KANA_CONSONANTS = ["", "k", "s", "t", "n", "h", "m", "y", "r", "w"];
+const KANA_VOWELS = "aiueo";
+
+const ASCII_CONTROL = (
+  "NUL SOH STX ETX EOT ENQ ACK BEL BS HT LF VT FF CR SO SI " +
+  "DLE DC1 DC2 DC3 DC4 NAK SYN ETB CAN EM SUB ESC FS GS RS US"
+).split(" ");
+
+const ELEMENTS = (
+  "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr " +
+  "Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W " +
+  "Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt " +
+  "Ds Rg Cn Nh Fl Mc Lv Ts Og"
+).split(" ");
+const ELEMENT_NAMES = (
+  "Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminium " +
+  "Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese " +
+  "Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton Rubidium Strontium " +
+  "Yttrium Zirconium Niobium Molybdenum Technetium Ruthenium Rhodium Palladium Silver Cadmium Indium Tin " +
+  "Antimony Tellurium Iodine Xenon Caesium Barium Lanthanum Cerium Praseodymium Neodymium Promethium " +
+  "Samarium Europium Gadolinium Terbium Dysprosium Holmium Erbium Thulium Ytterbium Lutetium Hafnium " +
+  "Tantalum Tungsten Rhenium Osmium Iridium Platinum Gold Mercury Thallium Lead Bismuth Polonium Astatine " +
+  "Radon Francium Radium Actinium Thorium Protactinium Uranium Neptunium Plutonium Americium Curium " +
+  "Berkelium Californium Einsteinium Fermium Mendelevium Nobelium Lawrencium Rutherfordium Dubnium " +
+  "Seaborgium Bohrium Hassium Meitnerium Darmstadtium Roentgenium Copernicium Nihonium Flerovium Moscovium " +
+  "Livermorium Tennessine Oganesson"
+).split(" ");
+/* category of each element by atomic number (an index into ELEMENT_CATEGORIES), following
+   betaveros.github.io/periodic.html */
+const CATEGORY_OF_ELEMENT =
+  "5601455556013455560122222222223445560122222222223344560177777777777777722222222233334601888888888888888222222222333336";
+/* name, that page's colour, and label width in em. Fills mix the colour into the page background by --ptmix. */
+const ELEMENT_CATEGORIES = [
+  ["Alkali metal", "#ffaaaa", 6.3],
+  ["Alkaline earth", "#ffddbb", 7.2],
+  ["Transition metal", "#ffcccc", 8.3],
+  ["Post-transition", "#cccccc", 7.5],
+  ["Metalloid", "#ddddaa", 5.3],
+  ["Nonmetal", "#bbffbb", 5.6],
+  ["Noble gas", "#bbffff", 5.5],
+  ["Lanthanide", "#ffccff", 6.2],
+  ["Actinide", "#ffbbdd", 5],
+];
+/* electron subshells in filling order */
+const SUBSHELLS = "1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p".split(" ");
+const SUBSHELL_CAPACITY = { s: 2, p: 6, d: 10, f: 14 };
+
+/* ASL: fixed-width centre-line tracings of the public-domain wpclipart.com drawings, from the Wikimedia Commons
+   copies (Sign language A–Z.svg) */
+const ASL = {
+  A: { box: [74.7, 100], path: "M68,1.1L65.5,0.8L62.9,1.8L60.2,4.8L57.9,9.5M68,1.2L67.2,5.4L67,9.4L67.4,10.2L69.1,10.8M68.1,1.2L70.1,1.6L70.6,2.6L70,8.6L69.1,10.8M57.8,9.5L57.3,9.2L50.2,9.1L48.4,10.2L46.4,12M57.8,9.6L58.2,15.8L59.6,23.4M69.1,10.9L71.8,17.9L72.2,20.4L71.9,22.8L73,24.6L72.7,27.3L71.6,31.2L68.1,47.9L65.8,54.1L60.6,63.4L56.4,69.2L50.9,74.2M46.4,12L45,11.2L42.1,8.4L36.2,8L34.6,8.4L33.2,9.4L30.1,13.3M46.4,12.1L45.9,15.9L43.6,27L43.2,30.7L43.4,34M30,13.3L25.7,11.7L23.8,11.4L21.7,11.9L19.6,13.6L17.7,16.5L15.9,18.4M30.1,13.4L30.6,26.6L30.3,32.2M15.8,18.4L11.7,18.2L8.5,18.8L5.9,21.7L5.2,25.6M15.9,18.5L16.4,20.4L18.4,24.1L20.1,28.9L20.3,32.3M59.5,23.4L58.9,24L57,28.8L56.4,34.5L54.1,38.5L53.3,41M5.1,25.7L4,26.4L3.1,27.8L2.6,31.6M5.2,25.7L6.3,26.9L7.5,31.6L7.2,32.6M2.6,31.6L1.7,32.2L1.3,33.1L1.1,38.9M30.3,32.2L30.6,33.4L30.4,40.6M20.3,32.3L21.1,35.1L21.1,39.2M7.2,32.7L10,35.3L10.5,38.2M43.4,34L47.8,33.5L48.8,34.1L49.8,36.3L50.1,38.8L49.9,40.8L50.3,41.3M43.4,34L42.8,36.2L42.8,39.6L43.2,41.9M10.4,38.2L1.2,38.9M10.5,38.2L12.1,39.8L14.1,43.2L14.8,43.9L16.5,44.5M1.1,39L0.7,40.8L0.8,43.6L2.9,55.9L4.8,63.5L6.3,67.8L8.8,72.2L13.9,79.2M21,39.2L19.5,39L17.5,39.6L17.1,40.7L16.9,44.1L16.6,44.5M30.3,40.7L27.6,40.6L25.4,41.1L24.8,41.9L24.2,44.9L23.1,46M53.3,41.1L54.4,41.6L55.7,42.8L59.6,47.9M50.3,41.3L49.7,41.8L48,42.2L44.5,42.3L43.2,42M32.3,42.8L33.2,41.9L33.5,39.7L34.2,38.6L35.7,38.1L37.8,38.2L38.6,38.9L39.5,40.8L39.7,43.6L39.4,46.1M16.6,44.6L17.4,45.2L21.3,45M21.4,45.1L21.8,45.6L23.1,46.1M23.1,46.1L23.9,48.2L25.4,50.1L28.2,51M30.3,50.9L30.8,51.7L30.5,57.8L31.1,60.9L33.6,66.9L35.9,70.5L37.3,71.7L41.2,73.2L50.9,74.2M28.2,51L26.2,58.1M50.9,74.2L51.6,77.4L52.1,94.1L50.9,96.9M30.2,75.9L27.9,77.4L23.6,78.9L17.9,79.6L14,79.2M13.9,79.3L13.9,96.6L14.2,99.2" },
+  B: { box: [40.9, 100], path: "M20.6,5L16.4,4L15,4.4L14,5.5L12.7,9.4L12.7,17.3M20.7,5L23.2,1.9L24.5,1.2L25.8,1.2L26.9,1.7L28.1,3L29.4,6.7M20.6,5L21,6.5L21,10L20,15.7L19.9,17.9L20.2,18.3M29.4,6.7L32.2,6.1L33.4,6.4L34.8,7.7L36,10L35.9,17L37.1,25.7L36.5,41.9L37.3,46.7L39.2,52.6L39.4,55.4M29.4,6.8L28.2,14.4L28.8,20.6L28.8,31.4L27.7,38.9L26.5,40.4M12.7,17.3L8.8,17.6L7.3,18.6L6.4,21.2L6,28.1M12.7,17.3L13.4,18.8L13.4,19.8L11.9,28.8M20.2,18.3L20.5,29.7L19.8,39.1L20.2,39.9M6,28.1L5,30.9L3.8,37.6L3.7,41.4L4.2,47.8L1.7,55.1L1.3,58.5L1.4,62.9L2.1,67.7L4.2,75.3L5.7,78.6L8.8,82.7L10.1,87.3L10.7,92.2L9.7,96.2M6,28.1L9.3,27.8L11.9,28.8M11.9,28.8L12.1,38.3M17.3,43L16.9,42.6L12,41.3L11,42.1L10.4,44.5M17.3,43.1L23,44L24.5,44.8L25,45.5M17.3,43.2L16.7,44.7L14.9,46.2L13.7,46.2L10.4,44.5M10.3,44.5L9.7,45.3L9.6,47.3L10.4,48.9L11.8,50.3L16.4,53L21.2,54.1M24.9,45.6L24.2,48L22.9,50.3L22.9,51.4L21.2,54.1M25.1,45.6L26.8,46.1L32,52.2L39.4,55.4M21.2,54.1L22.3,56M39.4,55.5L39.6,61.3L38.8,67.2L37,75L34.4,81.8M22.3,56L21.6,56.7L19.6,60.5L17.6,66.2L17,70.2L17.2,72.2L18,74.6L19.5,77.1L21.2,78.8L23.8,80.4L28.2,81.6L34.4,81.8M22.4,56L26.6,59.6L29,60.7L32.1,62.7M34.4,81.9L32.6,94.2L33.1,97.5L34.6,99.8" },
+  C: { box: [92.3, 100], path: "M50.3,7.8L51.1,5.8L53.3,3.6L55,2.3L57.3,1.7L64.7,3.8L72.9,4.9L73.8,6.1L76.1,6.7L81,9.8L81.7,11.3M50.3,7.8L45.7,8.8L43.1,10.3L35.7,17.3L31.1,23.1M50.3,7.8L50.6,8.1L63.6,8.3L65.7,8.7L66.1,9.1M66.1,9.2L68.9,9.8L78.1,15M81.7,11.3L84,11.9L85.7,13.2L86.5,15.9M64.6,14.3L62.1,13.7L58.7,13.6L57.8,14.1L51.7,14.9L46,17L44.2,18.5L40.7,24L37.7,27.6L25.3,39.4L22.6,40.4M64.7,14.3L69.5,14.9L69.9,17.7M64.6,14.3L65.2,16.1L66.9,17.6L68.6,18.1L69.9,17.8M78.1,15.1L78.4,17L80,19.3L82,19.2L82.8,18.7M86.5,15.9L86.8,16.9L86.2,19.5L85.6,20.2L83.6,20.8M82.9,18.7L83.5,20.7M70.5,20.8L67,21.7L60.5,22.1M70.5,20.8L74.2,22.9L77.8,23.5L80.5,23L83.5,20.8M56.6,21.4L52.7,25.8L50.8,26.4M60.5,22.2L59.9,23.8L56.4,29.3L53.1,35.5L51.9,38.4L51.7,40.2L52.3,43.3L53.7,46.6L61.2,54.9M31.1,23.1L28.9,23.9L23.7,29.9L23,32L22.9,34.2L23.3,34.6M31.1,23.1L30.8,25.6L25.6,33.5L23.4,34.6M44.6,24.2L48.2,24.9L50.7,26.3M50.7,26.4L48.1,32.7L44.7,39.4L42.1,43.4L40,45.4M23.3,34.7L22.6,36.8L22.4,39.7L22.6,40.4M22.6,40.4L21.1,44.4L17.7,55.9L15.3,60.7L8.8,70.7L8,74.3M40,45.4L32.5,45.6M40,45.5L40.1,50.8L41.4,61.9L41.2,64.9L39.4,69.8L37.5,72.5L35.6,74.7L34.9,76.4M72.7,51.3L74.1,49.7L78.3,47.1L81.6,45.6L83.9,45L86.5,45.3L89.2,46.3L90.2,47.2L90.7,49L90.3,50.5L89.5,51.7L84.3,56.4L79.6,61.9L77.7,63.6L75.9,64.6L69.4,66.2L64.2,68.7L62.4,69.1M72.7,51.3L70.1,51.8L64.5,54.1L61.2,54.9M62.3,69.1L55.2,75.6L53,77L50.3,77.4L38.8,77.6L37.3,77.9M7.9,74.4L5.8,76.5L2.5,82.9L0,86.7M8,74.4L10.3,75.6M34.9,76.4L26.6,79L21.3,78.7M34.9,76.4L35.7,77.2L37.3,77.9M37.3,77.9L36.7,80.1L28.3,93.6L25.8,96.2L21.9,98.6L19.7,98.4" },
+  D: { box: [46.7, 100], path: "M32.5,16.3L30.7,7.4L30.8,4.7L31.7,3.3L33.4,1.9L35.6,1.2L37,1.4L39,3L40.2,4.8L41.4,8.1L42.1,18.4L43.5,24.2L43.8,26.9L43.1,32.2L43.3,37.2L45.6,47.3L45.5,51.3L44.4,57.5L42.3,66L41.5,66.7M32.5,16.4L33.4,36.2M19.3,32.9L15.3,33.2L13.3,34.5L11.9,37.1L11.3,40.9M19.4,32.9L21.2,30.7L22.6,29.6L24.6,28.9L27,28.7L28.5,29.7L29.9,31.7L31,34.1L31.1,36L31.7,36.6M19.3,32.9L20.1,40.5L22.4,46.7L23,50M11.3,41L6.8,41.6L4.4,42.6L3.6,44L3.2,49M11.3,41L12.2,41.6L13.2,43.7L13.8,46.3L14.1,51.2L16.3,55M30.6,42.1L30.4,44.2L30.8,49.9M3.2,49.1L2.5,49.6L1.2,57.9L1.5,62.9L4.1,72.8L8.2,83.8M3.3,49.1L4.8,50.1L9.3,57.8M31.1,53.8L28,54.1L24.5,55.5M31.1,53.8L34.4,56.8L36.7,59.8L38.5,63.2L39.3,66.3M9.3,57.8L8.2,58.7L5.6,59.2L4.2,60.2L4.1,60.7M9.8,57.8L10.8,59.2L12.7,59.7L14.2,59.6L16.6,58.8M31.6,58.7L31.2,57.6L30.2,56.5L28.6,56.6L26.8,57.7L25.8,58.7L25.4,60.2L26.1,61.8L27.5,62.4M16.7,58.8L18.7,60.2L22.4,60.8M31.7,58.8L32.6,59.7L32.5,60.9L29.6,62.5L28.3,62.8L27.6,62.5M22.4,60.8L22.8,61.8L23.1,64.4M23.1,64.4L22.3,64.9L21.2,66.3L19,71.1L18.9,75.4L20.1,78.7L22.7,82L25.1,83.3L29.4,84L34.4,83.5M23.2,64.4L24,64.9L27.4,68.9L29.1,70.1L31.4,71L33.7,70.6L35.5,69.8L39.3,66.3M41.4,66.7L41.5,71.3L40.9,75.6L38.9,79L34.5,83.5M34.5,83.5L34.3,88.1L36.1,98.3M8.2,83.8L8,84.4L9.1,98L8.3,99.7M8.3,83.8L10.5,84.3L15.1,84.5L18.5,84.1" },
+  E: { box: [63.1, 100], path: "M41.7,4.3L40,2.8L37.9,1.8L36,1.3L32.5,1.3L30.7,1.7L28.3,3.1L26.2,5.2L25.4,6.9M41.8,4.3L47.6,3.4L51.2,3.7L52.7,4.3L54.6,6.9L59,17.4L59.8,20.6L59.5,23.8L57.4,33.4L56,36.6M41.7,4.4L42.2,7.4L43.2,10.7L48.3,23.9L48.5,25.3L48,28.7L47.3,31.3L46.4,32M25.4,6.9L18.9,5.3L17,5.5L15.6,6.1L14.1,7.6L12.9,9.7L12.1,12.1L11.7,16.5M25.4,7L28.8,12.7L32.5,17.7L33,19.5M11.7,16.5L9.6,17.3L7,19.4L5.2,21.9L4.3,24.3L3.4,29.5L3.7,38.6L2,45.8L1.7,48.6M11.7,16.5L21,20.9L23.2,22.5L25.9,32.8M33,19.6L34.3,20.3L36.1,23.3L36.8,26.5L37,31M7.8,21.8L8.2,24.1L8.3,28.1L9.3,30.5L10.6,31.6L15,33.8L17.9,36L19,36.4M37.2,31L40,29.2L42.9,29L44.7,29.3L45.5,31.4L46.3,32M36.7,31.4L34.8,30.5L33.3,28.7L31.6,28.9L29,30.1L27.8,32.1L26.8,33M25.9,32.8L25.3,33.1L23.3,32.5L22.5,32.7L20,34.9L19.1,36.3M54.4,33.6L54.6,29.5L54.3,29L52.4,28.8L51.4,29.1L50.6,30.1L49.5,32.7L49.7,34.1M19.1,36.4L20.7,40.5L21.7,41.4L22.9,41.8M46.5,36.4L44.2,38.2L40.9,38.7L36.6,37.1M46.5,36.4L50.2,36.9L55.9,36.7M56,36.7L56.7,38.9L61.1,47.4L61.6,50.3L61.5,52.3L59.2,57.3L46.4,77.3M33.1,38.9L32.6,39.8L32.5,41.8L33,45.3L33.4,45.8M35,38.9L35.7,40.8L35.8,44.4L35.4,45.3L33.4,45.8M26.1,41L26.5,41.4L27.1,44.7L27.9,46L30.9,46.4L33.1,46.2L33.4,45.9M22.9,41.9L23.4,45.3L24.3,47.1L26.4,48.8L31.1,50.8L31.7,51.4M8.7,47.7L7,47.2L1.8,48.6M1.7,48.6L1.9,51.7L2.6,53.9L10.5,69.9L15,82.6M31.7,51.4L38.2,52.2L40.8,53L42.9,54.6L43.4,56.1M31.7,51.4L31,54.4L28.7,59.7L27.7,64L27.7,68.8L29.2,72.5L32.1,75.9L36,77.7L38.2,78.2L42,78.2L46.4,77.3M46.4,77.3L46.9,77.8L46.5,84.5L46.8,92.2L47.7,95.9L49.4,98M15.1,82.6L23.2,84.4L25,84.2M15,82.6L14.2,88.9L12.6,95.9L11.4,98.8L9.8,99.8" },
+  F: { box: [46.7, 100], path: "M21.7,6.3L18,5.5L15.4,6L13.8,7.1L12.7,9.6L12.6,15.6L12.1,16.4M21.8,6.3L22.4,5.8L23.9,2.9L25.7,1.4L28.7,1.4L29.9,2.1L31,3.3L31.9,6.3L31.6,14.7L32.4,20.1L32.6,24.3M21.7,6.3L22.7,16.3M27.5,16.2L24,15.8L22.7,16.3M22.7,16.3L22.2,27L21.3,35.2L22.2,41.4L21.7,42.7L20.8,43.8M12,16.4L10.9,15.8L8.6,15.6L6.5,16.2L5.8,17.1L5.1,20.1L4.1,29.2L4.6,34.5M12.1,16.6L12.7,17.2L15.7,16.7M12,16.6L11.8,17.8L12.1,31.9M32.5,24.3L31.3,26.2L30.9,29.4L30.7,35.4L30.2,39.4L30.4,41.5L30.8,41.9M32.6,24.3L37.3,24.9L38.2,25.4L38.9,26.2L40.6,35.8L40.3,41.3L39.7,41.7M17.2,30.9L12.1,31.9M12.1,31.9L11.9,34.9L12.6,38.1L12.8,42.7L11.9,44.3L9.9,46M6.8,33.9L4.7,34.6M4.6,34.6L3.6,38.4L3.7,45.1L3.1,48.7M39.6,41.7L38.4,40.9L38,39.4L35,39L33.5,39.4L32.1,41.4L30.9,41.9M39.6,41.8L39.6,44.5M30.8,42L31.4,45.1L32.3,47.2L33,47.9M39.6,44.6L36.3,45.7L33,47.9M39.6,44.6L41.3,46.1L41.4,48.2L40.9,48.8M33,47.9L31.3,55.4L31.3,58.6L32.1,63.2M5.4,48.7L3.8,49L3.1,48.7M3.1,48.8L2.1,51.1L1.3,56.1L1.4,63.8L2.1,68.1L4,74.9L7.5,84.1M40.8,48.8L39.8,48.2L38,48.3L36.6,49.3L35,51.7L34.9,53.7L35.3,54.6L35.7,54.8L38.4,53.3L40.2,52.8L40.8,52.2M40.8,48.8L40.9,52.1M40.9,52.2L43.8,55.8L44.2,57.2M44.3,57.2L45.3,57.9L45.6,60.3L44.7,64.8L43.5,68.3L41.2,72.2L35.3,79.5L34.6,81.7M31,63.6L30.5,63.1L26.5,63.1L24.3,63.7L22,65.1L19.8,67L18.5,68.8L17.9,71L17.9,73.8L20,78L21.8,80L24,81.5L26.2,82.2L29,82.5L34.5,81.7M31,63.6L29.7,67.8L31.6,72.5M34.6,81.7L34.1,89.7L32.8,95.1L33.5,96.7L34.5,97.6M7.5,84.1L6.6,88.6L5.8,98.4M7.5,84.1L9.6,84.9L10.7,86.9" },
+  G: { box: [125, 63.5], path: "M46.4,2.5L46,2.2L43.7,2.3L34.4,3.6M46.5,2.5L52.2,2.5L60.9,3.1L68.8,1.3L70.8,1.5L72.4,2.1L76.4,4.5L84.3,11.1L94.3,18.5L97.2,21.6L99.9,25.2L101.3,29.8M46.4,2.6L44.3,9.9L43.6,11.2L42.7,12L40.4,11.9L34.8,9.8L32.5,9.4M34.4,3.6L34,3.2L26.3,3.9L21.6,5.4L20.4,6.2M20.4,6.2L18.3,6.4L10.8,8.6L5.1,11L3.1,13.2L1.9,15.2L1.5,17.9L2.1,20L4,21.3L7.4,21.9L12.1,21.5L25.1,17.5L27.8,17.4L31.8,18.3M20.4,6.2L22.1,9L22.5,10.8L22.5,14.1L21.5,15.2M32.4,9.4L31.9,9.7L31.8,10.5L32.1,12.4L34.6,16.2M57.5,15.2L52.9,17.9L47.5,18.9L44.7,18.7L34.6,16.3M57.5,15.2L59.5,17.6L60.5,18.1L62.3,18.5L66.7,18.5M76.5,15.6L74,16.4L70.3,16.9L66.7,18.5M31.9,18.4L32.1,19.1L31.6,24.7L32.2,25.9L34.2,28.2L34.6,29.2M66.7,18.5L66.7,23.1L67.2,25.9M67.3,25.9L68.7,26.6L73.5,31.2L78.3,34.4L83.9,37.1L88.8,38.2L93.6,38.3L96.9,36.9L98.8,35.2L99.7,33.5L100.3,30.8L101.2,29.9M59.1,27.3L55.2,27.6L43.1,27.6L34.6,29.2M65.8,27.9L67.1,31L66.7,35.9M34.6,29.3L33.7,31.4L33.2,34.2L33.9,37.9L34.5,39L35.5,39.9L39.4,41.6M101.3,29.9L103.1,30.6L119.9,34.5L122.3,35.7L124.4,35.4M66.7,36L68.1,36.9L69.2,38.4L69.6,39.9L69.4,41.7L66.5,44.1L64.5,44.5M61.4,36.1L55.9,37.7L48.6,38.5L42.9,41.1L39.5,41.6M39.4,41.7L38.5,47.2L38.9,49.5L39.7,50.5L42.3,51.7L44.7,52.3L52.1,52.4M64.4,44.6L63.5,45.7L54.2,49.8L52.8,51L52.2,52.4M98.2,51.4L93.7,53L92.8,54.8M52.2,52.4L53.2,54.1L55.6,55L71.9,56.5L78.7,56.8L84.7,56.6L92.8,54.8M92.8,54.8L93.4,55.5L106.1,59.7L112.8,61.3L116.9,62.1L119.9,60.9" },
+  H: { box: [125, 54.9], path: "M71,2L72.2,0.8L75.5,0.7L81.3,3.1L81.9,4M70.9,2L68.2,2.3M71,2.1L71.8,2.9L79.5,5.5L81.2,5.4L81.9,4M68.2,2.3L67.3,1.5L60.5,2L44.5,2.2L37.1,4.2L31.6,5.1L22.6,9L22,9.7M68.2,2.3L67,4L54.2,7.6L50.8,8.9L42.8,15.9L42.2,17.1M82,4L83.8,4.4L88.3,6.8L94.7,11.6L101.3,19.1L103.4,22.1L103.9,23.6M21.9,9.8L19.5,10L16.2,11.2L13.2,12.7L11.4,14L9.3,16.3L8.1,18.6L7.6,23.2M42.1,17.1L34.5,18.8M42.2,17.2L45.2,21.5L45.6,23.4L44.9,25.3L40.1,27.7L38.2,27.7L36.4,25.7L35,22.5L34.5,18.8M31.1,19.7L28.5,20.1L17.6,24.7M31.1,19.7L31.4,23.3L32,25.2L35.4,31.6M70.3,21.2L65.2,21.6L63.7,23.1M63.6,23.2L61.3,23.5L56.3,25.3L43.6,30.7L38.9,31.8M63.7,23.2L64.1,23.6L63.8,27.6L64.5,29L66.7,31L69.2,32L70.6,33.3M7.6,23.2L4.1,25.1L3,26.3L1.8,28.5L1.4,30.7L1.6,32.7L2.3,34.4L3.9,36.1L6.6,37.5L9.4,37.6L16.7,36.4L19.9,35.5L20.4,35M7.7,23.2L10,24.4L12.4,25L17.6,24.7M103.9,23.7L103.2,24.5L101.9,28.8L99.6,32L96.4,34.7L93.3,35.6L87.6,35.4L83.4,34.2L80.1,32.1L75.3,27.3L73.3,26.6M104,23.7L107.6,24.7L121.5,27L124.9,26.1M17.6,24.7L18.4,25.5L19.5,27.9L20,30.5L19.7,34.2L20.4,35M73.2,26.7L72.7,30.7L71.9,32.2L70.8,33.3M35.4,31.6L38.9,31.8M35.4,31.6L34.8,32.6L32.7,33.2L20.4,35M38.9,31.8L38.3,35.9L38.7,38.1L40.7,40.2L44.2,41.9M70.8,33.4L71.7,34.2L74.8,34.8L75.8,36L76.1,37.6L75.7,39.8L75.2,40.4L73.8,40.8M68.6,35L63.2,35.2L60.5,35.7L54.4,37.8L47.8,41.1L44.3,41.9M68.6,35.1L69.9,38.4L70.9,39.3L73,40.1L73.8,40.8M73.8,40.8L73.1,42.2L71.4,43L62.7,46.2L60,47.5L58.4,48.7L57.7,50.2M44.3,42L45,47.5L45.7,48.8L47.6,50.4L49.6,51.5L51.4,51.8L57.6,50.3M103.6,45.2L101.4,46.3L98,48.7L97.3,50.5M57.7,50.3L58.1,51.1L60,52.1L63.6,52.9L82.4,52.5L93.2,51.3L97.2,50.5M97.3,50.5L98.2,51.4L103.4,53.1L110.1,53.6L116.7,53.5" },
+  I: { box: [55.1, 100], path: "M10.7,21.7L9.3,21L8,21.2L5.8,22.3L5.3,23.6M38.9,24.6L37.2,23L35.1,22.1L30.4,22.2L28.4,23.3L26.9,26.3L25.9,27.1M38.9,24.6L40.2,24L41.6,22.2L43.7,21.6L46.6,21.5L48.3,21.8L49.2,22.4L49.9,23.6L50.7,29.6L52.5,35.5L52.9,38.3L52.5,38.7M38.9,24.6L38.8,26.4M38.8,26.4L35.1,26.8L31.7,28.3L30.6,30.3L29.9,33.7L30.1,36.3L31.7,39.3L33.7,41.3L37.4,43.9L38.2,45.3M25.8,27.1L24.6,26.3L23.6,24.6L22.5,24.3L20.1,24.5L17.4,25.1L15.7,27.3L14,28.2M25.9,27.2L26.4,38.6L27.9,45.5L27.9,54.4L27.2,57M13.9,28.2L13.1,27.4L12.6,21.6L11.1,13.7L9.9,4.3L9.1,2.9L7.7,1.8L6.6,1.5L4.8,1.8L3,3.1L1.6,5.8L1.1,14.5L2,26.5L3.9,40.3M13.9,28.2L13.7,32L14.1,37.9L16,45.3L16.9,52.8L17.6,55.3L18.5,56.5L20.2,57.3L25.9,57.4M38.8,28.9L36.6,30L33.9,32.8L33.3,34.4L33.8,36.6L35.5,38.3L36.4,38.6L37.6,38.4L42,34.2M42.1,34.2L43.9,34.5L47.4,35.8L50.2,38L52.4,38.8M52.5,38.8L53.6,41.6L53.7,46.1L53.4,49L52.3,53.6L51.6,65L50.9,66.2L40.4,75L38.6,77.2L37.9,78.9M6.3,40.1L4,40.4M3.9,40.4L3.5,41.6L4.2,49.7L4.5,50.2M38.2,45.4L37.7,45.9L37.5,53.3M9.9,47.1L6.4,49.5L4.5,50.2M4.5,50.2L4.6,62.1L5.2,65.4L7.6,70.6L9.7,76.3L11.4,83.4M37.5,53.4L37.4,55.6L36.9,56.9L35.5,58.3L34,59.1L31.3,59.4L27.2,57.1M25.9,57.5L25,60.2L22.7,63.4L21,67.5L20.9,70.4L22.1,73.4L23.7,75.8L25.5,77.7L28.9,79.8L31.6,80.2L35.6,79.2L37.8,78.9M37.9,79L37.6,83.9L38,88.2L39.9,97.2L40.9,99.2M16.9,82.4L11.5,83.4M11.5,83.5L11.3,92.3L10.6,98.2" },
+  J: { box: [108.1, 100], path: "M78.3,9.3L77.5,6.6L76,5.1L69.2,1.7L67.2,1.1L63.8,2.9L60.8,5.9L60.7,9.8M78.3,9.4L73.6,10.2L66.1,10.2L65.3,10.6M78.6,9.4L81.8,10.3L84.8,12.5L97.1,25.4L98.8,27.9L99.3,31.3L99.6,43.5L100.6,53.5L100.2,59.4L99.2,64.2M60.7,9.8L57.4,10.1M57.4,10.1L56.6,9.4L54.7,9.5L51,12L49.2,14.3L48.5,17.9M65.3,10.6L65.4,15.1L65.1,16.4L64.4,17.1L63.2,17.4L59.8,17.5L56.6,16M56.5,16L56,16.5L56.4,19.3L57.9,21.2L59.1,22L64.1,24L67.9,24.8L70.7,25L72.8,25.7M48.4,17.9L44.5,17.8L40.7,20.4L38.6,22.5L38,24.3L37.9,26.6L39.3,33.1M48.5,18L62.3,35.4L64.5,38.8L65.2,41.3M23.5,23.2L22.9,21.9L17.4,16.3L14.2,13.9L12.2,13.1L10.7,13.1L9.1,13.7L7.8,15L7.3,16L7.2,18.1L7.5,19.5L8.7,21.7L11,24.5L17.3,30.7L18.7,31.1M23.5,23.3L21.3,26.2L18.7,31.1M23.5,23.3L25.3,23.9L29.1,26.1L31.3,28L31.9,29.5M75.5,25.6L79.8,29.8L80.6,31M72.5,28.3L67.2,31.7L65,32.5M72.6,28.3L74.9,32.5L77.5,33.9M2.4,28.4L3.7,36.3L5,37.7M31.9,29.5L28,34.1L26.4,37.4M32,29.5L34.2,30.3L36.8,32.5L39.3,33.2M10.3,30.9L8.1,35.4L5.1,37.7M18.7,31.2L20.1,33.3L24.2,36.9L26.3,37.4M80.6,32.5L82.3,34.4L83.5,35.1L88.3,36M40.7,35.4L37.9,39L36.6,42.2L36.1,44.8L35.4,45.5M40.8,35.4L42.4,35.9L44.8,37.2L45.4,38.7M26.4,37.5L27,39L33.7,45L35.3,45.5M5.1,37.8L3.6,51L3.5,62L4.3,71.3L4.8,73.1L5.9,75.6L7.8,78.5L10.1,80.7L12.6,82L15,82.4L19.3,81.8L22,80.9L23.7,80L26.5,77.1M76.9,38.3L73.8,37.4L72.2,37.5L69.4,39.5L69.3,42.2L68.7,42.9M76.9,38.3L76.7,41.2L75,44.2L74.1,45L72,45.1L70.3,45.8M45.4,38.8L44.6,39.4L42.8,39.4M45.5,38.8L49.4,40.9L51.9,42.7L53.2,44.2L53.9,46.2M65.1,41.3L63.4,42.3L60.4,45.2L61,49.5L60.6,50.2M35.4,45.6L36.1,48.4L53,71.5L61.2,80.3L62.9,81.7L66.9,83.7L70.6,86.9L74.7,92.2L79.1,99.1M53.9,46.3L47.6,49.8L43.9,52.4M53.9,46.3L55.6,46.8L59,49.7L60.6,50.2M60.6,50.3L61.3,51.3L62.1,51.7M62.1,51.7L61.2,53.1L60.8,56.3M62.2,51.7L64.2,51.7M64.3,51.8L64.5,53.1L64.4,61.3L65,66.4M70.2,55.5L69.1,56.6L69.2,58.1L69.9,61.3L71.1,63.8M70.3,55.5L71.1,56.1L73.3,59.4L76.2,62.4L79.6,65L82.7,66.5L85.1,66.9L91.5,66.8L93.8,66.3L95.8,65.3L99.1,64.3M99.2,64.3L100.5,65.9L103.1,70.8M32.8,66.7L30.7,70.8L26.8,77M103,70.9L102.6,71.3L102.9,73.3L104.6,73.9M103.1,70.9L104.1,71.4L104.6,73.9M104.6,73.9L107.2,79L107.6,80.9M18.2,75L24.2,74.9L26.5,77M26.8,77L29.1,79.5L30.7,86.1" },
+  K: { box: [53.3, 100], path: "M28.3,14.3L27.5,9.1L26,3.7L24.2,1.3L22.9,0.8L20.9,0.8L18.5,1.8L17.4,2.8L17.2,3.4L18.7,15.5M28.2,14.3L27.5,14.8L19.5,15.8L18.7,15.5M28.3,14.3L29.3,18.8L30.3,26.8M18.7,15.6L18.6,26.4L19.1,27.2M41.8,19.4L42.4,11L43.8,6.6L44.8,5.7L46.4,5.3L48.4,5.5L49.8,6.1L51.1,7.1L51.8,8.5L52.3,12.1L52,24.6L51.4,29.8L50.8,30.6M41.9,19.4L47.1,19.1L50.5,19.8M41.8,19.5L40.4,25.3L39.4,26.2M38.5,26.1L37.9,25.1L36.2,25.2L30.8,27.2M38.5,26.2L37.5,27.7L37.3,29.1L37.6,30.4L38.5,31M39.4,26.2L39.8,26.6L39.6,29.2L39.2,30.5L38.5,31M30.3,26.9L26.5,26.6L19.1,27.2M19.1,27.2L18.7,28.9L18.8,33.1M30.8,27.2L28.9,36.7L29,39.4L29.7,42.1M50.8,30.6L49.7,47L49.3,47.9M38.5,31L38.9,34.4L42.2,39.9L42.4,42M18.8,33.2L15.6,33.7L13.8,34.8L12.1,36.3L10.5,39.6L9.9,42.7L9.6,46.9M18.9,33.2L19.7,33.7L25.7,42.2L26.8,42.9M32.4,41.9L30.5,41.7L29.8,42.1M42.4,42L39.3,42.4M29.7,42.3L26.9,42.9M29.8,42.3L31,46.4L31.1,48.7L30.6,49.7M42.5,42.9L41.7,43.9L39.2,44.5M42.6,42.9L43.8,43.6L44.7,46.6L45.8,47.9M26.9,42.9L27.3,45.4L28.7,48.6L30.6,49.7M13,46.1L11.9,46.8L9.6,47M13.1,46.1L15,46.9L17.1,49.1L20.6,53.5L24,59L25,59.7M9.5,47L8.6,48.2L5.9,50.2L4.6,50.4L2.6,51.5L1,55.9L1,60.3L5.3,79.9L6.4,82.6L8.1,85.2L11.2,88.3L12.4,97.8L13.2,99.8M45.9,47.9L49.3,47.9M45.9,47.9L46.2,49.7L46.9,50.7L48.9,51.8M49.3,48L49.5,50.8L48.9,51.7M30.6,49.8L31.1,52.4M48.9,51.8L49.6,54.3L49.4,56.7L49.6,57.1L49.2,62.2L49.1,76.8L47.9,80L44.5,84L44.2,84.9L44.8,87.7L44.5,96.2L43.8,97.9M31.2,52.4L34,53.5L39.5,56.7M31,52.6L30.4,53.2L28.5,53.3L26.6,54L25.6,55L25.5,59.3L25.1,59.7M31.1,52.6L31.3,57.1L30.8,59.8L29.5,60.7L26.3,61M3.2,55.4L7.1,55.6L10.9,57.2L11.6,58.5M11.5,58.6L5,59.6M11.6,58.6L12.5,58.9L15,61.9L18,64.9L20,66.2L21.4,66.5M25.1,60.4L24.4,61.1L22.8,61.6L21.9,62.5L21.4,63.9L21.4,66.5M26.3,61L26.4,65.3L25.4,67L24.3,67.8M21.4,66.5L22.7,67.4L24.2,67.8M24.3,67.8L24.5,71.8L25.7,75.2L27,76.7L29.9,78.9" },
+  L: { box: [72.3, 100], path: "M42.5,15.8L42.5,9.1L41.2,4.7L40.1,2.8L38.7,1.5L37.4,1.1L35.4,1.4L34.3,2.5L33.6,5.2L33.9,17.1L33.3,32.4L32.6,33M42.5,15.9L43.5,22.9L43.9,36.6L43.4,39.7M32.5,33L29.9,31.2L26.8,30.7L24.2,31.6L23.1,32.9L22.4,34.6L21.2,35.3M32.6,33L32.7,37L32.3,47L33,57.9L32.5,58.4M21.1,35.3L20.4,35L18.1,35.1L16,36.2L13.9,38.3L12.9,40.5M21.1,35.3L22.1,46.4L22.1,55.5L22.6,58.4M43.4,39.7L42.4,52.1L42.6,54.4L43.9,55.8M12.8,40.5L9.8,40.8L6.2,42.2L4.1,44.2L2.6,46.8L1.1,52.3L1.3,66.1M12.9,40.6L13.8,43.9L14.5,54.5L15.1,59.1M5.8,49.7L5.5,50.9L6.2,54.8L6.7,61.2L7.4,61.5M44,55.8L46.7,55.5L49.7,54.5L57.5,51.2L61.6,50.9L64.9,51.8L68.2,53.7L70.3,55.8L70.8,57.7L70.1,59.1L60.4,63.6L53,65.9L49.7,67.5L40.3,73.7L37.6,75.9M43.9,55.9L43.2,56.9L43.1,59L42.3,61.8L42.4,64.1L43.4,66.2M32.5,58.4L30.4,56.4L27.5,56.1L25.5,56.9L23.2,58.9M22.6,58.4L22.3,58.7L18.1,58.6L15.7,59.6M32.5,58.4L32.4,61.3L31.5,62.5L30,63.3L28.4,63.7L26,63.5L23.6,62.1M15.1,59.2L10.8,59.1L9.4,59.7L7.4,61.5M7.4,61.6L8,62.8L10.5,64.2L13.1,64.3L15.6,63.4M23.5,62.1L22.8,64.4L21,65.2L17.6,64.7L15.7,63.4M5.3,64.7L1.3,66.1M1.3,66.2L1.5,71.3L4.4,80.1L4.8,83.2M21.9,68.1L21.2,69.6L22.8,74.5L23.7,75.6L25.8,77L28.1,77.7L30.2,77.7L37.6,75.9M37.6,76L37.3,78.6L35.6,84.7L34.5,90.2L34.4,93.4L35.1,98.6M16.3,82.5L14,83.7L11.5,84.2L4.9,83.2M4.8,83.3L3.9,91.2L2.2,98L0.3,99.2" },
+  M: { box: [64.8, 100], path: "M46.3,4L45.3,2.5L43.5,1.8L41.1,1.4L37,1.5L34.7,2.3L32.2,4.8L31.2,5.3M46.3,4L48.5,3.2L50,2L51.4,1.4L54,1.4L55.7,2.1L58.2,4.1L60.5,7.1L62.5,12.1L63.1,15.1L63,22.1L63.7,40L63.2,50.8L62.2,55.5L60.7,60L50.5,80.1L49.5,86L49.3,93.2M46.3,4.1L45.7,5.8L42,12.5L41.3,14.7L42.4,25.6L42.3,32.1M31.1,5.3L28.7,5L24.7,5.5L20.9,6.5L19.4,7.4L18,8.9L17.2,11.1L16.7,13.9L16.6,18.3L16.3,18.8M31.1,5.4L29.6,12.8L29.3,18.9L29.9,26L30.9,31.1M58.4,12.8L56.9,17.3L56.1,23.7L55.1,27.7L52.3,35L51.1,37.1L49.3,38.8L46.7,39.6L44.1,39.3L40.7,37.2M16.2,18.8L12.6,19.2L9.9,20.6M16.3,20.3L12.7,23.1L12,24.8L12.1,26.8L12.9,28.5L14.5,29.9L18.5,28.7M16.4,20.3L17.4,21.1L17.9,22.7L18.6,28.6M9.9,20.6L6.9,21.5L3.8,23.8L2.8,25.6L1.6,29.6L1.1,32.5L1.3,35.8L4.1,40.4L5.1,42.9M9.9,20.6L9.4,23.2L8.2,26.6L8.6,28.7L10.2,31.1L16.2,36.4L16.9,37.6M18.6,28.7L19.2,32.2L20.6,36L21.1,38.5L20.6,39.5M28,29.9L26.2,27.9L24.4,27.5L23,27.9L21.4,30M39.2,30.2L37.2,27.9L36.3,27.5L34.4,27.6L32.8,30L31,31.1M42.3,32.1L42.6,32.4L43.9,32.4L44.5,31.9L44.9,30.6L46,29.7L47.2,29.5L48.4,29.8L49.8,30.8L50.1,31.9L49.3,35.4M40.6,37.2L36.9,38L33.9,37.9L31.4,37.2M31.4,37.2L27.6,39L22,39.3M16.9,37.6L16,38.5L13.6,38.8L11.7,39.7L10.7,41.7L10.4,43.5L10.6,44.8L10,45.5M20.6,39.9L19.5,41.1L19.1,45.5L18.2,47.1L17.1,47.9L15.5,48.5L13.2,48.4L11.1,47.2L10,45.6M21.1,40L22.6,41.9L26.2,44.7L33.5,48.4L33.8,49.4L32.7,55.5L33.2,61.1L34.2,66.2L35.5,69L37.4,71.6L45.3,80.5M5.1,42.9L7.6,43.5L9.9,45.5M5.1,43L5.9,54.7L7.2,61.7L11.8,71.7L14.8,76.1L18,79.4M18,79.4L20.8,79.5L22.7,80.4M18,79.4L17.5,81.2L16,93L14.9,98.3L14.3,99.5" },
+  N: { box: [61.8, 100], path: "M46.4,8.9L45.6,8.1L45.6,6.4L45.1,4.6L43.2,2.8L39.1,1.6L35.9,2.2L34.5,3L33.5,4.6L32.1,9.9L31.6,13.9M46.5,8.9L47.5,8.5L49.2,6.4L50.8,5.1L52.6,4.6L53.9,4.7L55.6,5.6L58.2,8.2L59.1,11.8M46.4,9L44,18L43.1,25.3L41.3,33.1M59.1,11.9L58.5,12.6L57.8,19.1L56.1,25.9L54,30.4L53.4,30.8M59.1,11.9L60.7,13.1L60.9,19.7L58.6,40.8L55.3,61.9L53.8,66.8L52.5,69.5L50.7,71.7L47.8,74.3L45.3,77.4M27.6,13.2L27.3,12.8L25.6,12.8L23.9,13.4L18.9,17.7M27.5,13.3L27.2,13.8L27,14.9L25.4,15.5L23.4,17.2L23,18.5L23.1,20L24.5,22.3L25.8,23.2L27.3,22.9L29.1,22L30.9,22L31.2,22.2M27.7,13.3L31.6,13.9M31.6,13.9L31.6,19.6L31.2,22.2M18.8,17.7L14.7,18.5L9.5,20.8L8.1,22.3L7.5,24.9M18.9,17.7L19.3,21.7L21.1,25.2L23.4,28L29.2,34L31.2,36.8L31.5,43.5L30.7,45.8M31.2,22.3L30.4,28.4L30.8,31.3L32.6,32.6L35.5,33.5L38.6,33.6L41.3,33.2M7.5,24.9L5.2,25.4L4.1,26.1L2.1,27.9L1.5,29.3L1.7,32.9L4.2,41.3M7.5,24.9L18.5,40.8L20.1,45.1M32.3,26.2L34.1,24.5L36.3,24.1L38.5,24.9L40.8,26.7M45,28L46.4,25.1L48.5,24.6L49.7,24.8L51.8,26.6L52.2,27.9L52.2,30.1L53.4,30.8M53.4,30.8L53.1,32.2L51.4,35.2L49.7,37L47.9,37.7L45,37.4L43.5,36.6L42.6,35.7L41.3,33.2M29.9,38.6L27.2,38.3L26,38.8L23.4,41.3L22.5,42.7L22.7,43.3M15.3,41.3L13.6,43.2L12.8,45.8L11.8,46.9M4.2,41.4L8,43L11.8,46.9M4.1,41.5L5.5,55.8L8.4,68.9L13.1,79L14.5,80.6L18.2,83.2M20,45.2L17.7,47.8L16.6,48.3L13.6,48.3L12.3,47.7L11.8,47M20.1,45.2L21.3,45.6L23.3,47.7L24.7,48L26.3,47.7L28.4,46.4L30.6,45.8M30.7,45.8L30.7,55.5L31.9,59.9L33.4,62.8L34.8,64.9L37.4,67.7L38.5,68.3M45.2,77.5L43,77.9L39.4,79.3L37.5,79.2M45.3,77.5L46.2,83.4L48.7,93.9M18.1,83.3L18.3,95.6L17.4,98.5M18.2,83.3L21.5,83.5L24.7,83.3" },
+  O: { box: [75.2, 100], path: "M42.7,5.1L43.2,4.5L47.4,1.8L48.7,1.5L50.2,2L66.1,12.7L67.8,16.3L68,19.1M42.6,5.2L39.5,5.1L37.8,6.3M42.7,5.3L43.3,6.4L53.9,11.8L58.6,14.8L60.7,18.3L61.6,22.3M37.7,6.4L36.4,6.8L35.3,7.8L29.4,14.8L24.9,21.3L22.7,22.5M37.7,15.1L38.4,14.7L40.2,14.8L49.7,16.3L51.4,17.6L54,20.7L54.9,23.3M37.7,15.1L35.5,15.7L29.7,23.2L18.6,33.1L16.8,36.4L14.8,41L13.4,42M37.7,15.1L37.6,17.5L38.9,20.2M68,19.2L67,19.8L66.4,21.1L66.6,24.1L67.1,24.8L67.7,25L70.5,24.6M68.1,19.2L69.2,20.1L70.5,24.5M22.7,22.5L19.7,22.9L16.3,24.9L13.8,27.1L12.4,29.6L12.1,32.8L12.4,33.1M22.7,22.5L22.1,24.5L14.2,32.5L12.6,33.1M44.9,22.8L45.1,25.6M54.9,23.3L54.3,24L54.6,27.7L55,28.6L56.3,29M54.9,23.3L55.9,23.7L58.1,26.8L59.9,28M70.7,24.6L73.4,24.9L74,25.7L74,27.3L73.2,29.1L70.4,32.2L69,35.8L68.2,40.3L68.3,45.3L67.5,47.1L64.7,50.3L56.4,56.4L53.7,60.7L48.6,70.3L46.2,73.4L44.3,75.2L41.3,77.4L38.9,78.6L35.8,79.3M70.7,24.7L70.4,26.9L69.6,27.9L68.1,28.3L65.1,28M45.1,25.6L41.6,26.3M45.2,25.6L46.5,26.7L49.5,30.6L51.8,32.9L53.4,33.8L57.1,34.4M41.6,26.4L40.5,28L38,30L37.8,32.6L35.5,35.6L36.2,40.2M60,28.1L59.7,31.2L57.9,34.2M65,28.1L64.8,32.1L63.9,33.6L62.4,34.5L60.8,34.8L58.3,34.8L57.9,34.3M12.5,33.2L12.1,34.7L12.2,38.1L12.6,41.3L13.4,42M36.2,40.3L39.2,40.4L42.8,43L45,45.4L46.3,45.9M36.2,40.4L35.2,46.7L35.8,52.1L37.8,59.8L38.1,64L37.7,66.9L36.5,70.8L33.2,76.9L32.9,78.2M54.9,40.4L52.7,40.8L50.5,42L48.4,43.6L46.3,45.9M13.4,42L13.2,44.2L13.9,53.6L13.8,58.8L11.4,70.6L7.5,82.1L1.3,97.6M28.5,73.8L28.5,74.6L29.6,76.8L30.8,77.9L32.8,78.3M32.9,78.3L33.2,78.8L35.8,79.3M35.8,79.4L33.9,83.8L33.1,86.9L32.7,91.7L32.9,99.8" },
+  P: { box: [125, 72.2], path: "M50.3,14.6L50.1,15.8L50.6,18.6L49.1,20.8L48.4,23.2M29.8,18.1L29.7,21.4L29.9,22L30.5,22.4M107.7,19.7L105.2,20.6L99.2,26L96.3,29.8L95.2,33M67.5,20.7L67.8,22.9L67.6,24.7L66,28.2L64.6,28.9M48.3,23.2L43.5,23.9L42.2,25.6M48.4,23.2L52.8,23.7L56,24.5L60,26.3L64.5,28.9M41.6,25.7L41,25.1L36,25.8L32,25.1L26.1,27.1L23.3,27.7L18.3,27M41.6,25.7L40.9,26.4L40.3,29.4L37.1,36.6L36.4,40.8L36.5,43.4L37.7,49.3L36.9,60.5L37,63.1L37.9,66.5L39.3,68.9L40.4,69.7L42.5,70.2L44.8,69.7L46.4,68.8L47.9,67.1L49.1,65L50.1,62.3L50.3,59.7M42.2,25.7L43.2,26.7L45.6,27.9L50.5,31.8L51,33.9M18.2,27L14.7,28L12,28.4L6.6,27.3L4.3,26.3L2.4,24.7L1.6,22.2L1.9,21L2.5,20.2L5.9,18.9L16.1,16.8L45,9.6L56.7,6.1L66.6,4.6L77.1,1.9L83.5,1.2L89.1,1.2L95.5,1.9L100.1,3.2L104.5,5.2L108.1,7.6L111.7,10.9L114.3,14.1L122.9,27.8M64.4,29.7L63.6,31.4L60.2,34.2L55.7,36.9L53,37.6M73.4,31L75.2,31.7L76.2,32.5L77.8,35.9M95.1,33L93,33.8L89.9,36L84.4,37.8L79.7,41L74,41.7L70.4,42.8L64.8,45.9L60.6,49L58.7,50.9L57.4,51.4M95.2,33L95.8,33.6L98,38.2L100.5,40.9M50.9,33.9L49.6,34.7L48.4,36.4L48.7,40.4L49.2,40.9M53,37.6L52.5,38.8L51.6,39.8L49.3,40.9M49.3,41L48.4,43.6L45.4,49.2L44.9,52.8L45.4,55L46.8,57.4L48.7,59.2L50.2,59.7M57,41.4L59.4,43.5L60.2,44.9L60.5,46.2M57.4,51.4L54.6,50L52.3,49.4L50.6,49.7L49.6,50.6L49.1,52.1L49.4,54.5L51.2,58.3L52.1,59.2M57.4,51.4L56.9,53.5L56.2,54.8L53.4,58.2L52.1,59.2M52.1,59.2L50.3,59.7" },
+  Q: { box: [77.9, 100], path: "M58.8,1.5L57,1L53.9,1.4L35.5,7.4L18.7,21L16.5,23.2L12.5,26.4L9.9,29.3L8.9,32.1L8.7,41L5.3,63.9L5.6,65.2L5,65.9L2.1,86.5L1.7,92.5L1,95.5L1.3,97.4L2.9,98.5L4.4,98.6L6,97.9L7.3,96.2L9,92.7L10.2,88.4L10.8,83.4L11.7,80.5L13.6,70.9L14.3,70.1M58.8,1.5L58.4,2.2L58.9,3.1L61,4.9M58.9,1.5L61.4,2L67.6,5.6L76.9,10.3M56,20L53.9,23.3L51,29.6L49.8,33.6L49.7,34.9M55.4,33.8L55.9,30.2L57.3,26.6L58.5,25.8L61.2,25.8L65.4,27.8L70.7,33L72.4,35.5L72.7,38.1M55.3,33.8L54.3,34.8L52.4,43.3L50.9,46.5L45.6,54L44.8,54.7L43.3,55.3M55.4,33.8L56.6,34.4L58.7,36.1L68.2,45.7L68.8,45.9M20.5,42L20.7,45.3L21.1,46L24.4,49.4L24.7,50.2M27.2,43L28.5,46.5L28.7,48.2L28.3,48.7M25,44.8L27,47.8L28.3,48.7M28.3,48.7L28.1,50.8L27.2,51.5M24.7,50.2L23.6,52.5M24.8,50.2L26.3,50.6L27.1,51.5M17.7,51.7L17.7,53.4L18.2,54.2M39.2,52.3L43.2,55.3M27,52.5L26.4,53.2L24.6,53.4M27.1,52.5L27.6,53L27.2,56.8L24.4,68.4L22.9,71.2M23.5,52.6L21.1,53.7L18.2,54.3M23.6,52.6L24.6,53.4M24.6,53.4L23.1,59.7L21.6,62.9M18.2,54.3L15.3,66.9L14.3,70.1M43.2,55.4L42.9,56.7L37.7,66.4L36.2,71.3L35.2,72.2M32.1,69L30.5,71L30.6,71.4L31.8,71.6M32.1,69L33.2,69.4L33.5,69.8M33.5,69.9L31.8,71.6M14.3,70.1L17.4,71.9L22.8,71.3M22.9,71.3L23.4,71.9L22.5,79.4L22.6,84.2L23.2,87.9L24.3,88.8M31.8,71.6L32.5,72.1L35.2,72.2M35.2,72.2L35.3,75L32.9,84L32.4,84.5M27.1,82.8L27.6,81.8L29.3,81.7L30.5,82.6L31.2,84.1M27.1,82.8L26.4,83.2L25.9,84L25,88.1L24.3,88.8M27.1,82.8L28.1,83.9L29.1,84.4L30.7,84.5L31.2,84.1M32.3,84.5L31.7,90.1L31.2,91.1L29.7,92.1M24.3,88.9L24.7,90.5L25.9,91.4M26,91.4L26.5,91L28.7,91.2L29.7,92.1M26,91.5L26.5,92.7L27,93L28.9,93.2L29.7,92.1" },
+  R: { box: [46, 100], path: "M22.1,8.7L22.2,4.8L23.4,2.1L24.4,1.3L25.5,1.1L26.9,1.2L28.2,1.8L30.2,4L31.5,7.1L31.6,13.9L30.8,14.8M22.1,8.8L20.7,9.6L19.6,10.8L19,12.3L18.8,14.7L19.4,18.2L21.5,24.3L22.4,28.3M22.1,8.8L24.6,9.1L25.9,9.7L27.5,11.2L29.2,14L30.8,14.8M30.8,14.9L31.6,18.4L35.4,25.9L40.6,39.2L43.3,47.9L44.2,51.9L44.5,54.7L43.8,60.8L41.7,67.2L41.4,67.8L40,68.7M22.3,28.4L21.8,28.9L21.8,38.4L21.4,38.8M22.4,28.4L23.9,29.2L26.3,33.8L28.1,39.3L28.4,41.2L28.1,42.4M18,36.2L17.5,34L16.6,33.1L15.8,33L13.4,33.6L10.1,35.9L10.1,38.7L10.5,39.5M18,36.3L16.2,36.7L12.6,38.9L10.6,39.5M21.4,38.9L22,40.2L28.1,42.4M10.5,39.5L10.4,43.4M12.1,42L15,44.8L16.1,45.2L18.1,44.7L21.6,42.6M28.1,42.5L31.4,48.1L38.2,56.4L39,60.3L39.3,68L40,68.7M10.3,43.4L7,44L5.6,44.9L4.6,46.2L4,50.8L2.9,55.6M10.4,43.5L13.5,49.2L16.2,52.1M25.9,46.5L24.6,48.8M16.3,52.1L22,53L22.3,56.2L23.3,59.3M2.9,55.6L2.3,55.9L1.6,58L1.2,61.3L1.5,66L2.5,71.3L3.7,75.5L5.5,80L7.8,84.1L11.7,90M2.9,55.6L5,55.9L7.2,55.7M7.3,55.7L10.6,58.8L12.2,63.2L13,63.5M17.9,57.4L17.3,57.9L15.4,58.3L14,59.2L13.7,60L13.8,62.7L13.1,63.5M18,57.4L18.4,58.4L18.6,60.6L18.2,62.7L17.7,63.5L16.7,64.5L15.5,64.9L13.4,64.4L13.1,63.6M23.3,59.3L22.4,60L19.1,66.6L18.2,69.7L17.5,74.5L17.7,77.6L18.4,80.5L19.8,82.9L23,87.3M23.4,59.3L26.3,61.1L29.2,61.8M40,68.7L39.3,78L38.4,81.8L37.9,82.9M37.9,82.9L37.3,82.7L34.5,83L33.4,83.8M37.9,82.9L37.6,94.2L37.8,95L39.1,96.4M17.1,88.8L16.5,89.7L15.3,90.3L11.8,90M11.7,90L12.3,94.3L13.8,99.1" },
+  S: { box: [75.3, 100], path: "M54.6,6.3L54,3.7L51.6,2.4L45.3,1.4L39.9,1.5L38.4,2.1L37.2,3.5L35.9,6.2L35.1,9.4L34.6,10M54.7,6.4L60.1,6.3L63.2,6.8L66.7,7.9L69.6,9.9L70.3,12L70.1,15.7L69.2,20.1L68.3,20.8M54.6,6.5L53.5,13.3L53,13.8M34.5,10L33,9.5L29.9,9.2L26.4,9.7L23.4,11L22,12.4L21,14.1L20.9,18.4M52.9,13.9L50.7,13.2L46.4,9.2L43.8,8.5L41.7,9.1L39.9,10.5L38.8,12.1L38.2,14.6L36.9,15.8M53,13.9L53.4,15.1M41.6,14.9L46.4,18.5L49.3,19.6L50.9,18.7L52.2,16.5L53.4,15.2M53.4,15.2L57.2,15L59,15.4L63.5,19.1L68.3,20.8M36.9,15.8L37,17.3M36.9,17.4L35.9,18.4L35.7,23.1L34.9,28.3L35.7,37.6L36.7,38.7M37,17.4L38.6,18.7L40.3,21.4L43.7,25L48,28.3L48.7,29.8M20.8,18.4L16.8,19.1L14.7,20.2L10.9,22.6L7.7,25.6L4.9,29.3L3,33.2L2.3,35.3L1.8,39.5M20.9,18.4L21.9,20.3L22.8,23.1L23.7,29.8L24.9,34.4L25.3,37.5M68.3,20.8L68.7,25.6L69.3,28.1L73.6,41.1L74,44.3L73.8,46.1L72.9,48.1L71,51.1L56.2,68.9L52,75.6L47.8,84.4L46.7,89.2L46.1,95.2L45.4,97.3M66,22.9L63.6,23.9L59.5,28.7M8.6,27.5L9.7,29.7L9.9,32.9L13.2,36.4L13.6,37.8M54.2,29.6L51.4,30.4M48.8,29.8L51.4,30.4M51.4,30.4L49.8,36.9L49.4,43.5L49.9,46.3L51.5,48.4M46.7,34.2L44,33.4L41,33.5L39,34.8L38.2,36.2L38.2,37.2L36.7,38.7M46.7,34.2L46.5,39.4L44.7,41.5L42.8,42.3L40.6,42.7L38.2,41.8L37,40.8M25.2,37.6L20.9,37.4L19,37.6L14.9,39.6M13.5,37.9L12.4,38.1L9.1,40.2L7.4,40.5L4.5,40.4L2.2,39.9L1.8,39.6M13.6,37.9L14.4,38.3L14.9,39.6M25.9,38.2L29.1,37L31.6,36.8L36.6,39.1M1.8,39.6L1.5,42.6L2.5,48.5L4.8,57.2L7.8,71.4L8.8,74.7L10.6,78.1M14.9,39.7L14.6,44.6L15.7,46.3L17.5,47.4L19.2,47.7L21.1,47.3L22.3,46.6L23.4,44.9L24.9,44.1M36.9,40.8L36.1,41.6L36.1,43.9L35.6,45.5L34.3,47.2L33.5,47.6L30.3,48L27.8,47.4L25.7,45.8L25.5,44.6L24.9,44.1M30.1,52.3L29.3,56.8L29.5,60.7L30.4,64.6L32.6,69.1L35.4,72.9L38.6,75.7L41.9,76.5L45,76M10.6,78.1L17.3,79.1L20.7,80.2M10.6,78.1L10.3,80.5L10.6,93.1L11.1,96.3L12.3,99.8" },
+  T: { box: [74.5, 100], path: "M59.6,3.8L57.3,10.9L57.7,11.5L60.9,12.5M62.9,7.5L62.7,7.2L62.9,3L62.4,2.3L59.4,1.2L55.9,1.1L53.8,1.6L51.8,2.9L49.7,5.3L48.3,7.9L46.9,8.8M63,7.5L66.7,6.2L68.4,6.3L72,8.2L72.9,9.7L72.4,17L71.4,22.2L68,26.8L66.7,27.4M46.8,8.8L45.3,7L43.8,6.3L41.4,6.1L38.1,6.8L35.7,7.7L34.1,8.9L33.2,10.4L32.5,13.3M46.8,8.9L46.4,17.6L46.9,25.1L49.6,35.7L49.9,38M61,12.6L60.6,16.2L55.3,24.9L54.8,26.4L54.9,28.2M32.4,13.4L29.2,13.6L27.8,14.3L24.5,17.3L21.7,20.7M32.5,13.4L36.7,25.1L37,27.3M21.6,20.8L20.7,20.4L18.1,20.6L13.8,22.9L10.6,25.6L7.7,29.8L4.2,36.2L2.9,39.4L2.5,42.2M21.7,20.8L22.2,22.8L23.4,24.9L25.8,32.7L27.6,36.9L28.5,40.6M37,27.3L32.3,27.6L30.5,28.9L28.9,30.6M37.1,27.3L38.1,28.4L39.6,32L40.1,36.6M66.6,27.4L64.4,24.7L62.9,23.7L61.6,23.3L59.6,23.8L55,28.2M66.6,27.5L66.1,29.3L63.3,32.3M55,28.2L55.7,29.9L57.6,31.6L59.3,32.2L63.3,32.4M12.7,30.9L12,32.7L13.3,37.1L15.7,41.8L20.3,48.8L21.5,49.8L23.1,49.9L24.5,49.4L27.3,47.2M63.3,32.5L67.9,49.7L68,52.5L67.5,55L66.1,58.6L63.2,64.1L57,73.8L51.4,80.2L46.7,83.5L44.7,85.7L43.8,88.7L43.4,97.8L43,99.3M40.1,36.6L44.1,35.8L46.1,35.9L46.9,36.5L47.2,38.6M40,36.7L38.8,41.2L38.7,43.2L38.3,43.7M49.9,38L49.5,38.4L47.3,38.6M49.9,38L53.6,39.1L55.6,40.8L56.8,42.5L57.9,44.7L58.6,47.2L58.3,52.3M47.2,38.7L41.2,43.5L38.6,44.4M28.5,40.6L34.9,41.1L36.3,41.8L38.3,43.7M2.6,42.3L5,41.5L6.8,40.5L8.7,40.3L12.5,42.5M2.5,42.3L1.4,44.2L1.3,46.9L3.2,56.5L6,75.5L8.4,80.8L12.5,85.6M38.6,44.4L37.5,47.7L34.3,50.6M27.4,47.2L28.2,47.7L28.9,48.9L30.3,50L34.3,50.6M34.3,50.6L33.9,52.4L31.7,56.2L30.3,59.7L29,64.4L28.1,70.2L27.2,72.6M22.1,83.3L17.8,85.5L13,85.3L12.6,85.6M12.6,85.7L13.5,96.4L14.2,99.3L13.9,99.9L13.5,99.9" },
+  U: { box: [43.6, 100], path: "M25.5,6.2L24.4,2.8L23.2,1.3L22.2,1L20.5,1.1L18.4,2.3L17.2,5.6L17.6,14.4M25.5,6.2L28.4,5.4L30.3,5.5L31.8,6.7L32.5,8.3L35,26L35.1,46.4M25.5,6.2L24.6,17.8M17.6,14.4L16.5,24.4L16.2,35.3M24.6,17.8L25.6,37.6M16.2,35.4L13.5,36.1L12.2,37.7L10.7,42.3L10,48.8M16.2,35.4L18.6,35.8L20.1,36.7L22,39L22.9,40.9M22.9,40.9L21.3,45.2L21.1,48.8L22.4,52.1L24.8,54.6L25.1,55.3M24,41L31.3,45.7M31.3,45.8L30,48.4L29,49.4L28.1,49.8L26.9,49.5L24,47.1L23.4,45.9M31.3,45.8L35,46.4M35.1,46.4L41.6,60.3L42.4,63.3L42.6,67L41.6,72.1L37.8,80.2L36.9,83L35.8,87.7L34.8,95.5M9.9,48.9L8.5,50.4L2.9,55.2L1.5,57.1L1.2,58.2L1.6,60L4.3,65.9L5.5,76.7L6.9,81.9L8.9,84.4L12.4,87.1L13.9,87.9M16.1,49.1L17.6,52.5L20,55.4L20.1,58L20.7,60.2M10.1,52.2L8.8,54.7L8.8,56.8L9.9,57.8L13,59.2L14.2,62.5L15.3,64.4L17.9,66.1L21.1,66.5L23.1,66.4M25.1,55.4L24.3,56.7L24.2,57.9L25.9,60.4M25.2,55.4L27,56L28.1,57M28.1,57L27.3,59.8L25.9,60.4M28.1,57L30.4,57.7L35.7,63.6M7.4,58.3L5.3,58.6L3.9,59.8M25.9,60.4L24.9,61.2M24.9,61.2L24.3,64.4L23.1,66.4M23.1,66.4L23.6,72.5L25.1,75.9L26.7,77.7L28.8,79.1L31.7,80.5L33.1,80.6M19.3,86L13.9,87.9M13.9,87.9L14,93.6L13.2,98.6" },
+  V: { box: [45.7, 100], path: "M15.5,14L14.7,8.2L15.3,3.9L16,2.7L17.4,1.4L20,1L21.5,2.1L23.5,4.4L24.4,6.2L24.9,8.1L25.7,21L26.8,30.1L26.9,37.2M15.5,14L15.5,21.1L17,37.1M34.7,16.3L34.6,10.4L35.1,7.3L35.8,5.5L37.1,4.1L38.4,3.8L40,4.1L42.1,5.8L43.3,8.2L44.3,22.2L42.5,39.6L42.2,49.6L41.8,51.7L40.9,52.2M34.7,16.4L34.1,22.2L32.2,31.8L31.8,37.8M17,37.2L13.9,37.9L12.3,38.8L10.5,45.8L9.9,51.1M17,37.2L20.5,39.2L22.4,41.2L23.1,42.9M27,37.3L27.9,37.9L31.7,37.9M23.1,42.9L25.9,43.5L29.1,45.8L31.8,47L32.1,47.5M23.1,42.9L22.2,44.7L21.6,47.1L21.4,50.1L21.7,51.8L23,54.5L26.2,57.8M32.1,47.6L30.6,50.5L29.7,51.5L28.7,51.9L27,51.3L24.2,48.8M32.2,47.6L33.8,47.9L36.6,49.1L40.9,52.2M15.2,50.1L16.2,51.1L18.1,54.9L20.8,58L21.5,62.8M9.9,51.2L9.1,52.5L2.3,59.1L1.3,61.4L1.8,63.5L5.3,70.4L6.9,81.8L7.8,85.2L8.6,86.7L10.3,88.4L13.8,91.1L15.3,91.6M40.9,52.2L41.2,55.8L43.9,63.8L44.6,69.5L42.9,77.9L41.9,81.4L39.4,87.2L38.6,90.6L38,96.5L39.1,98.5M10.4,54.6L8.6,56.4L8.4,58.5L8.6,59.5L10.1,60.9L13.4,62.6L16.1,67.4L17.5,68.6L19.6,69.5L24.7,69.4M26.1,57.9L25.8,58.4L25.7,60.1L27.3,62M26.2,57.9L27.7,58.2L29,59.2M29,59.2L28.7,61.4L27.4,62M29.1,59.2L31.6,60L33.5,62.3L37.4,66.1M7.6,61.3L5.1,61.9L3.8,63.1M27.3,62.1L27,63L25.8,63.6M25.8,63.7L25.8,66L24.7,69.4M24.7,69.5L24.9,72.7L25.5,74.8L28.2,79.6L31.7,83.2L33.8,84.5L35.4,84.6M21,89.6L18.7,90.8L15.4,91.6M15.4,91.7L15.9,93.5L15.8,95.3L14.2,98.8" },
+  W: { box: [48.7, 100], path: "M12.8,13.9L12.5,11.8L11.6,10.2L10.5,9.2L8.9,8.7L7.3,9L6.3,9.7L5.1,11.5L4.5,13.8L4.4,17.9L4.9,21.2L6.2,26.9L9.3,37.6M12.9,14L13.6,15.2L15.5,21.3L17.6,34.3L18,40.1M38.6,16.7L39.3,10.3L40.4,6.9L41.3,5.9L43,5.4L45.6,6.1L46.7,7.2L47.5,8.9L47.7,14L44.1,37.6L41.4,52.2L41,57L40.8,66.3L39.6,67.1M38.6,16.7L38.2,18.1L37,20.2L35.1,28.6L34.4,38.7L33.4,39.1L32.2,39.1L31,38.6M9.4,37.7L13.7,38.5L14.7,39L15.4,39.8L16.4,40.1M9.3,37.7L8.6,38.7L6.7,40.2L6.2,43M30.9,38.5L29.9,20.5L28.2,6L27.6,3.7L26.7,2L26.1,1.5L24.5,1.2L23.1,1.6L21.1,2.8L19.6,5.2L20.6,20.1L21.3,41.2M16.4,40.1L18,40.1M16.4,40.1L15.3,43L13.5,45.8L11.1,45.3L6.2,43M18,40.1L18.9,40.9L21.2,41.3M21.3,41.3L22.2,42.4L24.4,43.6L26,45.1L29.7,52.4L35.1,58.1L38.2,66.2L39.6,67.1M6.2,43L5.9,43.4L6,47.8M5.9,47.9L4.9,48.5L3.4,50.6L2.8,52.2L2.4,55M6,47.9L10,51.2L17.1,54.3L17.7,55.6M2.4,55L1.9,60.1M2.5,55L3.1,55.7L4,55.7L5.7,58.1M17.6,55.6L17.1,56.2L15.4,56.5L15,57.3L15.8,61.4L16.6,62.9M17.7,55.6L19.8,56.2L20.5,57.1L21.2,63.1M5.7,58.1L5.1,59.2L1.9,60.1M5.7,58.1L8.1,58.8L11.1,62.2L13.2,63.9L14.9,64.7L17.5,65.2M1.9,60.1L1.3,62.2L1,66.2L1.1,70.6L1.7,74.9L6.9,98L9.2,99.5M21.2,63.1L17.5,65.2M21.2,63.1L22.1,63.6L25.3,66.9L26.7,67.5L29.4,67.9M17.5,65.2L15.9,70.5L15.7,74.2L16.5,79L18.5,84.5M39.6,67.1L39.2,73.3L34.4,89.5L33.8,94.7" },
+  X: { box: [67.9, 100], path: "M27.9,8L28.6,6.2L31.5,2.7L40.7,1.3L43.3,1.2L46.5,1.9L49.2,3L51.4,5.6L54.4,11L58,21.9L63.5,36L66.7,46.9L66.8,54.1L62.6,78.7L65.1,85.6L66.7,91.1M27.9,8L27,8.6L25.1,11.5L24.9,12.9M27.9,8L28.5,8.5L29.7,8.5L30.7,9.1L31.2,10L30.9,11.2L29.8,12.2L28.4,12.7L25.5,13.1L24.9,12.9M43.2,8L38.9,13.9L38.4,15.6M50.8,10.4L48.1,13.2L45.3,14.9L42.7,15.7L39,16M24.8,12.9L24.3,13.6L24.6,15.7L25.4,16.4L27.2,17.1L32.1,17L38.4,15.7M39,16L39.4,18L41,22.1L41.3,24.9M41.3,25L40.9,24.7L38.8,25L23.4,29.9L22.8,30.9M41.3,25L41.6,26.9M41.6,27L40.5,28.3L39.3,34.2L36.9,43M41.6,27L43.3,28.5L46.2,29.8M22.8,30.9L18.9,31.7L17.4,32.4L17,33M16.9,33L14.4,33.4L8,36.1L6.7,37.2L5.9,39.6M17,33.1L17.5,52.4L18,57L19,60.1M60.9,38.3L52.8,41.3L46.1,44.9L44.4,46.2M45.2,39L42.2,41.7L40.7,43.9M5.9,39.6L3.8,40.5L0.9,43.8L0.9,45.1L4,54L5.9,57.8L7.9,59.9L10.6,61M5.9,39.6L8.9,51.9L12.1,60.2M36.9,43.1L33.3,43.6M36.9,43.1L38.2,43.7L40.6,44M33.3,43.6L32.4,47.4L32.4,50.4M40.7,44L41.1,44.9L41.9,45.5L44.4,46.2M44.4,46.2L45.1,47.5L51.6,51.4L53.3,52.9M36.1,47.1L33.8,49.9L32.5,50.4M32.4,50.5L31.4,54.5L33.8,57.9L36.2,62.3L37.2,66.1M53.4,52.9L54.3,53.1L58.4,55.4M53.3,53L53.7,54L59,58.6L60.3,60.7L60.6,62M12.1,60.2L10.7,61M10.7,61L11.1,62.1L14.4,64L16.6,64.5M57.7,62.6L55.8,66.2L53.4,68.8M16.7,64.5L18.3,65.6M18.3,65.7L18,66.1L18.5,68.4L22.8,76.5L25.8,80.9L30.1,84.3L33,99.3M18.3,65.7L22.2,66.5M28.7,66.2L30.3,66.6L31.5,67.8L32.4,69.5L32.3,71.5M37.2,66.2L36.5,66.8L35.7,68.8L34.3,70.9L32.4,71.5M37.2,66.2L38.5,66.5L39.9,68L40.9,68.2L41.9,69M22.2,66.6L22.9,68.4L24.5,70.3L26,71L27.1,71M26.2,67.7L27.1,70.9M41.9,69L47.5,70.2M41.9,69.1L42.4,70.6L43.4,71.5M27.2,71L31.2,71.8M31.2,71.9L31.5,76M31.5,76.1L31,76.7L31.9,80.6M31.6,76.1L32.4,76.7L33.6,79.4L35.5,82.6L38,84.5" },
+  Y: { box: [120.9, 100], path: "M55.8,12.8L52.3,11.4L48.7,12.2L44.8,14.8L43.7,16.4L43,18.3M55.9,12.8L60.6,9.4L64.1,7.5L67.1,6.9L69.5,7.8L72,10.5L76.8,16.7L78.5,20.8L81.1,29.8L81.7,31L82.7,32M55.9,12.9L57.3,28M16.6,13L16.1,11L12.1,5.1L9.8,3.1L7.9,2.4L4.8,2L2.8,2.6L1.7,3.9L1.2,5.6L1.3,8.2L2.6,13.1L8.3,23.5L13.1,29.4L19.2,39.4L21.7,46.1L23.6,54L27.3,66L31.6,75.4L35.6,80.9M16.6,13.1L12.5,14.8L9.8,16.4M16.7,13.1L18.5,14.1L23.2,19.9L26.4,22.9L27.2,23.2M43,18.3L36.7,17.6L31,20L28.8,21.6L27.3,23.2M43,18.4L43.7,21.9L43.7,31.8M27.3,23.3L28.1,26.9L30.6,32.7L35.9,42.6L38.9,47.6L39.7,48.1M67,25.5L70.5,23.7L72.4,23.3L73,23.7L73.3,26.7L72.1,31.7L72.5,34.6L73.9,39.8M57.3,28L59.2,31.9L59.7,33.7L59.7,42.3M43.7,31.9L43,32.4L39.1,32.5L35.1,34.9M43.8,31.9L45.1,33.5L48.6,43.3M82.8,32L85.5,30.9L90.2,24L95,17.7L100.3,12.3L104.1,9.3L108.1,7.5L112,7.1L115.1,7.6L116.8,8.6L118,10L118.6,11.8L118.9,15.3L117.8,16.2L112,19.5L108.6,23.5L103.2,34.2L99.9,44.5L94.2,54.1L89.7,63.8L87,67.4L79.8,75.2L77.4,78.7L76.5,81.5L76,85.4L76,91.2L76.5,94.4M82.7,32.1L81.9,35.1L80.1,36.9L76.6,39.3L74,39.9M73.9,39.9L73,42.6L71.2,44.1L67.7,46.2L62.9,47.5M68.9,42.1L67.5,39.9L65.4,39.2L63,40.1L60.9,42.4M59.6,42.4L53.9,42L53.1,42.7L52.4,44.3L51.4,45.2M48.5,43.4L48.2,43.7L44.8,43.4L42.8,44.2L41.8,45.4L41.2,47.3M41.2,47.3L40.4,47.5L39.9,48.1M62.8,47.5L61.4,50.6L59.7,52.1L57.6,52.8M39.8,48.1L40.1,49.7L41.1,51M52.1,49.4L48.9,52.2L47.1,52.9L44.2,52.9L42.1,52.1L41.1,51.1M52.1,49.4L53.4,50L55.3,51.6L57.5,52.8M57.5,52.9L56.9,55.1L55.1,59.2L54.4,63L54.4,67.7L55.7,71.4L58.1,74.4L60.9,76L62.6,76.1L66,75.7L70.6,75.8M49.7,80.2L47.8,80.3L44.9,81.4L42.6,81.9L35.6,81M35.6,81L35.7,84.1L37.3,88.5L39.9,94.2L40.8,97.5M76.5,94.5L75.4,95.6L75.2,96.8M76.5,94.5L77.2,95L80,99.8M40.8,97.5L40,98.7L38.7,99.7M40.8,97.5L43.3,98.3" },
+  Z: { box: [63.9, 100], path: "M2.3,0.1L3.8,2.3M3.8,2.3L26.8,4.2L27.4,4.8M3.8,2.3L0.8,3.9M32.3,3.6L27.4,4.8M27.4,4.8L26.8,6.2L25.6,7.2L11.5,16.2L10.3,18.4M21.6,16L23.5,20.1M10.3,18.4L0,20.4M10.3,18.4L11.6,19.5L22.1,20.1L23,20.7M23.5,20.1L30.1,20.6M23.1,20.8L21.7,23.3M46.3,30.1L43.3,25.9L38.7,21L37,20L34.6,20.3L33.5,20.8L32.7,22L32.9,24.3L36.8,31.3L38.2,32.8M46.2,30.2L45.8,30.6L38.3,32.8M46.3,30.2L49.3,33.8L50.5,36.3M38.2,32.8L38.5,34L41.8,39.7L42.4,40.1M50.5,36.4L47.1,38.5L42.5,40.1M50.6,36.4L51.3,36.7L55.5,46L55.9,47.7M42.5,40.1L43.8,45L43.8,46.8M43.8,46.8L40.9,47.3L36.2,52.7M55.9,47.7L54.4,48.4L48.8,48.9L45.1,49.8M56,47.7L57.2,50.1L58,52.8M45,49.8L45.3,56.4L44.9,56.8L45.6,58.6M41.1,52.7L39.7,52.5L37,53.3L36.2,52.7M35.3,52.9L34.9,52.5L33.8,52.7L32,53.6L29.8,55.7L27.2,59.3M57.9,52.9L53.5,55.7L46.8,62.6M58,52.9L58.4,53.2L59.4,55.3L60.7,59.5L62.1,70.7L61.8,71.1M35.3,53L34.7,54.4L33.3,56.2L33.9,61.3M27.1,59.3L24.7,59.8L24.1,60.4L23.2,65.3L23,69.8L24.1,71.8L29.5,77.4M27.2,59.3L26.5,61.7L26.2,65.1L30.1,69.5L31.8,70M33.9,61.3L39.4,61.3L44.2,62.4L46.3,62.5M33.9,61.4L32.4,63.5L31.8,65.1L31.5,67.7L31.8,70M46.8,62.6L47.8,63.9L49.5,64.6L54,65.2M59.3,64.1L58.7,65.4L57.8,66.3M54.1,65.2L55.1,66L57.8,66.3M39.6,65.8L39.3,64.7L38.1,63.7L36.8,63.1L35.9,63.3L34.5,65.1L33.7,67.2L33.4,69.4L32.7,70.2M39.5,65.9L38.6,66.8L38.5,68.9M39.6,65.9L39.9,66L39.7,67.3L39,68.7L38.5,68.9M57.8,66.3L61.8,71.1M38.5,69L37.6,70.5L35.4,71L34.6,71.7M61.8,71.1L62,76.5M34.9,72.4L38.4,73.4L39.1,74.4M34.8,72.5L35.4,73.8L38.2,75.2M39.1,74.4L41.9,74.6L43.2,75.4M43.2,75.4L44,75.2L46.7,75.3L48.1,75.7L49.5,76.6M43.2,75.5L43,79.8L43.3,82L44.4,83.9L47.3,86.1M38,76L36.1,76.8L35.7,77.6M38,76L37.6,77.4L35.7,77.7M62,76.6L59.5,78.5L57.3,79.7M62,76.6L62.4,76.9L62,85.5L63.2,93.8M49.6,76.6L50.8,77L53.1,78.7M49.5,76.7L50,78L52.2,80.2M29.6,77.4L35.7,77.7M29.6,77.5L30,78.9L32.8,83.2L39.8,91.3L42.3,99.3" },
+};
+
+/* Dancing men: the unflagged (lowercase) glyph outlines of the GL-DancingMen font by Gutenberg Labo, in font
+   units with y flipped */
+const DANCING_MEN = {
+  A: { box: [490, 802], path: "M24 779Q24 761 40 748Q56 734 98 734Q117 734 129 736Q136 670 148 598Q160 526 182 406Q185 390 186 370Q188 351 189 342Q189 327 190 320Q122 251 61 171Q0 91 0 60Q0 47 6 39Q13 31 24 31Q44 31 57 56Q109 156 195 257Q199 229 201 214Q203 199 204 191Q206 175 208 169Q209 163 213 160Q188 153 174 134Q160 116 160 93Q160 57 188 28Q216 0 262 0Q293 0 312 22Q332 45 332 74Q332 107 311 131Q290 155 260 160Q264 166 264 175Q264 181 261 198Q255 223 250 259Q296 222 335 182Q374 141 436 72Q444 63 450 58Q457 52 465 52Q473 52 482 58Q490 64 490 76Q490 92 452 134Q414 177 356 229Q297 281 240 322L233 386Q316 407 356 426Q395 444 395 466Q395 481 376 514Q358 546 299 629Q340 644 358 656Q375 668 375 683Q375 697 364 704Q352 711 338 711Q318 711 291 700Q264 689 244 674Q225 658 225 644Q225 636 234 622Q244 607 266 576Q303 526 336 474Q267 442 225 431L178 763Q177 778 138 790Q99 802 61 802Q47 802 36 795Q24 788 24 779ZM285 80Q285 64 276 54Q267 45 252 45Q235 45 220 54Q205 64 205 86Q205 100 216 110Q226 121 242 121Q257 121 271 112Q285 102 285 80Z" },
+  B: { box: [481, 754], path: "M0 703Q0 682 22 682Q25 682 49 686Q84 693 84 693Q157 491 268 389Q283 236 291 182Q292 179 293 171Q294 163 299 160Q274 153 260 135Q246 117 246 94Q246 58 274 29Q302 0 348 0Q379 0 398 22Q418 45 418 74Q418 107 397 131Q376 155 346 160Q350 168 350 178Q350 187 346 204Q333 265 319 387Q400 407 440 426Q481 445 481 467Q481 481 462 514Q443 548 385 629Q426 644 444 656Q461 668 461 684Q461 697 450 704Q438 711 424 711Q404 711 377 700Q350 690 330 674Q311 659 311 645Q311 637 321 620Q331 604 354 574Q396 516 422 475Q362 443 295 428Q235 491 202 563Q169 635 139 732Q133 754 100 754Q57 754 28 742Q0 730 0 703ZM371 80Q371 64 362 54Q353 45 338 45Q322 45 306 54Q291 64 291 86Q291 100 301 110Q311 121 328 121Q343 121 357 112Q371 102 371 80Z" },
+  C: { box: [432, 711], path: "M262 645Q262 637 272 622Q281 607 302 579Q342 525 373 475Q308 442 236 424Q168 433 94 465Q112 523 130 565Q140 592 144 606Q149 621 149 633Q149 641 138 656Q126 672 101 684Q76 696 39 696Q19 696 10 683Q0 670 0 660Q0 648 19 640Q38 631 82 621Q57 547 46 509Q35 471 35 453Q35 433 56 421Q77 409 110 402Q144 395 221 383L227 321Q157 248 97 170Q37 92 37 61Q37 48 44 40Q50 31 61 31Q81 31 94 57Q142 152 233 258L242 191Q244 175 245 169Q246 163 250 160Q225 154 211 136Q197 117 197 94Q197 58 225 29Q253 0 299 0Q330 0 350 22Q369 45 369 74Q369 107 348 132Q327 156 297 160Q301 168 301 178Q301 188 297 205Q281 285 270 387Q351 407 392 426Q432 445 432 467Q432 482 414 514Q395 547 336 629Q378 645 395 656Q412 668 412 684Q412 697 400 704Q389 711 375 711Q355 711 328 700Q301 690 282 674Q262 659 262 645ZM322 80Q322 64 313 54Q304 45 289 45Q273 45 258 54Q242 64 242 86Q242 100 252 110Q262 121 279 121Q294 121 308 112Q322 102 322 80Z" },
+  D: { box: [498, 764], path: "M80 690Q80 657 101 633Q122 609 153 604Q152 603 150 598Q147 594 147 588Q147 582 156 544Q165 506 182 371Q142 319 118 236Q94 154 86 55Q34 65 24 65Q11 65 6 60Q0 54 0 41Q0 19 22 10Q45 0 78 0Q140 0 141 24Q146 119 166 202Q187 285 211 326Q267 264 299 194Q331 124 360 31Q366 10 399 10Q442 10 470 22Q498 34 498 61Q498 82 477 82Q467 82 444 76L414 70Q343 270 231 375L223 444Q292 514 352 593Q412 672 412 703Q412 717 406 725Q399 733 389 733Q369 733 356 707Q310 614 217 506Q213 534 211 550Q209 565 208 573Q206 589 204 595Q203 601 199 604Q225 610 238 628Q252 647 252 670Q252 706 224 735Q196 764 151 764Q120 764 100 742Q80 719 80 690ZM207 678Q207 664 197 654Q187 643 170 643Q155 643 141 652Q127 662 127 684Q127 700 136 710Q146 719 160 719Q177 719 192 710Q207 700 207 678Z" },
+  E: { box: [576, 764], path: "M358 740Q353 644 332 562Q312 479 287 438Q230 501 198 572Q165 644 139 733Q133 754 100 754Q57 754 28 742Q0 730 0 703Q0 682 22 682Q30 682 53 687Q86 694 84 694Q158 490 268 389L276 320Q207 251 146 172Q86 92 86 61Q86 48 92 40Q99 31 110 31Q130 31 143 57Q190 150 281 258Q285 230 287 214Q289 199 290 191Q292 175 294 169Q295 163 299 160Q274 154 260 136Q246 117 246 94Q246 58 274 29Q302 0 348 0Q379 0 398 22Q418 45 418 74Q418 107 397 131Q376 155 346 160Q350 166 350 176Q350 181 347 198Q341 223 336 260Q382 222 421 182Q460 141 522 72Q539 53 551 53Q559 53 568 59Q576 65 576 76Q576 101 496 179Q416 257 326 322Q323 353 317 393Q357 446 381 528Q405 611 412 709Q465 699 475 699Q488 699 493 704Q498 710 498 723Q498 745 476 754Q453 764 420 764Q359 764 358 740ZM371 80Q371 64 362 54Q353 45 338 45Q321 45 306 54Q291 64 291 86Q291 100 301 110Q311 121 328 121Q343 121 357 112Q371 102 371 80Z" },
+  F: { box: [576, 754], path: "M0 703Q0 682 22 682Q25 682 49 686Q84 693 84 693Q157 491 268 389L280 285Q181 263 142 246Q102 229 102 209Q102 196 153 43Q167 8 192 8Q200 8 210 16Q219 25 219 35Q219 44 202 86Q178 146 162 193Q214 221 283 238L291 182Q292 179 293 171Q294 163 299 160Q274 153 260 135Q246 117 246 94Q246 58 274 29Q302 0 348 0Q379 0 398 22Q418 45 418 74Q418 107 397 131Q376 155 346 160Q350 166 350 176Q350 181 347 198Q341 223 336 260Q382 222 421 182Q460 141 522 72Q539 53 551 53Q559 53 568 59Q576 65 576 76Q576 92 538 134Q500 177 442 229Q383 281 326 322L319 387Q400 407 440 426Q481 445 481 467Q481 481 462 514Q443 548 385 629Q426 644 444 656Q461 668 461 684Q461 697 450 704Q438 711 424 711Q404 711 377 700Q350 690 330 674Q311 659 311 645Q311 637 321 620Q331 604 354 574Q396 516 422 475Q362 443 295 428Q235 491 202 563Q169 635 139 732Q133 754 100 754Q57 754 28 742Q0 730 0 703ZM371 80Q371 64 362 54Q353 45 338 45Q322 45 306 54Q291 64 291 86Q291 100 301 110Q311 121 328 121Q343 121 357 112Q371 102 371 80Z" },
+  G: { box: [576, 764], path: "M158 690Q158 657 179 633Q200 609 231 604Q227 598 227 588Q227 582 230 564Q234 545 240 504Q195 542 156 582Q117 623 55 692Q38 711 25 711Q17 711 8 705Q0 699 0 688Q0 663 80 585Q160 507 250 442Q251 427 260 371Q220 319 196 236Q172 154 164 55Q112 65 102 65Q89 65 84 60Q78 54 78 41Q78 19 100 10Q123 0 156 0Q218 0 219 24Q224 119 244 202Q265 285 289 326Q345 264 377 194Q409 124 438 31Q444 10 477 10Q520 10 548 22Q576 34 576 61Q576 82 555 82Q545 82 522 76L492 70Q421 270 309 375Q296 505 285 582Q284 585 283 593Q282 601 277 604Q303 610 316 628Q330 647 330 670Q330 706 302 735Q274 764 229 764Q198 764 178 742Q158 719 158 690ZM285 678Q285 664 275 654Q265 643 248 643Q233 643 219 652Q205 662 205 684Q205 700 214 710Q224 719 238 719Q255 719 270 710Q285 700 285 678Z" },
+  H: { box: [490, 812], path: "M145 787Q107 803 59 803Q45 803 34 796Q22 788 22 779Q22 762 38 748Q54 734 96 734Q115 734 127 736Q150 566 174 439Q185 377 190 320Q122 251 61 171Q0 91 0 60Q0 47 6 39Q13 31 24 31Q44 31 57 56Q108 154 195 258Q199 230 201 214Q203 199 204 191Q206 175 208 169Q209 163 213 160Q188 153 174 135Q160 117 160 94Q160 58 188 29Q216 0 262 0Q293 0 312 22Q332 45 332 74Q332 107 311 131Q290 155 260 160Q264 166 264 176Q264 182 261 197Q255 222 250 260Q296 222 337 180Q378 137 436 72Q453 53 465 53Q473 53 482 58Q490 64 490 76Q490 92 452 134Q414 177 356 229Q297 281 240 322Q235 351 226 430Q210 582 184 738Q228 740 252 750Q275 759 275 783Q275 796 262 804Q250 812 234 812Q213 812 188 805Q163 798 145 787ZM285 80Q285 64 276 54Q267 45 252 45Q235 45 220 54Q205 64 205 86Q205 100 216 110Q226 121 242 121Q257 121 271 112Q285 102 285 80Z" },
+  I: { box: [600, 812], path: "M233 763Q233 756 242 704Q250 653 254 626Q279 474 285 431Q216 440 171 450Q126 459 76 472Q39 482 29 482Q0 482 0 416Q0 372 10 354Q20 336 39 336Q54 336 60 344Q65 352 65 369Q65 376 61 408Q182 382 293 379L299 320Q231 250 170 170Q110 91 110 60Q110 47 116 39Q123 31 133 31Q153 31 166 56Q218 156 305 258L315 187Q317 174 318 168Q319 163 322 160Q297 153 284 135Q270 117 270 94Q270 58 298 29Q326 0 371 0Q402 0 422 22Q442 45 442 74Q442 107 420 131Q399 155 369 160Q373 166 373 176Q373 181 368 204Q364 227 360 260Q405 222 444 182Q483 141 545 72Q562 53 574 53Q583 53 592 58Q600 64 600 76Q600 100 520 178Q439 257 350 322Q348 334 336 426Q315 607 293 738Q338 740 362 750Q385 759 385 783Q385 796 372 804Q359 812 344 812Q322 812 296 804Q270 796 252 784Q233 773 233 763ZM395 80Q395 64 386 54Q377 45 362 45Q345 45 330 54Q315 64 315 86Q315 100 325 110Q335 121 352 121Q366 121 380 112Q395 102 395 80Z" },
+  J: { box: [527, 812], path: "M160 763Q160 748 186 598L213 428Q152 440 94 465Q103 496 128 561Q136 583 142 602Q148 620 148 633Q148 641 136 656Q125 671 100 683Q76 695 39 695Q19 695 10 682Q0 670 0 660Q0 647 18 639Q37 631 82 621Q58 549 46 510Q35 470 35 453Q35 432 56 420Q77 408 112 401Q148 394 221 383Q230 269 242 181Q243 178 244 170Q245 163 250 160Q225 153 211 135Q197 117 197 94Q197 58 225 29Q253 0 299 0Q330 0 350 22Q369 45 369 74Q369 107 348 131Q327 155 297 160Q301 166 301 176Q301 182 298 197Q292 222 287 260Q333 222 374 180Q415 137 473 72Q490 53 502 53Q510 53 518 58Q527 64 527 76Q527 92 489 134Q451 177 392 229Q334 281 277 322Q272 351 263 430Q247 582 221 738Q266 740 290 750Q313 759 313 783Q313 796 300 804Q287 812 272 812Q250 812 224 804Q197 796 178 784Q160 773 160 763ZM322 80Q322 64 313 54Q304 45 289 45Q272 45 257 54Q242 64 242 86Q242 100 252 110Q263 121 279 121Q294 121 308 112Q322 102 322 80Z" },
+  K: { box: [576, 764], path: "M358 740Q353 644 332 562Q312 479 287 438Q231 500 200 569Q169 638 139 733Q133 754 100 754Q57 754 28 742Q0 730 0 703Q0 682 22 682Q30 682 53 687Q86 694 84 694Q158 490 268 389Q185 354 146 320Q106 286 106 264Q106 237 156 219Q206 201 289 192Q291 176 293 170Q295 163 299 160Q274 154 260 136Q246 117 246 94Q246 58 274 29Q302 0 348 0Q379 0 398 22Q418 45 418 74Q418 107 397 131Q376 155 346 160Q350 166 350 176Q350 181 347 198Q341 223 336 260Q382 222 421 182Q460 141 522 72Q539 53 551 53Q559 53 568 59Q576 65 576 76Q576 101 496 179Q416 257 326 322Q323 353 317 393Q357 446 381 528Q405 611 412 709Q465 699 475 699Q488 699 493 704Q498 710 498 723Q498 745 476 754Q453 764 420 764Q359 764 358 740ZM371 80Q371 64 362 54Q353 45 338 45Q321 45 306 54Q291 64 291 86Q291 100 301 110Q311 121 328 121Q343 121 357 112Q371 102 371 80ZM285 237Q222 245 172 264Q207 304 274 328Z" },
+  L: { box: [457, 711], path: "M262 644Q262 636 272 622Q281 607 303 576Q340 526 373 474Q300 438 236 424Q169 431 94 465Q103 496 128 561Q136 583 142 602Q148 620 148 633Q148 641 136 656Q125 671 100 683Q76 695 39 695Q19 695 10 682Q0 670 0 660Q0 647 18 639Q37 631 82 621Q58 549 46 510Q35 470 35 453Q35 432 56 420Q77 408 112 401Q148 394 221 383Q223 345 231 285Q132 263 92 246Q53 229 53 209Q53 199 73 136Q93 74 104 43Q117 8 143 8Q151 8 160 16Q170 24 170 35Q170 42 154 82Q151 90 138 122Q126 154 113 193Q160 218 234 238L242 181Q243 178 244 170Q245 163 250 160Q225 153 211 134Q197 116 197 93Q197 57 225 28Q253 0 299 0Q330 0 350 22Q369 45 369 74Q369 107 348 131Q327 155 297 160Q298 161 300 166Q303 170 303 176Q303 177 299 193Q367 207 412 230Q457 252 457 275Q457 293 429 316Q401 338 358 358Q316 378 277 388Q362 408 397 426Q432 445 432 467Q432 481 414 514Q395 547 336 629Q377 644 394 656Q412 668 412 683Q412 697 400 704Q389 711 375 711Q355 711 328 700Q301 690 282 674Q262 658 262 644ZM322 80Q322 64 313 54Q304 45 289 45Q272 45 257 54Q242 64 242 86Q242 100 252 110Q263 121 279 121Q294 121 308 112Q322 102 322 80ZM389 277Q353 255 289 238Q282 271 275 334Q357 306 389 277Z" },
+  M: { box: [527, 711], path: "M262 644Q262 637 274 619Q285 601 301 579Q347 516 373 474Q300 438 236 424Q168 432 94 465Q104 499 115 527Q126 555 129 563Q137 584 143 602Q149 620 149 633Q149 641 137 656Q125 671 100 683Q76 695 39 695Q19 695 10 682Q0 670 0 660Q0 647 18 639Q37 631 82 621Q58 549 46 510Q35 470 35 453Q35 433 56 420Q78 408 113 401Q148 394 221 383L227 320Q158 250 98 170Q37 91 37 60Q37 47 44 39Q50 31 61 31Q81 31 94 56Q146 156 233 258L242 191Q244 175 245 169Q246 163 250 160Q225 153 211 134Q197 116 197 93Q197 57 226 28Q254 0 299 0Q330 0 350 22Q369 45 369 74Q369 107 348 131Q327 155 297 160Q301 166 301 176Q301 182 298 197Q292 222 287 259Q333 222 372 182Q411 141 473 72Q481 63 488 58Q494 52 502 52Q510 52 518 58Q527 64 527 76Q527 92 489 134Q451 177 392 229Q334 281 277 322L270 386Q353 407 392 426Q432 444 432 467Q432 481 414 514Q395 547 336 629Q377 644 394 656Q412 668 412 683Q412 697 400 704Q389 711 375 711Q355 711 328 700Q301 690 282 674Q262 658 262 644ZM322 80Q322 64 313 54Q304 45 289 45Q273 45 258 54Q242 64 242 86Q242 100 252 110Q263 121 279 121Q294 121 308 112Q322 102 322 80Z" },
+  N: { box: [528, 711], path: "M262 644Q262 637 274 619Q285 601 301 579Q347 516 373 474Q300 439 237 424Q168 432 94 465Q104 499 115 527Q126 555 129 563Q137 584 143 602Q149 620 149 633Q149 641 137 656Q125 671 100 683Q76 695 39 695Q19 695 10 682Q0 670 0 660Q0 647 19 639Q38 631 82 621Q58 549 46 510Q35 470 35 453Q35 425 75 412Q115 398 209 384Q132 351 94 318Q57 285 57 263Q57 213 240 191Q242 176 244 170Q246 163 250 160Q225 153 211 134Q197 116 197 93Q197 57 226 28Q254 0 299 0Q330 0 350 22Q369 45 369 74Q369 107 348 131Q327 155 297 160Q301 166 301 176Q301 182 298 197Q292 222 287 259Q333 222 372 182Q411 141 473 72Q481 63 488 58Q494 52 502 52Q510 52 519 58Q528 64 528 76Q528 100 448 178Q367 257 278 322L270 386Q353 407 392 426Q432 444 432 467Q432 481 414 514Q395 547 336 629Q377 644 394 656Q412 668 412 683Q412 697 400 704Q389 711 375 711Q355 711 328 700Q301 690 282 674Q262 658 262 644ZM322 80Q322 64 313 54Q304 45 289 45Q273 45 258 54Q242 64 242 86Q242 100 252 110Q263 121 279 121Q294 121 308 112Q322 102 322 80ZM237 236Q172 246 123 263Q155 301 225 328Z" },
+  O: { box: [527, 764], path: "M309 740Q304 638 282 552Q259 465 231 426Q171 434 94 465Q112 523 130 565Q140 592 144 606Q149 621 149 633Q149 641 138 656Q126 672 101 684Q76 696 39 696Q19 696 10 683Q0 670 0 660Q0 648 19 640Q38 631 82 621Q57 547 46 509Q35 471 35 453Q35 433 56 421Q77 409 110 402Q144 395 221 383L227 320Q158 249 98 170Q37 92 37 61Q37 48 44 40Q50 31 61 31Q80 31 94 57Q145 156 233 258L242 191Q244 175 245 169Q246 163 250 160Q225 154 211 136Q197 117 197 94Q197 58 225 29Q253 0 299 0Q330 0 350 22Q369 45 369 74Q369 107 348 131Q327 155 297 160Q301 166 301 176Q301 181 298 198Q292 223 287 260Q333 222 372 182Q411 141 473 72Q490 53 502 53Q510 53 518 59Q527 65 527 76Q527 101 447 179Q367 257 277 322Q274 353 268 393Q308 446 332 528Q356 611 363 709Q416 699 426 699Q439 699 444 704Q449 710 449 723Q449 745 426 754Q404 764 371 764Q310 764 309 740ZM322 80Q322 64 313 54Q304 45 289 45Q273 45 258 54Q242 64 242 86Q242 100 252 110Q262 121 279 121Q294 121 308 112Q322 102 322 80Z" },
+  P: { box: [418, 812], path: "M209 763Q209 753 223 665Q237 577 249 508L254 476Q213 531 190 588Q166 646 139 732Q133 754 100 754Q57 754 28 742Q0 730 0 703Q0 681 22 681Q30 681 53 686Q86 693 84 693Q158 489 268 388Q283 238 291 181Q292 178 293 170Q294 163 299 160Q274 153 260 135Q246 117 246 94Q246 58 274 29Q302 0 348 0Q379 0 398 22Q418 45 418 74Q418 107 397 131Q376 155 346 160Q347 161 350 166Q352 170 352 176Q352 178 351 180Q350 182 350 185Q337 241 330 292Q323 343 313 429Q311 448 300 537Q289 626 270 738Q314 740 338 750Q361 759 361 783Q361 796 348 804Q336 812 320 812Q299 812 272 804Q246 796 228 784Q209 773 209 763ZM371 80Q371 64 362 54Q353 45 338 45Q321 45 306 54Q291 64 291 86Q291 100 302 110Q312 121 328 121Q343 121 357 112Q371 102 371 80Z" },
+  Q: { box: [389, 802], path: "M0 779Q0 761 16 748Q33 734 75 734Q94 734 106 736Q111 684 122 620Q133 556 136 540Q151 461 159 404Q168 342 174 261Q176 244 178 224Q179 204 182 181Q183 178 184 170Q185 163 190 160Q165 153 151 134Q137 116 137 93Q137 57 165 28Q193 0 239 0Q270 0 290 22Q309 45 309 74Q309 107 288 131Q267 155 237 160Q241 168 241 177Q241 183 238 200Q223 263 207 392Q247 445 271 528Q295 610 303 709Q355 699 366 699Q379 699 384 704Q389 709 389 722Q389 744 367 754Q345 763 311 763Q249 763 248 740Q244 656 229 586Q214 516 196 474L155 763Q154 777 115 790Q76 802 38 802Q24 802 12 795Q0 788 0 779ZM262 80Q262 64 253 54Q244 45 229 45Q212 45 197 54Q182 64 182 86Q182 100 192 110Q203 121 219 121Q234 121 248 112Q262 102 262 80Z" },
+  R: { box: [525, 802], path: "M24 779Q24 761 40 748Q56 734 98 734Q117 734 129 736Q134 679 144 618Q154 558 171 464L182 404Q187 374 189 341Q189 327 190 320Q122 251 61 171Q0 91 0 60Q0 47 6 39Q13 31 24 31Q44 31 57 56Q109 156 195 257Q199 229 201 214Q203 199 204 191Q206 175 208 169Q209 163 213 160Q188 153 174 134Q160 116 160 93Q160 57 188 28Q216 0 262 0Q293 0 312 22Q332 45 332 74Q332 107 311 131Q290 155 260 160Q264 166 264 175Q264 181 261 198Q255 223 250 259Q296 221 337 179Q378 137 436 72Q444 63 450 58Q457 52 465 52Q473 52 482 58Q490 64 490 76Q490 92 452 134Q414 177 356 229Q297 281 240 322L233 382Q346 399 459 433L464 408Q470 380 475 370Q480 359 496 359Q511 359 518 370Q525 380 525 408Q525 428 516 452Q506 476 492 492Q478 509 467 509Q460 509 430 498Q353 467 225 433L178 763Q177 777 138 790Q99 802 61 802Q47 802 36 795Q24 788 24 779ZM285 80Q285 64 276 54Q267 45 252 45Q235 45 220 54Q205 64 205 86Q205 100 216 110Q226 121 242 121Q257 121 271 112Q285 102 285 80Z" },
+  S: { box: [479, 711], path: "M262 644Q262 636 272 622Q281 607 303 576Q340 526 373 474Q300 438 236 424Q169 431 94 465Q103 496 128 561Q136 583 142 602Q148 620 148 633Q148 641 136 656Q125 671 100 683Q76 695 39 695Q19 695 10 682Q0 670 0 660Q0 647 18 639Q37 631 82 621Q58 549 46 510Q35 470 35 453Q35 432 56 420Q77 408 112 401Q148 394 221 383Q223 345 231 285Q132 263 92 246Q53 229 53 209Q53 199 73 136Q93 74 104 43Q117 8 143 8Q151 8 160 16Q170 24 170 35Q170 42 154 82Q151 90 138 122Q126 154 113 193Q160 218 234 238L242 181Q243 178 244 170Q245 163 250 160Q225 153 211 134Q197 116 197 93Q197 57 225 28Q253 0 299 0Q330 0 350 22Q369 45 369 74Q369 107 348 131Q327 155 297 160Q301 172 301 176Q301 180 296 205L289 240Q375 224 424 209Q417 147 416 140Q408 63 408 54Q408 38 418 30Q429 23 439 23Q454 23 462 33Q471 43 473 60Q479 148 479 213Q479 233 466 244Q452 255 428 261Q405 267 356 274L281 287Q274 345 270 386Q353 407 392 426Q432 444 432 467Q432 481 414 514Q395 547 336 629Q377 644 394 656Q412 668 412 683Q412 697 400 704Q389 711 375 711Q355 711 328 700Q301 690 282 674Q262 658 262 644ZM322 80Q322 64 313 54Q304 45 289 45Q272 45 257 54Q242 64 242 86Q242 100 252 110Q263 121 279 121Q294 121 308 112Q322 102 322 80Z" },
+  T: { box: [576, 764], path: "M158 690Q158 657 179 633Q200 609 231 604Q227 598 227 588Q227 582 230 564Q234 545 240 504Q195 542 156 582Q117 623 55 692Q38 711 25 711Q17 711 8 705Q0 699 0 688Q0 663 80 585Q160 507 250 442Q251 427 260 371Q220 319 196 236Q172 154 164 55Q112 65 102 65Q89 65 84 60Q78 54 78 41Q78 19 100 10Q123 0 156 0Q218 0 219 24Q224 119 244 202Q265 285 289 326Q345 264 377 194Q409 124 438 31Q444 10 477 10Q520 10 548 22Q576 34 576 61Q576 82 555 82Q545 82 522 76L492 70Q421 270 309 375L301 444Q370 514 430 593Q490 672 490 703Q490 717 484 725Q477 733 467 733Q447 733 434 707Q379 604 295 506Q291 534 289 550Q287 565 286 573Q284 589 282 595Q281 601 277 604Q303 610 316 628Q330 647 330 670Q330 706 302 735Q274 764 229 764Q198 764 178 742Q158 719 158 690ZM285 678Q285 664 275 654Q265 643 248 643Q233 643 219 652Q205 662 205 684Q205 700 214 710Q224 719 238 719Q255 719 270 710Q285 700 285 678Z" },
+  U: { box: [527, 711], path: "M158 637Q158 604 180 580Q201 556 231 551Q227 545 227 536Q227 530 230 515Q231 509 234 494Q236 480 240 452Q195 489 156 530Q117 570 55 639Q37 659 26 659Q18 659 9 653Q0 647 0 635Q0 611 80 532Q161 454 250 389L258 325Q175 304 136 286Q96 267 96 245Q96 230 114 198Q133 165 192 82Q151 67 133 55Q115 43 115 28Q115 14 127 7Q139 0 152 0Q172 0 200 10Q227 21 246 37Q266 53 266 67Q266 75 256 90Q246 106 226 133Q180 196 154 237Q227 273 291 287Q360 279 434 246Q420 203 400 151Q388 121 384 106Q379 92 379 79Q379 71 390 56Q402 40 426 28Q451 16 488 16Q509 16 518 28Q527 41 527 51Q527 64 508 72Q488 81 445 90Q492 225 492 258Q492 273 478 284Q465 295 425 306Q385 316 307 329L301 391Q369 461 430 540Q490 620 490 651Q490 664 484 672Q477 680 467 680Q447 680 434 655Q385 558 295 454Q291 482 289 497Q287 512 286 520Q284 536 282 542Q281 548 277 551Q303 558 316 576Q330 594 330 618Q330 654 302 682Q275 711 229 711Q198 711 178 688Q158 666 158 637ZM285 625Q285 611 275 600Q265 590 248 590Q234 590 220 600Q205 609 205 631Q205 647 214 656Q223 666 238 666Q255 666 270 656Q285 647 285 625Z" },
+  V: { box: [442, 812], path: "M233 763Q233 756 242 704Q250 653 254 626Q279 474 285 431Q216 440 171 450Q126 459 76 472Q39 482 29 482Q0 482 0 416Q0 372 10 354Q20 336 39 336Q54 336 60 344Q65 352 65 369Q65 376 61 408Q182 382 293 379Q301 277 315 181Q316 178 317 170Q318 163 322 160Q297 153 284 135Q270 117 270 94Q270 58 298 29Q326 0 371 0Q402 0 422 22Q442 45 442 74Q442 107 420 131Q399 155 369 160Q370 161 372 166Q375 170 375 176Q375 178 374 180Q373 182 373 185Q360 241 353 292Q346 343 336 429Q334 448 323 537Q312 626 293 738Q338 740 362 750Q385 759 385 783Q385 796 372 804Q359 812 344 812Q322 812 296 804Q270 796 252 784Q233 773 233 763ZM395 80Q395 64 386 54Q377 45 362 45Q345 45 330 54Q315 64 315 86Q315 100 325 110Q335 121 352 121Q366 121 380 112Q395 102 395 80Z" },
+  W: { box: [502, 802], path: "M0 779Q0 761 16 748Q33 734 75 734Q94 734 106 736Q111 684 122 620Q133 556 136 540Q151 461 159 404Q168 342 174 261Q176 244 178 224Q179 204 182 181Q183 178 184 170Q185 163 190 160Q165 153 151 134Q137 116 137 93Q137 57 165 28Q193 0 239 0Q270 0 290 22Q309 45 309 74Q309 107 288 131Q267 155 237 160Q241 168 241 177Q241 186 237 205Q221 286 209 382Q323 398 436 433L441 408Q447 380 452 370Q457 359 473 359Q488 359 495 370Q502 380 502 408Q502 428 492 452Q483 476 469 492Q455 509 444 509Q437 509 407 498Q330 467 202 433L155 763Q154 777 115 790Q76 802 38 802Q24 802 12 795Q0 788 0 779ZM262 80Q262 64 253 54Q244 45 229 45Q212 45 197 54Q182 64 182 86Q182 100 192 110Q203 121 219 121Q234 121 248 112Q262 102 262 80Z" },
+  X: { box: [527, 711], path: "M158 637Q158 604 180 580Q201 556 231 551Q227 545 227 536Q227 530 230 515Q231 509 234 494Q236 480 240 452Q195 489 156 530Q117 570 55 639Q37 659 26 659Q18 659 9 653Q0 647 0 635Q0 611 80 532Q161 454 250 389L258 325Q175 304 136 286Q96 267 96 245Q96 230 114 198Q133 165 192 82Q151 67 133 55Q115 43 115 28Q115 14 127 7Q139 0 152 0Q172 0 200 10Q227 21 246 37Q266 53 266 67Q266 75 256 90Q246 106 226 133Q180 196 154 237Q227 273 291 287Q360 279 434 246Q420 203 400 151Q388 121 384 106Q379 92 379 79Q379 71 390 56Q402 40 426 28Q451 16 488 16Q509 16 518 28Q527 41 527 51Q527 64 508 72Q488 81 445 90Q492 225 492 258Q492 273 478 284Q465 295 425 306Q385 316 307 329Q299 427 285 530Q284 533 283 540Q282 548 277 551Q303 558 316 576Q330 594 330 618Q330 654 302 682Q275 711 229 711Q198 711 178 688Q158 666 158 637ZM285 625Q285 611 275 600Q265 590 248 590Q234 590 220 600Q205 609 205 631Q205 647 214 656Q223 666 238 666Q255 666 270 656Q285 647 285 625Z" },
+  Y: { box: [528, 711], path: "M262 644Q262 637 274 619Q285 601 301 579Q347 516 373 474Q300 439 237 424Q168 432 94 465Q104 499 115 527Q126 555 129 563Q137 584 143 602Q149 620 149 633Q149 641 137 656Q125 671 100 683Q76 695 39 695Q19 695 10 682Q0 670 0 660Q0 647 19 639Q38 631 82 621Q58 549 46 510Q35 470 35 453Q35 433 56 420Q78 408 113 401Q148 394 221 383Q227 302 242 181Q243 178 244 170Q245 163 250 160Q225 153 211 134Q197 116 197 93Q197 57 226 28Q254 0 299 0Q330 0 350 22Q369 45 369 74Q369 107 348 131Q327 155 297 160Q301 166 301 176Q301 182 298 197Q292 222 287 259Q333 222 372 182Q411 141 473 72Q481 63 488 58Q494 52 502 52Q510 52 519 58Q528 64 528 76Q528 100 448 178Q367 257 278 322L270 386Q353 407 392 426Q432 444 432 467Q432 481 414 514Q395 547 336 629Q377 644 394 656Q412 668 412 683Q412 697 400 704Q389 711 375 711Q355 711 328 700Q301 690 282 674Q262 658 262 644ZM322 80Q322 64 313 54Q304 45 289 45Q273 45 258 54Q242 64 242 86Q242 100 252 110Q263 121 279 121Q294 121 308 112Q322 102 322 80Z" },
+  Z: { box: [431, 711], path: "M62 637Q62 604 83 580Q104 556 134 551Q129 541 129 536Q129 528 132 512Q145 458 162 325Q79 304 40 286Q0 267 0 245Q0 230 18 197Q37 164 95 82Q54 67 36 55Q19 43 19 28Q19 14 31 7Q43 0 56 0Q76 0 104 10Q131 21 150 37Q170 53 170 67Q170 75 160 90Q150 106 130 133Q84 196 58 237Q131 273 195 287Q264 279 338 246Q324 203 304 151Q292 121 288 106Q283 92 283 79Q283 71 294 56Q306 40 330 28Q355 16 392 16Q413 16 422 28Q431 41 431 51Q431 64 412 72Q392 81 349 90Q396 225 396 258Q396 273 382 284Q369 295 329 306Q289 316 211 329L205 391Q273 461 334 540Q394 620 394 651Q394 664 388 672Q381 680 371 680Q351 680 338 655Q285 554 199 454Q195 482 193 497Q191 512 190 520Q188 536 186 542Q185 548 181 551Q206 558 220 576Q234 595 234 618Q234 654 206 682Q178 711 132 711Q102 711 82 688Q62 666 62 637ZM189 625Q189 611 178 600Q168 590 152 590Q137 590 123 600Q109 609 109 631Q109 647 118 656Q127 666 142 666Q159 666 174 656Q189 647 189 625Z" },
+};
+const DANCING_MEN_EXTRA = "FJKQUWXZ"; // the letters Doyle never used, drawn grey
+
+/* Moon type, as pen strokes in a 10×10 box */
+const MOON = {
+  A: "M1.5 9L5 1L9 9",
+  B: "M3 1V6.5A2.5 2.5 0 0 0 8 6.5",
+  C: "M8.5 1.5H7C3.5 1.5 1.5 3 1.5 5S3.5 8.5 7 8.5H8.5",
+  D: "M1.5 1.5H3C6.5 1.5 8.5 3 8.5 5S6.5 8.5 3 8.5H1.5",
+  E: "M1.5 9V1.5H8.5",
+  F: "M3.5 9V4A2.5 2.5 0 0 1 8.5 4",
+  G: "M6.5 9V4A2.5 2.5 0 0 0 1.5 4",
+  H: "M2.5 5A2.5 2.5 0 1 0 7.5 5A2.5 2.5 0 1 0 2.5 5Z",
+  I: "M5 1V9",
+  J: "M7 1V6.5A2.5 2.5 0 0 1 2 6.5",
+  K: "M8.5 1.5L1.5 5L8.5 8.5",
+  L: "M1.5 1V8.5H8.5",
+  M: "M1.5 1.5H8.5V9",
+  N: "M2 9V2L8 8V1",
+  O: "M1.5 5A3.5 3.5 0 1 0 8.5 5A3.5 3.5 0 1 0 1.5 5Z",
+  P: "M4.5 5L1.8 8.5H8.5",
+  Q: "M5.5 5L8.2 8.5H1.5",
+  R: "M1.5 1.5L8.5 8.5",
+  S: "M1.5 8.5L8.5 1.5",
+  T: "M1.5 5H8.5",
+  U: "M1.5 2.5C1.5 6.5 3 8.5 5 8.5S8.5 6.5 8.5 2.5",
+  V: "M1.5 1.5L5 8.5L8.5 1.5",
+  W: "M1.5 8.5C1.5 4.5 3 2.5 5 2.5S8.5 4.5 8.5 8.5",
+  X: "M1.5 1.5L8.5 5L1.5 8.5",
+  Y: "M8.5 1V8.5H1.5",
+  Z: "M1.5 1.5H7.5L2 8.5H8.5",
+};
+
+/* ================= glyphs ================= */
+const round = (n) => +n.toFixed(2);
+const ROUND_STROKE = `stroke-linecap="round" stroke-linejoin="round"`;
+
+function morseSvg(code, sizeClass = "glyph") {
+  let x = 0;
+  let marks = "";
+  for (const mark of code) {
+    if (mark === ".") {
+      marks += `<circle cx="${x + 1.5}" cy="2" r="1.5"/>`;
+      x += 4.6;
+    } else {
+      marks += `<rect x="${x}" y=".8" width="7" height="2.4" rx=".4"/>`;
+      x += 8.6;
+    }
+  }
+  const width = Math.max(x - 1.6, 1);
+  return `<svg class="${sizeClass} fill-ink" viewBox="0 0 ${width} 4" style="height:.5em">${marks}</svg>`;
+}
+
+function brailleSvg(dots) {
+  const circles = range(6).map((i) => {
+    const cx = i < 3 ? 2 : 6.4;
+    const cy = 2 + (i % 3) * 4.2;
+    return dots.includes(i + 1)
+      ? `<circle class="fill-ink" cx="${cx}" cy="${cy}" r="1.65"/>`
+      : `<circle class="fill-faint" cx="${cx}" cy="${cy}" r=".5"/>`;
+  });
+  return `<svg class="glyph" viewBox="0 0 8.4 12.4">${circles.join("")}</svg>`;
+}
+
+/* unit vector for a semaphore arm position */
+function armDirection(position) {
+  const angle = (position * Math.PI) / 4;
+  return [-Math.sin(angle), Math.cos(angle)];
+}
+
+function semaphoreSvg(letter) {
+  const [end1, end2] = SEMAPHORE[letter].map((position) =>
+    armDirection(position).map((v) => round(v * 7)).join(" "),
+  );
+  return (
+    `<svg class="glyph stroke-ink" viewBox="-8.2 -8.2 16.4 16.4" stroke-width="1.85" ${ROUND_STROKE}>` +
+    `<path d="M${end1}L0 0L${end2}"/></svg>`
+  );
+}
+
+/* 10×10 line drawing with a round pen, used for pigpen and Moon type */
+function penSvg(path, extra = "") {
+  return (
+    `<svg class="glyph stroke-ink" viewBox="-1 -1 12 12" stroke-width="1.353" ${ROUND_STROKE}>` +
+    `<path d="${path}"/>${extra}</svg>`
+  );
+}
+
+function pigpenSvg(letter) {
+  const i = AZ.indexOf(letter);
+  let path = "";
+  let dotted;
+  let dotCenter;
+  if (i < 18) {
+    // tic-tac-toe grids: A–I, then J–R with dots
+    const row = Math.floor((i % 9) / 3);
+    const column = i % 3;
+    if (column < 2) path += "M10 0V10";
+    if (column > 0) path += "M0 0V10";
+    if (row < 2) path += "M0 10H10";
+    if (row > 0) path += "M0 0H10";
+    dotted = i >= 9;
+    dotCenter = [5, 5];
+  } else {
+    // X shapes: S–V, then W–Z with dots
+    const side = (i - 18) % 4;
+    path = ["M0 1L5 9L10 1", "M1 0L9 5L1 10", "M9 0L1 5L9 10", "M0 9L5 1L10 9"][side];
+    dotted = i >= 22;
+    dotCenter = [[5, 2.3], [2.3, 5], [7.7, 5], [5, 7.7]][side];
+  }
+  const [cx, cy] = dotCenter;
+  return penSvg(path, dotted ? `<circle class="fill-ink" stroke="none" cx="${cx}" cy="${cy}" r="1.69"/>` : "");
+}
+
+const moonSvg = (letter) => penSvg(MOON[letter]);
+
+/* five holes of paper tape, with the small sprocket hole between the second and third */
+function tapeSvg(bits) {
+  const holes = [...bits].map((bit, i) => {
+    const cx = 2 + i * 4.2 + (i > 1 ? 2.6 : 0);
+    return bit === "1"
+      ? `<circle class="fill-ink" cx="${cx}" cy="2" r="1.6"/>`
+      : `<circle class="stroke-ink" stroke-width=".39" cx="${cx}" cy="2" r="1.4"/>`;
+  });
+  const sprocket = `<circle class="fill-faint" cx="9.6" cy="2" r=".6"/>`;
+  return `<svg viewBox="0 0 23.4 4" style="height:.62em;width:auto">${holes.join("")}${sprocket}</svg>`;
+}
+
+function aslSvg(letter) {
+  const [width, height] = ASL[letter].box.map((size) => size + 6);
+  const scale = Math.min(1.32 / height, 1.8 / width); // em per unit
+  return (
+    `<svg class="glyph stroke-ink" viewBox="-3 -3 ${width} ${height}" stroke-width="${(0.045 / scale).toFixed(2)}" ${ROUND_STROKE}` +
+    ` style="height:1.32em;max-width:1.8em;margin:0 auto"><path d="${ASL[letter].path}"/></svg>`
+  );
+}
+
+function dancingManSvg(letter) {
+  const [width, height] = DANCING_MEN[letter].box;
+  const muted = DANCING_MEN_EXTRA.includes(letter) ? " muted" : "";
+  return (
+    `<svg class="fill-ink${muted}" viewBox="0 0 ${width} ${height}"` +
+    ` style="height:${((height / 812) * 1.28).toFixed(3)}em;width:auto;margin:0 auto">` +
+    `<path d="${DANCING_MEN[letter].path}"/></svg>`
+  );
+}
+
+/* ---------- signal flags ---------- */
+const FLAG_COLORS = { red: "#e3231b", blue: "#1a47b8", yellow: "#f9d616", black: "#111", white: "#fff" };
+
+const rect = (x, y, width, height, color) =>
+  `<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="${FLAG_COLORS[color]}"/>`;
+const polygon = (points, color) => `<polygon points="${points}" fill="${FLAG_COLORS[color]}"/>`;
+const circle = (cx, cy, r, color) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${FLAG_COLORS[color]}"/>`;
+const line = (path, width, color) => `<path d="${path}" stroke="${FLAG_COLORS[color]}" stroke-width="${width}"/>`;
+
+/* letter flags: 24×20 */
+const field = (color) => rect(0, 0, 24, 20, color);
+const leftHalf = (color) => rect(0, 0, 12, 20, color);
+const rightHalf = (color) => rect(12, 0, 12, 20, color);
+const centerBox = (color) => rect(8, 6.67, 8, 6.67, color);
+const saltire = (color) => line("M0 0L24 20M24 0L0 20", 4, color);
+const cross = (color) => rect(9.5, 0, 5, 20, color) + rect(0, 7.5, 24, 5, color);
+
+const FLAGS = {
+  A: leftHalf("white") + rightHalf("blue"),
+  B: field("red"),
+  C: ["blue", "white", "red", "white", "blue"].map((color, i) => rect(0, i * 4, 24, 4, color)).join(""),
+  D: field("yellow") + rect(0, 5, 24, 10, "blue"),
+  E: rect(0, 0, 24, 10, "blue") + rect(0, 10, 24, 10, "red"),
+  F: field("white") + polygon("12,0 24,10 12,20 0,10", "red"),
+  G: range(6).map((i) => rect(i * 4, 0, 4, 20, i % 2 ? "blue" : "yellow")).join(""),
+  H: leftHalf("white") + rightHalf("red"),
+  I: field("yellow") + circle(12, 10, 5, "black"),
+  J: field("blue") + rect(0, 6.67, 24, 6.67, "white"),
+  K: leftHalf("yellow") + rightHalf("blue"),
+  L: field("yellow") + rect(12, 0, 12, 10, "black") + rect(0, 10, 12, 10, "black"),
+  M: field("blue") + saltire("white"),
+  N: field("white") + checkers(),
+  O: polygon("0,0 24,0 24,20", "red") + polygon("0,0 24,20 0,20", "yellow"),
+  P: field("blue") + centerBox("white"),
+  Q: field("yellow"),
+  R: field("red") + cross("yellow"),
+  S: field("white") + centerBox("blue"),
+  T: rect(0, 0, 8, 20, "red") + rect(8, 0, 8, 20, "white") + rect(16, 0, 8, 20, "blue"),
+  U: field("red") + rect(12, 0, 12, 10, "white") + rect(0, 10, 12, 10, "white"),
+  V: field("white") + saltire("red"),
+  W: field("blue") + rect(4, 3.33, 16, 13.34, "white") + centerBox("red"),
+  X: field("white") + cross("blue"),
+  Y: range(10).map((i) => diagonalStripe(24, 20, i / 5, (i + 1) / 5, i % 2 ? "red" : "yellow")).join(""),
+  Z:
+    polygon("0,0 12,10 0,20", "black") +
+    polygon("0,0 24,0 12,10", "yellow") +
+    polygon("24,0 24,20 12,10", "blue") +
+    polygon("0,20 24,20 12,10", "red"),
+};
+
+/* the blue squares of N's 4×4 checkerboard */
+function checkers() {
+  let squares = "";
+  for (let row = 0; row < 4; row++) {
+    for (let column = 0; column < 4; column++) {
+      if ((row + column) % 2 === 0) squares += rect(column * 6, row * 5, 6, 5, "blue");
+    }
+  }
+  return squares;
+}
+
+/* stripe parallel to the rising diagonal; from and to are where it meets the axes, as multiples of the width and
+   height */
+function diagonalStripe(width, height, from, to, color) {
+  return polygon(`${from * width},0 ${to * width},0 0,${to * height} 0,${from * height}`, color);
+}
+
+function flagSvg(letter) {
+  const swallowtail = letter === "A" || letter === "B";
+  const outline = swallowtail ? "0,0 24,0 18,10 24,20 0,20" : "0,0 24,0 24,20 0,20";
+  const clip = swallowtail ? "0 0,100% 0,75% 50%,100% 100%,0 100%" : "0 0,100% 0,100% 100%,0 100%";
+  return (
+    `<svg class="glyph" viewBox="0 0 24 20" style="clip-path:polygon(${clip})">${FLAGS[letter]}` +
+    `<polygon points="${outline}" fill="none" stroke="#111" stroke-width=".9"/></svg>`
+  );
+}
+
+/* international numeral pennants: 30×14, tapered by the clip path */
+const pennantField = (color) => rect(0, 0, 30, 14, color);
+const pennantDisc = (color) => circle(8, 7, 3.4, color);
+const pennantCross = (color) => rect(0, 5.5, 30, 3, color) + rect(7, 0, 3, 14, color);
+
+const PENNANTS = [
+  pennantField("yellow") + rect(10, 0, 10, 14, "red"),
+  pennantField("white") + pennantDisc("red"),
+  pennantField("blue") + pennantDisc("white"),
+  rect(0, 0, 10, 14, "red") + rect(10, 0, 10, 14, "white") + rect(20, 0, 10, 14, "blue"),
+  pennantField("red") + pennantCross("white"),
+  rect(0, 0, 15, 14, "yellow") + rect(15, 0, 15, 14, "blue"),
+  rect(0, 0, 30, 7, "black") + rect(0, 7, 30, 7, "white"),
+  rect(0, 0, 30, 7, "yellow") + rect(0, 7, 30, 7, "red"),
+  pennantField("white") + pennantCross("red"),
+  rect(0, 0, 15, 7, "white") + rect(15, 0, 15, 7, "black") + rect(0, 7, 15, 7, "red") + rect(15, 7, 15, 7, "yellow"),
+];
+
+function pennantSvg(digit) {
+  return (
+    `<svg class="glyph" viewBox="0 0 30 14" style="clip-path:polygon(0 0,100% 32%,100% 68%,0 100%)">${PENNANTS[digit]}` +
+    `<polygon points="0,0 30,4.48 30,9.52 0,14" fill="none" stroke="#111" stroke-width=".63"/></svg>`
+  );
+}
+
+/* NATO numeral flags: 20×20, as drawn in the Commons "ICS Zero…Niner" files */
+const squareField = (color) => rect(0, 0, 20, 20, color);
+const horizontalBand = (color) => rect(0, 6.67, 20, 6.67, color);
+const verticalBand = (color) => rect(6.67, 0, 6.67, 20, color);
+const squareSaltire = (color) => line("M0 0L20 20M20 0L0 20", 3.4, color);
+const smallCross = (x, y, color) => rect(x - 2, y - 0.7, 4, 1.4, color) + rect(x - 0.7, y - 2, 1.4, 4, color);
+
+const NUMBER_FLAGS = [
+  squareField("white") + [[4, 4], [16, 4], [10, 10], [4, 16], [16, 16]].map(([x, y]) => smallCross(x, y, "blue")).join(""),
+  squareField("red") + horizontalBand("yellow"),
+  squareField("yellow") + horizontalBand("red"),
+  squareField("blue") + horizontalBand("red"),
+  squareField("red") + squareSaltire("white"),
+  squareField("yellow") + squareSaltire("blue"),
+  squareField("white") + [1, 3, 5].map((i) => diagonalStripe(40, 40, i / 7, (i + 1) / 7, "blue")).join(""),
+  squareField("red") + verticalBand("white"),
+  squareField("yellow") + verticalBand("blue"),
+  squareField("blue") + verticalBand("white"),
+];
+
+function numberFlagSvg(digit) {
+  return (
+    `<svg class="glyph" viewBox="0 0 20 20">${NUMBER_FLAGS[digit]}` +
+    `<rect x=".4" y=".4" width="19.2" height="19.2" fill="none" stroke="#111" stroke-width=".9"/></svg>`
+  );
+}
+
+/* ================= sheet ================= */
+const muted = (text) => `<span class="muted">${text}</span>`;
+const fadeLeadingZeros = (digits) => digits.replace(/^0+(?=.)/, muted);
+const hex = (n) => n.toString(16).toUpperCase();
+const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const items = (list, tag = "span") => list.map((item) => `<${tag}>${item}</${tag}>`).join("");
+
+/* ---------- A–Z table ---------- */
+/* header (two entries = two stacked lines), cell contents, cell class */
+const COLUMNS = [
+  ["", (letter) => letter, "letter"],
+  ["A1Z26", (letter, i) => i + 1, "number"],
+  ["Morse", (letter) => morseSvg(MORSE[letter])],
+  ["Braille", (letter) => brailleSvg(BRAILLE[letter])],
+  ["Semaphore", (letter) => semaphoreSvg(letter)],
+  ["Pigpen", (letter) => pigpenSvg(letter)],
+  ["NATO", (letter, i) => NATO[i], "words"],
+  ["Binary", (letter, i) => fadeLeadingZeros(binary(i + 1, 5))],
+  ["Ternary", (letter, i) => fadeLeadingZeros(ternary(i + 1))],
+  [["Bacon", "(24)"], (letter, i) => bacon24(i).replace(/A+/g, muted)],
+  [["Baudot", "(LSB left)"], (letter) => tapeSvg(BAUDOT[letter])],
+  ["ASCII", (letter, i) => `${65 + i} ${hex(65 + i)}`, "number"],
+  ["", (letter) => letter.toLowerCase(), "letter"],
+  ["ascii", (letter, i) => `${97 + i} ${hex(97 + i)}`, "number"],
+  ["Scrabble", (letter, i) => `<span class="score">${SCRABBLE_VALUES[i]}</span><span>×${SCRABBLE_TILES[i]}</span>`],
+  ["Amino", (letter) => AMINO[letter] || "", "words center"],
+  ["ASL", (letter) => aslSvg(letter)],
+  ["Flag", (letter) => flagSvg(letter)],
+  ["Gold-Bug", (letter) => GOLD_BUG[letter] || muted(GOLD_BUG_EXTRA[letter]), "letter"],
+  ["Dancing", (letter) => dancingManSvg(letter)],
+  ["Moon", (letter) => moonSvg(letter)],
+  ["", (letter) => letter, "letter"],
+  ["ROT13", (letter, i) => AZ[(i + 13) % 26], "center light"],
+  ["Atbash", (letter, i) => AZ[25 - i], "center light"],
+  ["", (letter) => letter, "letter"],
+];
+
+function headerRow(headers) {
+  const cells = headers.map((header) => {
+    if (header === "") return "";
+    if (typeof header === "string") return `<span>${header}</span>`;
+    return `<span style="margin-left:-1em">${header[0]}</span><span style="margin-left:1em">${header[1]}</span>`;
+  });
+  return `<thead><tr>${items(cells, "th")}</tr></thead>`;
+}
+
+function renderAlphabet() {
+  const rows = AZ.map((letter, i) => {
+    const cells = COLUMNS.map(([, contents, cellClass = ""]) => `<td class="${cellClass}">${contents(letter, i)}</td>`);
+    return `<tr>${cells.join("")}</tr>`;
+  });
+  $("alphabet").innerHTML = headerRow(COLUMNS.map(([header]) => header)) + `<tbody>${rows.join("")}</tbody>`;
+}
+
+/* ---------- semaphore star ---------- */
+/* 45° pairs sit between the spokes, 180° pairs just beyond each spoke, 90° pairs in the octagram's tips, 135°
+   pairs outside its notches */
+function renderSemaphore() {
+  const TIP_RADIUS = 100;
+  const NOTCH_RADIUS = (TIP_RADIUS * Math.SQRT1_2) / Math.cos(Math.PI / 8);
+  const SPOKE_LENGTH = 42;
+  const SPECIAL = { "#": "num", "~": "cancel" };
+
+  const point = (position, radius) => armDirection(position).map((v) => round(v * radius));
+  const label = (position, radius, symbol) => {
+    const [x, y] = point(position, radius);
+    const special = SPECIAL[symbol];
+    return `<text${special ? ' class="aux"' : ""} x="${x}" y="${y}" dy=".33em">${special || symbol}</text>`;
+  };
+
+  const outline = [];
+  let contents = "";
+  for (let arm = 0; arm < 8; arm++) {
+    outline.push(point(arm, TIP_RADIUS), point(arm + 0.5, NOTCH_RADIUS));
+    contents +=
+      `<path class="stroke-ink" stroke-width="3.44" stroke-linecap="round" d="M0 0L${point(arm, SPOKE_LENGTH).join(" ")}"/>` +
+      label(arm + 0.5, 31, semaphoreAt(arm, arm + 1)) +
+      label(arm, 55, semaphoreAt(arm, arm + 4)) +
+      label(arm, 80, semaphoreAt(arm - 3, arm + 3)) +
+      label(arm + 0.5, 92, semaphoreAt(arm - 1, arm + 2));
+  }
+  $("semaphore").innerHTML =
+    `<polygon class="stroke-ink" stroke-width="3.44" stroke-linejoin="round" points="${outline.join(" ")}"/>` + contents;
+}
+
+/* ---------- Morse tree: dot = upper branch, dash = lower ---------- */
+function renderMorseTree() {
+  const letterFor = {};
+  for (const [letter, code] of Object.entries({ ...MORSE, ...MORSE_EXTRA })) letterFor[code] = letter;
+
+  let html = "";
+  for (let length = 1; length <= 4; length++) {
+    const rowSpan = 16 >> length;
+    for (let i = 0; i < 1 << length; i++) {
+      const code = binary(i, length).replace(/0/g, ".").replace(/1/g, "-");
+      const letter = letterFor[code] || "";
+      const mutedClass = AZ.includes(letter) ? "" : ' class="muted"';
+      html +=
+        `<div${mutedClass} style="grid-column:${length};grid-row:${i * rowSpan + 1}/span ${rowSpan}">` +
+        `<span>${letter}</span>${morseSvg(code, "")}</div>`;
+    }
+  }
+  $("morse-tree").innerHTML = html;
+}
+
+/* ---------- digits ---------- */
+function renderDigits() {
+  const swatch = (color) =>
+    `<svg class="glyph swatch" viewBox="0 0 24 20"><rect width="24" height="20" fill="${color}"/>` +
+    `<rect x=".45" y=".45" width="23.1" height="19.1" fill="none" stroke="#111" stroke-width=".9"/></svg>`;
+
+  const rows = range(10).map((digit) => {
+    const brailleLetter = AZ[(digit + 9) % 10]; // 1–9, 0 are written as A–J
+    const [colorName, color] = RESISTOR[digit];
+    return `<tr>
+      <td class="letter">${digit}</td>
+      <td>${morseSvg(MORSE[digit])}</td>
+      <td>${brailleSvg(BRAILLE[brailleLetter])}</td>
+      <td>${pennantSvg(digit)}</td>
+      <td>${numberFlagSvg(digit)}</td>
+      <td>${swatch(color)}<span class="words">${colorName}</span></td>
+      <td class="words center">${MAJOR[digit]}</td>
+    </tr>`;
+  });
+  const headers = ["", "Morse", "Braille", "Pennant", "Flag", "Resistor", "Major"];
+  $("digits").innerHTML = headerRow(headers) + `<tbody>${rows.join("")}</tbody>`;
+}
+
+/* ---------- Braille decoder ---------- */
+/* top four dots across, bottom two down; W (outside the decades) and the number sign (grey) are boxed at the end */
+function renderBraille() {
+  const letters = AZ.filter((letter) => letter !== "W");
+  let html = "<span></span>" + BRAILLE_DECADE.map(brailleSvg).join("");
+  ["0", "3", "36"].forEach((lowerDots, row) => {
+    html += brailleSvg(lowerDots) + items(letters.slice(row * 10, row * 10 + 10));
+  });
+  html += `<span class="braille-extras">
+    <span class="boxed muted">${brailleSvg("3456")}<small>num</small></span>
+    <span class="boxed">${brailleSvg(BRAILLE.W)}W</span>
+  </span>`;
+  $("braille-grid").innerHTML = html;
+}
+
+/* ---------- circle of fifths ---------- */
+/* majors outside, relative minors inside, key signature in the middle (10 units = 1em).
+   The bottom three keys have enharmonic spellings (up to 7 sharps / 7 flats): names side by side (sharp spelling
+   first), signatures stacked (sharps above flats on the page, matching the left/right order of the names). */
+function renderFifths() {
+  const MAJORS = ["C", "G", "D", "A", "E", "B/C♭", "F♯/G♭", "C♯/D♭", "A♭", "E♭", "B♭", "F"];
+  const MINORS = ["a", "e", "b", "f♯", "c♯", "g♯/a♭", "d♯/e♭", "a♯/b♭", "f", "c", "g", "d"];
+  const SIGNATURES = ["0", "1♯", "2♯", "3♯", "4♯", "5♯/7♭", "6♯/6♭", "7♯/5♭", "4♭", "3♭", "2♭", "1♭"];
+  /* natural syllables in the middle, flats left, sharps right; highest at the top */
+  const SOLFEGE = [
+    ["te", "ti", ""],
+    ["le", "la", "li"],
+    ["se", "sol", "si"],
+    ["", "fa", "fi"],
+    ["me", "mi", ""],
+    ["ra", "re", "ri"],
+    ["", "do", "di"],
+  ];
+
+  const text = (x, y, string, { size, weight = 400, dy = 0.33 }, anchor = "middle") =>
+    `<text x="${round(x)}" y="${round(y)}" dy="${dy}em" font-size="${size}" font-weight="${weight}" style="text-anchor:${anchor}">${string}</text>`;
+
+  /* text widths in em, from the fonts' known advances */
+  const ADVANCE = { "♯": 0.32, "♭": 0.34 };
+  const textWidth = (string) => [...string].reduce((width, char) => width + (ADVANCE[char] || 0.6), 0);
+
+  /* two spellings either side of a drawn slash: the pair is centred, and each word is anchored to the slash */
+  function slashedPair(x, y, pair, style, gap) {
+    const [left, right] = pair.split("/");
+    const { size, dy } = style;
+    const slashX = x + ((textWidth(left) - textWidth(right)) / 2) * size;
+    const slashY = y + (dy - 0.33) * size;
+    const dx = 0.2 * size;
+    const halfHeight = 0.45 * size;
+    return (
+      text(slashX - gap, y, left, style, "end") +
+      text(slashX + gap, y, right, style, "start") +
+      `<path class="stroke-ink" stroke-width=".45" stroke-linecap="round"` +
+      ` d="M${round(slashX - dx)} ${round(slashY + halfHeight)}L${round(slashX + dx)} ${round(slashY - halfHeight)}"/>`
+    );
+  }
+
+  const keys = range(12).map((i) => {
+    const angle = (i * Math.PI) / 6;
+    const at = (radius) => [radius * Math.sin(angle), -radius * Math.cos(angle)];
+    if (MAJORS[i].includes("/")) {
+      const [sharps, flats] = SIGNATURES[i].split("/");
+      return (
+        slashedPair(...at(60), MAJORS[i], { size: 10, weight: 500, dy: 0.33 }, 2.2) +
+        slashedPair(...at(43), MINORS[i], { size: 7.5, dy: 0.28 }, 1.7) +
+        text(...at(20.5), sharps, { size: 7.5 }) +
+        text(...at(29), flats, { size: 7.5 })
+      );
+    }
+    return (
+      text(...at(58.5), MAJORS[i], { size: 12.5, weight: 500 }) +
+      text(...at(43), MINORS[i], { size: 10, dy: 0.28 }) +
+      text(...at(29), SIGNATURES[i], { size: 7.5 })
+    );
+  });
+
+  const solfege = SOLFEGE.map(([flat, natural, sharp]) => `<span>${flat}</span><b>${natural}</b><span>${sharp}</span>`);
+  $("fifths-block").innerHTML = `
+    <svg class="fifths" viewBox="-67 -67 134 134"><circle r="51"/><circle r="35.5"/>${keys.join("")}</svg>
+    <div class="solfege"><i>♭</i><i></i><i>♯</i>${solfege.join("")}</div>
+    <p class="note">Sharp and flat signs: Bravura Text (Steinberg, SIL OFL)</p>`;
+}
+
+/* ---------- pigpen key: dotted letters are white on a big black dot ---------- */
+function renderPigpen() {
+  const lines = (path) => `<path class="stroke-ink" stroke-width="1.036" stroke-linecap="round" d="${path}"/>`;
+  const label = (x, y, letter, dotted) =>
+    dotted
+      ? `<circle class="fill-ink" cx="${x}" cy="${y}" r="3.2"/><text class="inverted" x="${x}" y="${y}" dy=".33em">${letter}</text>`
+      : `<text x="${x}" y="${y}" dy=".33em">${letter}</text>`;
+
+  let grids = "";
+  let crosses = "";
+  [false, true].forEach((dotted, half) => {
+    const left = half * 37;
+    grids += lines(`M${left + 10} 0V30M${left + 20} 0V30M${left} 10H${left + 30}M${left} 20H${left + 30}`);
+    for (let i = 0; i < 9; i++) {
+      const x = left + 5 + (i % 3) * 10;
+      const y = 5 + Math.floor(i / 3) * 10;
+      grids += label(x, y, AZ[half * 9 + i], dotted);
+    }
+
+    const cx = left + 15;
+    const cy = 44.9;
+    const arm = 10 / Math.SQRT2;
+    crosses += lines(
+      `M${cx - arm} ${cy - arm}L${cx + arm} ${cy + arm}M${cx + arm} ${cy - arm}L${cx - arm} ${cy + arm}`,
+    );
+    [[0, -7], [-7, 0], [7, 0], [0, 7]].forEach(([dx, dy], i) => {
+      crosses += label(cx + dx, cy + dy, AZ[18 + half * 4 + i], dotted);
+    });
+  });
+  $("pigpen-block").innerHTML = `<svg class="pigpen" viewBox="-.5 -.5 68 56.8">${grids}${crosses}</svg>`;
+}
+
+/* ---------- lookup grids ---------- */
+/* Corner marker: row meaning lower-left, column meaning upper-right, a thin diagonal between, centred over the
+   column of row labels. Drawn at 10 units = 1em of the sheet. fontScale is the grid's own font size, and capHeight
+   that of the header labels beside it: the lower text shares their baseline and (where there's room for both) the
+   upper text their cap line. */
+function cornerMarker(rowText, columnText, fontScale, capHeight, center = "50%") {
+  const FONT_SIZE = 5;
+  const textHeight = 0.66 * FONT_SIZE;
+  const width = 3 * FONT_SIZE;
+  const height = Math.max(capHeight, 2 * textHeight);
+  const em = (units) => `${+(units / 10 / fontScale).toFixed(4)}em`;
+  const style = [
+    `width:${em(width)}`,
+    `height:${em(height)}`,
+    `top:calc(50% + ${em(capHeight / 2 - height)})`,
+    `left:${center}`,
+    `margin-left:${em(-width / 2)}`,
+  ].join(";");
+  return (
+    `<i class="corner-cell"><svg class="corner" viewBox="0 0 ${width} ${height}" style="${style}">` +
+    `<text x="${1.3 * FONT_SIZE}" y="${height}" text-anchor="end">${rowText}</text>` +
+    `<text x="${1.7 * FONT_SIZE}" y="${textHeight}">${columnText}</text>` +
+    `<path class="stroke-ink" stroke-width=".45" stroke-linecap="round" d="M${1.1 * FONT_SIZE} -.5L${1.9 * FONT_SIZE} ${height + 0.5}"/>` +
+    `</svg></i>`
+  );
+}
+
+/* 5×5 letter square; two letters sharing a cell are given as doubled = { C: "K" } */
+function renderSquare(id, letters, doubled) {
+  const slashed = (first, second) =>
+    `<span class="slashed"><i>${first}</i><svg viewBox="0 0 3.6 6.9">` +
+    `<path class="stroke-ink" stroke-width=".36" stroke-linecap="round" d="M.3 7.1L3.3 -.2"/></svg><i>${second}</i></span>`;
+
+  let html = cornerMarker("1st", "2nd", 1.25, 8.25) + items([1, 2, 3, 4, 5], "i");
+  for (let row = 0; row < 5; row++) {
+    html += `<i>${row + 1}</i>`;
+    for (const letter of letters.slice(row * 5, row * 5 + 5)) {
+      html += doubled[letter] ? slashed(letter, doubled[letter]) : `<span>${letter}</span>`;
+    }
+  }
+  $(id).innerHTML = html;
+}
+
+/* sorted as the tape reads left to right */
+function renderBaudot() {
+  const entries = range(32).map((value) => ({
+    bits: tape(value),
+    letter: ITA2_LETTERS[value],
+    figure: ITA2_FIGURES[value],
+  }));
+  entries.sort((a, b) => (a.bits < b.bits ? -1 : 1));
+  $("baudot").innerHTML = entries
+    .map(({ bits, letter, figure }) => {
+      if (letter.length > 1) return `<div class="muted">${tapeSvg(bits)}<b class="token">${letter}</b></div>`;
+      return `<div>${tapeSvg(bits)}<b>${letter}</b><span class="muted">${figure.length === 1 ? figure : ""}</span></div>`;
+    })
+    .join("");
+}
+
+/* row = first base, column = second and third; a narrow gap column separates each second base */
+function renderCodons() {
+  const gridColumn = (second, third) => 2 + second * 5 + third;
+  let html = cornerMarker("1", "2,3", 1, 6.6);
+  for (let second = 0; second < 4; second++) {
+    for (let third = 0; third < 4; third++) {
+      html += `<i style="grid-row:1;grid-column:${gridColumn(second, third)}">${BASES[second]}${BASES[third]}</i>`;
+    }
+  }
+  for (let first = 0; first < 4; first++) {
+    const gridRow = first + 2;
+    html += `<i class="row-label" style="grid-row:${gridRow}">${BASES[first]}</i>`;
+    for (let second = 0; second < 4; second++) {
+      for (let third = 0; third < 4; third++) {
+        const letter = codonAt(first, second, third);
+        const name = AMINO[letter] ? `<small>${AMINO[letter]}</small>` : `<small class="stop">stop</small>`;
+        html += `<span style="grid-row:${gridRow};grid-column:${gridColumn(second, third)}"><b>${letter}</b>${name}</span>`;
+      }
+    }
+  }
+  $("codon").innerHTML = html;
+}
+
+/* first hex digit down, second across */
+function renderAscii() {
+  const cell = (code) => {
+    if (code < 32) return `<small>${ASCII_CONTROL[code]}</small>`;
+    if (code === 32) return "<small>SP</small>";
+    if (code === 127) return "<small>DEL</small>";
+    return `<span>${escapeHtml(String.fromCharCode(code))}</span>`;
+  };
+  let html = cornerMarker("1st", "2nd", 1.25, 8.25, ".3em") + items(range(16).map(hex), "i");
+  for (let row = 0; row < 8; row++) {
+    html += `<i class="row-label">${row}</i>` + range(16).map((column) => cell(row * 16 + column)).join("");
+  }
+  $("ascii").innerHTML = html;
+}
+
+/* ん goes in its own box, so each row shows only the first ten columns; the empty wi/wu/we cells are left out to
+   make room for it */
+function renderKana(id, kana) {
+  let html = "<i></i>" + items(KANA_CONSONANTS, "i");
+  kana.forEach((rowText, row) => {
+    const isShortRow = row > 0 && row < 4;
+    const cells = [...rowText].slice(0, isShortRow ? 9 : 10);
+    html += `<i>${KANA_VOWELS[row]}</i>` + items(cells.map((char) => char.trim()));
+  });
+  html += `<span class="n-box"><i>n</i>${kana[0][10]}</span>`;
+  $(id).innerHTML = html;
+}
+
+/* ---------- periodic table ---------- */
+/* row and column of an element, with the lanthanides and actinides in rows 9 and 10 below the gap */
+function elementPosition(z) {
+  if (z === 1) return [1, 1];
+  if (z === 2) return [1, 18];
+  if (z <= 4) return [2, z - 2];
+  if (z <= 10) return [2, z + 8];
+  if (z <= 12) return [3, z - 10];
+  if (z <= 18) return [3, z];
+  if (z <= 36) return [4, z - 18];
+  if (z <= 54) return [5, z - 36];
+  if (z <= 56) return [6, z - 54];
+  if (z <= 71) return [9, z - 54];
+  if (z <= 86) return [6, z - 68];
+  if (z <= 88) return [7, z - 86];
+  if (z <= 103) return [10, z - 86];
+  return [7, z - 100];
+}
+
+function renderPeriodicTable() {
+  const color = (category) => ELEMENT_CATEGORIES[category][1];
+
+  const elements = ELEMENTS.map((symbol, i) => {
+    const [row, column] = elementPosition(i + 1);
+    const style = `grid-row:${row};grid-column:${column};--fill:${color(CATEGORY_OF_ELEMENT[i])}`;
+    return `<div style="${style}"><i>${i + 1}</i><b>${symbol}</b></div>`;
+  });
+
+  const label = (category, { id = "", at = "", style = "" } = {}) => {
+    const [name, fill, width] = ELEMENT_CATEGORIES[category];
+    const idAttribute = id ? ` id="${id}"` : "";
+    return `<span class="category ${at}"${idAttribute} style="${style}--fill:${fill};width:${width}em">${name}</span>`;
+  };
+  const placedLabel = (category, row, firstColumn, lastColumn, at) =>
+    label(category, { at, style: `grid-row:${row};grid-column:${firstColumn}/${lastColumn + 1};` });
+
+  const subshells = SUBSHELLS.map((name) => `<tt>${name}<sup>${SUBSHELL_CAPACITY[name[1]]}</sup></tt>`);
+
+  $("ptable").innerHTML = `
+    ${elements.join("")}
+    <div class="series" style="grid-row:6;grid-column:3;--fill:${color(7)}">La–Lu</div>
+    <div class="series" style="grid-row:7;grid-column:3;--fill:${color(8)}">Ac–Lr</div>
+    <span class="category-row" style="grid-row:1;grid-column:2/13">${label(5)}${label(0, { id: "alkali-label" })}</span>
+    ${placedLabel(5, 1, 14, 16, "at-left at-bottom")}
+    ${placedLabel(6, 1, 15, 17, "at-right")}
+    ${placedLabel(1, 2, 3, 6, "at-left")}
+    ${placedLabel(4, 2, 10, 12, "at-right")}
+    ${placedLabel(2, 3, 4, 7, "at-left at-bottom")}
+    ${placedLabel(3, 3, 10, 12, "at-right")}
+    ${placedLabel(7, 9, 1, 2, "at-right")}
+    ${placedLabel(8, 10, 1, 2, "at-right")}
+    <span class="mole" style="grid-row:1/4;grid-column:5/12">
+      <span>1 mol = <tt>6.02214076×10<sup>23</sup></tt></span>
+      <span class="orbitals">${subshells.slice(0, 10).join("")}</span>
+      <span class="orbitals">${subshells.slice(10).join("")}</span>
+    </span>`;
+}
+
+/* ---------- keyboard ---------- */
+function renderKeyboard() {
+  /* keys, and how far the row is indented in key widths */
+  const ROWS = [
+    ["`1234567890-=", 0],
+    ["QWERTYUIOP[]\\", 1.5],
+    ["ASDFGHJKL;'", 1.8],
+    ["ZXCVBNM,./", 2.3],
+  ];
+  const keyCap = (key) => {
+    const dvorak = DVORAK[key] === key ? "" : DVORAK[key];
+    const dayiClass = DAYI_ADDRESS[key] ? "dayi muted" : "dayi";
+    return `<span>
+      <b>${key}</b>
+      <i class="dvorak">${dvorak}</i>
+      <i class="cangjie">${CANGJIE[key] || escapeHtml(SHIFTED[key])}</i>
+      <i class="zhuyin">${ZHUYIN[key] || ""}</i>
+      <i class="${dayiClass}">${DAYI[key] || DAYI_ADDRESS[key] || ""}</i>
+    </span>`;
+  };
+  const rows = ROWS.map(
+    ([keys, indent]) =>
+      `<div style="margin-left:calc(${indent} * var(--key-w))">${[...keys].map(keyCap).join("")}</div>`,
+  );
+  $("keyboard").innerHTML = `
+    ${rows.join("")}
+    <span class="legend">
+      <b>QWERTY</b>
+      <i class="dvorak">Dvorak</i>
+      <i class="cangjie">Cangjie</i>
+      <i class="shift">(Shift)</i>
+      <i class="zhuyin">Zhuyin</i>
+      <i class="dayi">Dayi</i>
+    </span>`;
+}
+
+renderAlphabet();
+renderSemaphore();
+renderMorseTree();
+renderPigpen();
+renderBraille();
+renderFifths();
+renderDigits();
+renderBaudot();
+renderCodons();
+renderAscii();
+renderSquare("tap", TAP, { C: "K" });
+renderSquare("polybius", POLYBIUS, { I: "J" });
+renderPeriodicTable();
+renderKeyboard();
+renderKana("hiragana", HIRAGANA);
+renderKana("katakana", KATAKANA);
+$("greek").innerHTML = items(GREEK);
+$("roman").innerHTML = items(ROMAN.map(([numeral, value]) => `<b>${numeral}</b> ${value}`));
+$("keypad").innerHTML =
+  "<span></span>" + items(Object.entries(KEYPAD).map(([digit, letters]) => `<b>${digit}</b>${letters}`));
+
+/* ================= data export ================= */
+const byLetter = (valueOf) => AZ.map((letter, i) => [letter, valueOf(letter, i)]);
+
+function brailleUnicode(dots) {
+  const bits = [...dots].reduce((sum, dot) => sum + (1 << (dot - 1)), 0);
+  return String.fromCharCode(0x2800 + bits);
+}
+
+/* [row, column], both from 1; the letter without a cell of its own shares its partner's */
+function squarePosition(square, letter, missing, partner) {
+  const index = square.indexOf(letter === missing ? partner : letter);
+  return [Math.floor(index / 5) + 1, (index % 5) + 1];
+}
+
+function codonPairs() {
+  const pairs = [];
+  range(4).forEach((first) =>
+    range(4).forEach((second) =>
+      range(4).forEach((third) => {
+        pairs.push([BASES[first] + BASES[second] + BASES[third], AMINO[codonAt(first, second, third)] || "Stop"]);
+      }),
+    ),
+  );
+  return pairs;
+}
+
+/* [name, key/value pairs, how the lowercase setting treats them]: single-letter keys by default, "both" = values
+   too, "keep" = case is meaningful */
+const EXPORTS = [
+  ["A1Z26", byLetter((letter, i) => i + 1)],
+  ["Morse", [...byLetter((letter) => MORSE[letter]), ...range(10).map((digit) => [String(digit), MORSE[digit]])]],
+  ["Braille dots", byLetter((letter) => BRAILLE[letter])],
+  ["Braille bits", byLetter((letter) => range(6).map((i) => (BRAILLE[letter].includes(i + 1) ? 1 : 0)).join(""))], // dots 1→6
+  ["Braille Unicode", byLetter((letter) => brailleUnicode(BRAILLE[letter]))],
+  ["NATO", byLetter((letter, i) => NATO[i])],
+  ["Binary", byLetter((letter, i) => binary(i + 1, 5))],
+  ["Ternary", byLetter((letter, i) => ternary(i + 1))],
+  ["Bacon (24)", byLetter((letter, i) => bacon24(i))],
+  ["Tap code", byLetter((letter) => squarePosition(TAP, letter, "K", "C"))],
+  ["Polybius", byLetter((letter) => squarePosition(POLYBIUS, letter, "J", "I"))],
+  ["Baudot letters", ITA2_LETTERS.map((letter, value) => [letter, tape(value)])],
+  ["Baudot figures", ITA2_FIGURES.map((figure, value) => [figure || ITA2_LETTERS[value], tape(value)])],
+  ["Scrabble values", byLetter((letter, i) => SCRABBLE_VALUES[i])],
+  ["Scrabble tiles", [...byLetter((letter, i) => SCRABBLE_TILES[i]), ["blank", 2]]],
+  ["Gold-Bug", Object.entries(GOLD_BUG)],
+  ["Keypad", byLetter((letter) => Number(Object.keys(KEYPAD).find((digit) => KEYPAD[digit].includes(letter))))],
+  ["Dvorak", Object.entries(DVORAK), "both"],
+  ["Cangjie", Object.entries(CANGJIE)],
+  ["Zhuyin", Object.entries(ZHUYIN)],
+  ["Dayi", [...Object.entries(DAYI), ...Object.entries(DAYI_ADDRESS)]],
+  ["Amino acids", Object.entries(AMINO).sort()],
+  ["Elements by atomic number", ELEMENTS.map((symbol, i) => [symbol, i + 1]), "keep"],
+  ["Element names", ELEMENTS.map((symbol, i) => [symbol, ELEMENT_NAMES[i]]), "keep"],
+  ["DNA codons", codonPairs()],
+  ["Roman", ROMAN, "keep"],
+  ["Resistor", RESISTOR.map(([name], digit) => [name, digit])],
+  ["Base64", [..."ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"].map((char, i) => [char, i]), "keep"],
+];
+
+const FORMATTERS = {
+  pairs: (pairs) => `[${pairs.map((pair) => JSON.stringify(pair)).join(", ")}]`,
+
+  object: (pairs) => `{${pairs.map(([key, value]) => `${JSON.stringify(key)}: ${JSON.stringify(value)}`).join(", ")}}`,
+
+  /* value → key. Numbers become bare numeric keys (not strict JSON), arrays become "1,1"; when several keys
+     share a value, every entry is a list */
+  inverse: (pairs) => {
+    const keysByValue = new Map();
+    for (const [key, value] of pairs) {
+      const inverseKey = typeof value === "number" ? String(value) : JSON.stringify(String(value));
+      if (!keysByValue.has(inverseKey)) keysByValue.set(inverseKey, []);
+      keysByValue.get(inverseKey).push(key);
+    }
+    const hasShared = keysByValue.size < pairs.length;
+    const entries = [...keysByValue].map(([value, keys]) => `${value}: ${JSON.stringify(hasShared ? keys : keys[0])}`);
+    return `{${entries.join(", ")}}`;
+  },
+
+  tsv: (pairs) => pairs.map(([key, value]) => `${key}\t${Array.isArray(value) ? value.join(" ") : value}`).join("\n"),
+};
+
+const lowerIfLetter = (value) => (AZ.includes(value) ? value.toLowerCase() : value);
+
+function formatExport([, pairs, casing]) {
+  let output = pairs;
+  if ($("case").value === "lower" && casing !== "keep") {
+    output = pairs.map(([key, value]) => [lowerIfLetter(key), casing === "both" ? lowerIfLetter(value) : value]);
+  }
+  return FORMATTERS[$("format").value](output);
+}
+
+function refreshExports() {
+  document.querySelectorAll(".export").forEach((row, i) => {
+    const text = formatExport(EXPORTS[i]);
+    row.querySelector("pre").textContent = text;
+    row.querySelector("code").textContent = text.slice(0, 200).replace(/\s+/g, " ");
+  });
+}
+
+$("codes").innerHTML = EXPORTS.map(
+  ([name]) => `
+    <div class="export">
+      <details>
+        <summary><span>${name}</span><code></code></summary>
+        <pre></pre>
+      </details>
+      <button type="button">Copy</button>
+    </div>`,
+).join("");
+$("format").addEventListener("change", refreshExports);
+$("case").addEventListener("change", refreshExports);
+refreshExports();
+
+$("codes").addEventListener("click", async (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const row = button.parentElement;
+  const pre = row.querySelector("pre");
+  try {
+    await navigator.clipboard.writeText(pre.textContent);
+    button.textContent = "Copied";
+    setTimeout(() => (button.textContent = "Copy"), 1200);
+  } catch {
+    // no clipboard access: open the row and select the text instead
+    row.querySelector("details").open = true;
+    getSelection().selectAllChildren(pre);
+  }
+});
+
+/* ================= overlays ================= */
+/* The borders and fills of the keyboard and periodic table, each one SVG laid over its box with coordinates in
+   em, so it scales with the sheet and print pixel-snapping can't pull borders, fills and text apart.
+   measure(element) gives an element's box in em relative to the container (compensating for the print
+   transform); draw(name, contents) replaces the container's overlay of that class. */
+function overlay(container) {
+  const bounds = container.getBoundingClientRect();
+  const transformScale = bounds.width / container.offsetWidth || 1;
+  const em = parseFloat(getComputedStyle(container).fontSize) * transformScale;
+  const toEm = (px) => Math.round((px / em) * 200) / 200;
+  return {
+    measure(element) {
+      const box = element.getBoundingClientRect();
+      return {
+        left: toEm(box.left - bounds.left),
+        top: toEm(box.top - bounds.top),
+        right: toEm(box.right - bounds.left),
+        bottom: toEm(box.bottom - bounds.top),
+      };
+    },
+    draw(name, contents) {
+      container.querySelector(`:scope > .${name}`)?.remove();
+      const width = toEm(bounds.width);
+      const height = toEm(bounds.height);
+      container.insertAdjacentHTML(
+        "beforeend",
+        `<svg class="${name}" viewBox="0 0 ${width} ${height}" style="width:${width}em;height:${height}em">${contents}</svg>`,
+      );
+    },
+  };
+}
+
+/* join segments [start, end] that touch or overlap */
+function mergeSegments(segments) {
+  const merged = [];
+  for (const [start, end] of segments.sort((a, b) => a[0] - b[0])) {
+    const last = merged[merged.length - 1];
+    if (last && start <= last[1] + 0.011) last[1] = Math.max(last[1], end);
+    else merged.push([start, end]);
+  }
+  return merged;
+}
+
+/* cell borders: every edge is collected from the cells' own boxes, merged, and stroked exactly once, so shared
+   and outer edges are identical */
+function drawEdges(container, cells) {
+  const { measure, draw } = overlay(container);
+  const horizontal = new Map(); // y → segments
+  const vertical = new Map(); // x → segments
+  const add = (edges, position, start, end) => {
+    if (!edges.has(position)) edges.set(position, []);
+    edges.get(position).push([start, end]);
+  };
+  container.querySelectorAll(cells).forEach((cell) => {
+    const { left, top, right, bottom } = measure(cell);
+    add(horizontal, top, left, right);
+    add(horizontal, bottom, left, right);
+    add(vertical, left, top, bottom);
+    add(vertical, right, top, bottom);
+  });
+
+  let path = "";
+  horizontal.forEach((segments, y) => {
+    for (const [start, end] of mergeSegments(segments)) path += `M${start} ${y}H${end}`;
+  });
+  vertical.forEach((segments, x) => {
+    for (const [start, end] of mergeSegments(segments)) path += `M${x} ${start}V${end}`;
+  });
+  draw("edges", `<path d="${path}"/>`);
+}
+
+/* cell fills, from each cell's --fill */
+function drawFills(container, cells) {
+  const { measure, draw } = overlay(container);
+  let rects = "";
+  container.querySelectorAll(cells).forEach((cell) => {
+    const { left, top, right, bottom } = measure(cell);
+    const width = (right - left).toFixed(3);
+    const height = (bottom - top).toFixed(3);
+    const fill = cell.style.getPropertyValue("--fill");
+    rects += `<rect x="${left}" y="${top}" width="${width}" height="${height}" style="--fill:${fill}"/>`;
+  });
+  draw("fills", rects);
+}
+
+/* thin connector from lithium's top-right corner to the Alkali metal label: 45° up, level, 45° up */
+function drawAlkaliLink(ptable) {
+  const { measure, draw } = overlay(ptable);
+  const lithium = measure(ptable.children[2]);
+  const label = measure($("alkali-label"));
+  const rise = (lithium.top - label.bottom) / 2;
+  const middleY = lithium.top - rise;
+  draw(
+    "link",
+    `<path d="M${lithium.right} ${lithium.top}L${lithium.right + rise} ${middleY}H${label.left - rise}L${label.left} ${label.bottom}"/>`,
+  );
+}
+
+function drawOverlays() {
+  const ptableCells = ":scope > div, .category";
+  drawEdges($("keyboard"), ":scope > div > span");
+  drawEdges($("ptable"), ptableCells);
+  drawFills($("ptable"), ptableCells);
+  drawAlkaliLink($("ptable"));
+}
+document.fonts.ready.then(drawOverlays);
+addEventListener("resize", drawOverlays);
+addEventListener("beforeprint", drawOverlays);
+matchMedia("print").addEventListener("change", drawOverlays);
 </script>
-
+</body>
+</html>

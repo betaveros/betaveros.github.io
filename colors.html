@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>4096 colors by contrast</title>
-  <meta name="description" content="Every three-digit hex color, placed so that vertical distance is WCAG contrast ratio.">
+  <meta name="description" content="Every three-digit hex color on a log scale of luminance, so that vertical distance equals (log of) WCAG 2 contrast ratio">
   <meta name="viewport" content="width=device-width">
   <style>
     :root {
@@ -37,7 +37,8 @@
       color: var(--ui-text);
     }
 
-    label {
+    label,
+    .control {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -75,7 +76,6 @@
       align-items: center;
       gap: 12px;
       margin-left: auto;
-      white-space: pre;
     }
 
     .sample {
@@ -156,29 +156,33 @@
       left: calc(100% + 8px);
     }
 
-    .tick.whole {
-      opacity: 0.8;
+    .tick.important {
+      font-weight: bold;
     }
 
-    .tick.half {
-      opacity: 0.55;
+    .tick .term {
+      margin-right: 1ch;
     }
 
-    .tick:has(.level:hover, .level:focus) {
+    .tick:has(.term:hover, .term:focus),
+    .axis-title:has(.term:hover, .term:focus) {
       z-index: 3;
     }
 
-    .level {
-      margin-right: 1ch;
+    .term {
       text-decoration: underline dotted;
       text-underline-offset: 4px;
       cursor: help;
       pointer-events: auto;
     }
 
-    .level sub {
+    sub {
       font-size: 0.75em;
       line-height: 0;
+    }
+
+    .formula {
+      white-space: nowrap;
     }
 
     .tooltip {
@@ -193,12 +197,29 @@
       background: var(--ui-background);
       color: var(--ui-text);
       font-size: 13px;
+      font-weight: normal;
       line-height: 1.45;
       white-space: normal;
     }
 
-    .level:hover + .tooltip,
-    .level:focus + .tooltip {
+    .tooltip.below {
+      top: calc(100% + 8px);
+      left: 0;
+      transform: none;
+    }
+
+    header .tooltip.below {
+      top: 100%;
+      left: auto;
+    }
+
+    #luminance-title .tooltip {
+      left: auto;
+      right: 0;
+    }
+
+    .term:hover + .tooltip,
+    .term:focus + .tooltip {
       display: block;
     }
 
@@ -207,11 +228,15 @@
         margin-left: 64px;
       }
 
+      header .tooltip.below {
+        left: 16px;
+      }
+
       #contrast-title {
         right: calc(100% + 2px);
       }
 
-      .level {
+      .tick .term {
         position: absolute;
         top: 14px;
         right: 0;
@@ -223,8 +248,10 @@
 <body>
   <header>
     <label>against <input id="anchor-input" value="fff" maxlength="4" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
-    <label>x
-      <select id="order-input">
+    <div class="control">
+      <span class="term" tabindex="0">×</span>
+      <span class="tooltip below">Horizontal order among colors of similar luminance, so a column isn’t a single hue. Saturation is HSL; chroma is max&nbsp;−&nbsp;min of RGB.</span>
+      <select id="order-input" aria-label="horizontal order">
         <option value="hue">hue</option>
         <option value="chroma">chroma</option>
         <option value="saturation">saturation</option>
@@ -233,11 +260,16 @@
         <option value="blue">blue</option>
         <option value="packed">packed</option>
       </select>
-    </label>
+    </div>
     <label>size <input id="size-input" type="range" min="3" max="20" value="14"></label>
     <label>colors <input id="colors-input" type="range" min="0" max="2" value="2"></label>
     <div id="readout">
-      <span id="info"></span>
+      <span class="control">
+        <span id="compared-hex"></span>
+        <span class="term" tabindex="0"><var>L</var></span>
+        <span class="tooltip below">Relative luminance</span>
+        <span id="compared-luminance"></span>
+      </span>
       <span id="sample-on-anchor" class="sample"></span>
       <span id="anchor-on-sample" class="sample"></span>
       <span id="ratio"></span>
@@ -245,8 +277,14 @@
   </header>
 
   <main id="chart">
-    <span id="contrast-title" class="axis-title">contrast</span>
-    <span id="luminance-title" class="axis-title">luminance</span>
+    <div id="contrast-title" class="axis-title">
+      <span class="term" tabindex="0">contrast</span>
+      <span class="tooltip below">WCAG 2 contrast ratio, <span class="formula">(<var>L</var><sub>1</sub> + 0.05) / (<var>L</var><sub>2</sub> + 0.05)</span>, on a log scale</span>
+    </div>
+    <div id="luminance-title" class="axis-title">
+      <span class="term" tabindex="0">luminance</span>
+      <span class="tooltip below">(Linear) relative luminance, from 0 for black to 1 for white</span>
+    </div>
     <div id="cells"></div>
     <div id="axes"></div>
   </main>
@@ -424,9 +462,9 @@
 
     // Axes
 
-    const LARGE_TEXT = 'large text (24px, or 18.7px bold)';
+    const LARGE_TEXT = 'large text (at least 24px, or 18.7px bold)';
     const WCAG_LEVELS = {
-      3: { name: 'AA', description: `WCAG AA for ${LARGE_TEXT}, UI components and graphics` },
+      3: { name: 'AA<sub>L</sub>', description: `WCAG AA for ${LARGE_TEXT}, active UI components and graphics` },
       4.5: { name: 'AA/AAA<sub>L</sub>', description: `WCAG AA for normal text<br>WCAG AAA for ${LARGE_TEXT}` },
       7: { name: 'AAA', description: 'WCAG AAA for normal text' },
     };
@@ -440,7 +478,7 @@
       return Number.isInteger(ratio) ? 2 : 3;
     }
 
-    const PRIORITY_CLASSES = ['', 'whole', 'whole', 'half'];
+    const PRIORITY_CLASSES = ['important', 'whole', 'whole', 'half'];
 
     // 1, 1.5, 2, ... 21, most important first, so that the others only fill the gaps.
     const RATIOS = Array.from({ length: 41 }, (_, i) => 1 + i / 2)
@@ -490,7 +528,7 @@
             labelSteps.add(step);
             labelSpans.push({ top, bottom });
             const levelHtml = level
-              ? `<span class="level" tabindex="0">${level.name}</span><span class="tooltip">${level.description}</span>`
+              ? `<span class="term" tabindex="0">${level.name}</span><span class="tooltip">${level.description}</span>`
               : '';
             html += `<span class="tick contrast ${className}" style="top: ${y}px">${levelHtml}${ratio}</span>`;
           }
@@ -500,10 +538,9 @@
     }
 
     function renderLuminanceAxis() {
-      return LUMINANCE_TICKS.map(luminance => {
-        const label = String(luminance).replace('0.', '.');
-        return `<span class="tick luminance" style="top: ${toY(heightOf(luminance))}px">${label}</span>`;
-      }).join('');
+      return LUMINANCE_TICKS.map(luminance =>
+        `<span class="tick luminance" style="top: ${toY(heightOf(luminance))}px">${luminance}</span>`
+      ).join('');
     }
 
     function updateAxes() {
@@ -522,7 +559,8 @@
       const ratio = Math.exp(Math.abs(anchor.height - compared.height));
       const roundedDown = Math.floor(ratio * 100 + 1e-9) / 100;
 
-      byId('info').textContent = `#${compared.hex} L=${compared.luminance.toFixed(3)}`;
+      byId('compared-hex').textContent = `#${compared.hex}`;
+      byId('compared-luminance').textContent = compared.luminance.toFixed(4);
       byId('ratio').textContent = `${roundedDown.toFixed(2)}:1`;
       updateSample(byId('sample-on-anchor'), compared, anchor);
       updateSample(byId('anchor-on-sample'), anchor, compared);
